@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <hidport.h> as the XP DDK's
-   compiler laid them out. */
+/* The layouts of <hidport.h> as the XP DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define _WIN32_WINNT 0x0501
 #include <hidport.h>
 #include <stddef.h>

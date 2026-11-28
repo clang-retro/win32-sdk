@@ -2,9 +2,16 @@
    vector table (DVT) IOS keeps for each driver. (In the DDKs'
    block/inc.)
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_DVT_H
 #define VXD_DVT_H
 
@@ -15,10 +22,7 @@
 #define DVT_NAME_LEN 16
 #define DVT_DATE_LEN 8
 #define DVT_TIME_LEN 8
-#define DVT_FILE_LEN 8
 #define DVT_REV_LEN 4
-#define DVT_FC_LEN 4
-#define DVT_FNAME_LEN 12
 #define DVT_BT_ESDI 0x00
 #define DVT_BT_SCSI 0x01
 #define DVT_BT_FLOPPY 0x02

@@ -1,9 +1,16 @@
 /* blockdev.h: The block device descriptor
    (BLOCKDEV and BDD) and its commands.
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_BLOCKDEV_H
 #define VXD_BLOCKDEV_H
 
@@ -12,24 +19,12 @@
 
 #pragma pack(push, 1)
 #define BD_Priv_Data_Size 0x30
-#define BD_Major_Ver 3
-#define BD_Minor_Ver 0x0A
 #define BDF_Int13_Drive 0x01
-#define BDF_Int13_Drive_Bit 0
 #define BDF_Writeable 0x02
-#define BDF_Writeable_Bit 1
 #define BDF_Removable 0x04
-#define BDF_Removable_Bit 2
 #define BDF_Remote 0x08
-#define BDF_Remote_Bit 3
 #define BDF_Serial_Cmd 0x10
-#define BDF_Serial_Cmd_Bit 4
 #define BDF_Cache 0x20
-#define BDF_Cache_Bit 5
-#define BDF_Bypass_Queue 0x0800
-#define BDF_Bypass_Queue_Bit 11
-#define BDF_VERSION_002 0x0400
-#define BDF_VERSION_002_BIT 10
 #define BDT_360K_5_Inch_Floppy 0x00
 #define BDT_1200K_5_Inch_Floppy 0x01
 #define BDT_720K_3_Inch_Floppy 0x02
@@ -42,8 +37,6 @@
 #define BDC_Write 1
 #define BDC_Verify 2
 #define BDC_Cancel 3
-#define BDC_Lock_Volume 0x09
-#define BDC_Unlock_Volume 0x0A
 #define BDS_Success 0
 #define BDS_Success_With_Retries 1
 #define BDS_Success_With_ECC 2
@@ -55,32 +48,9 @@
 #define BDS_Media_Error 0x14
 #define BDS_Device_Error 0x15
 #define BDS_Invalid_Command 0x16
-#define BDS_No_Device 0x17
-#define BDS_No_Media 0x18
-#define BDS_Uncertain_Media 0x19
-#define BDS_Unrec_Error 0x1A
-#define BDS_Hw_Failure 0x1B
-#define BDS_Unformatted_Media 0x1C
-#define BDS_Memory_Error 0x1D
-#define BDS_Time_Out 0x1E
-#define BDS_Write_Protect 0x1F
-#define BDS_Not_Ready 0x20
-#define BDS_Busy 0x21
 #define BDCF_High_Priority 0x01
-#define BDCF_High_Priority_Bit 0
 #define BDCF_Scatter_Gather 0x02
-#define BDCF_Scatter_Gather_Bit 1
 #define BDCF_Dont_Cache 0x04
-#define BDCF_Dont_Cache_Bit 2
-#define BDCF_Bypass_Voltrk_Bit 3
-#define BDCF_Bypass_Voltrk 0x08
-#define BDCF_SWAPPER_IO 0x20
-#define BDCF_Double_Buffer 0x40
-#define BDCF_Double_Buffer_Bit 6
-#define BDCF_Bypass_Queue_Bit 11
-#define BDCF_Bypass_Queue 0x0800
-#define BDCF_Logical_Start_Sector_Bit 19
-#define BDCF_Logical_Start_Sector 0x00080000
 #define BD_SC_Get_Version 0x00
 #define BD_SC_Err_Invalid_Cmd 0x01
 #define BlockDev_API_Hw_Detect_Start 0x01

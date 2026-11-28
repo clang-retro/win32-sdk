@@ -6,9 +6,9 @@
 vxdsvc.h defines VXDSVC_<name> for each service, the dword that follows
 int 20h (the device ID and the service number), between #if VXD_WINVER
 >= <version> and #endif, and declares the services called like C
-functions: with their types where vxd-prototypes.txt has them
-(gen-vxd-protos.py), else with no parameter list. DIR gets one assembly file for each of those: a stub that
-jumps to the service (int 20h with the VxDJmp bit, which the VMM patches
+functions: with their types where vxd-prototypes.txt has them, else
+with no parameter list. DIR gets one assembly file for each of those: a
+stub that jumps to the service (int 20h with the VxDJmp bit, which the VMM patches
 into a jump), so that a call to the stub is a call to the service, with
 the caller's arguments on the stack. scripts/build-vxd.sh assembles the
 stubs into libvxd.a.

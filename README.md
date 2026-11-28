@@ -924,30 +924,26 @@ python3 share/clang-dos/vxd-check.py --dynamic HELLO.VXD
   other fields to return values in registers.
 - The control messages (`SYS_DYNAMIC_DEVICE_INIT`, `W32_DEVICEIOCONTROL`,
   ...), `struct DIOCParams`, and `DIOC_OPEN` and `DIOC_CLOSEHANDLE`.
-- The services of the VMM and of 40 VxDs of Windows 3.1 to ME (1,391 of
+- The services of the VMM and of 37 VxDs of Windows 3.1 to ME (1,118 of
   them, in `<vxdsvc.h>`, made from `tools/vxd-services.txt`).
   `VXDSVC_name` is the dword that follows `int 20h` for each. A service
   is defined when `VXD_WINVER` is at least the Windows version that has
   it: 3.10 (`0x030A`) for `win31-vxd.cfg`, 4.00 by default, and
-  `-DVXD_WINVER=0x040A` for 98 or `0x045A` for ME. Each service's version
-  is the first of the 3.1, 95, 98 and ME DDKs that has it (95 OSR2's, 4.03,
-  where the 95 DDK's table says so).
+  `-DVXD_WINVER=0x040A` for 98 or `0x045A` for ME. The list has only the
+  services that Microsoft's DDK documentation or Ralf Brown's Interrupt
+  List names (see [the VxD sources](docs/vxd-sources.md)).
 - `VxDCall(name, &regs)` calls a register service: it loads EAX to EBP
   from a `struct vxd_regs`, calls the service, stores them back and
   returns 1 if the service set the carry flag. The services called like C
   functions (`_HeapAllocate`, `_RegOpenKey`, `_VWIN32_SetWin32Event`, the
-  StdCall and FastCall ones) are functions: `libvxd.a` has a stub for
-  each that jumps to the service. `<vxd.h>` declares the common ones with
-  their types (the heap, pages, the registry, VWIN32's events and APCs).
-  `<vxdsvc.h>` declares 383 of the other 496 C services with their types,
-  from `tools/vxd-prototypes.txt`. `tools/gen-vxd-protos.py` made that
-  list from the 95, 98 and ME DDKs' C headers and, for the services no
-  header declares, the DDKs' help and the 95 DDK's documents. It keeps
-  only the types and reduces each to `BYTE`, `WORD`, `DWORD` or `void *`. The other 113 are
-  in neither: Microsoft's internal and obsolete services (`_ACPI_Obsolete1`
-  and the like), or ones the help names without a syntax. It declares
-  those with no parameter list (in C before C23), and the StdCall and
-  FastCall ones with their dword parameters.
+  StdCall ones) are functions: `libvxd.a` has a stub for each that jumps
+  to the service. `<vxd.h>` declares the common ones with their types
+  (the heap, pages, the registry, VWIN32's events and APCs).
+  `<vxdsvc.h>` declares the other C services that the DDK help gives a
+  syntax for with their types, from `tools/vxd-prototypes.txt` (169
+  services). Each type is reduced to `DWORD` or `void *`. It declares
+  the others with no parameter list (in C before C23), and the StdCall
+  ones with their dword parameters.
 - `VXD_CALLBACK(name, fn)` makes a procedure for the VMM to call with
   registers (a time-out, an event, an I/O trap, an interrupt): it calls
   `int fn(struct vxd_regs *r)` and sets the carry flag if `fn` returned
@@ -1001,46 +997,31 @@ The VMM's other subsystems have headers of their own, in
 any kit's headers (a VxD built with an `ms-*-vxd` kit still gets the
 DDK's own). Each includes `<vxd.h>`, `<vxdtypes.h>` (the DDK base types
 they use, `ULONG`, `PVOID` and so on) and the headers it needs, and has
-that subsystem's constants, structures, unions, enumerations and
-typedefs, under the same names as the DDK's:
+that subsystem's documented constants, structures, unions,
+enumerations and typedefs, under the same names as the DDK's:
 
 | Header | For |
 | --- | --- |
 | `configmg.h`, `vmmreg.h` | the Configuration Manager (`CONFIGRET`, `CR_*`, `CM_*`, `CMCONFIG`, the resource descriptors, the handler types) and the registry |
-| `vpicd.h`, `vdmad.h`, `vtd.h` | interrupts, DMA and the timer |
+| `vpicd.h`, `vdmad.h`, `vtd.h` | interrupts, DMA and the timer (`vtd.h` is empty: the documentation gives none of its names) |
 | `vwin32.h`, `vxdldr.h`, `shell.h` | VWIN32, the dynamic VxD loader and the SHELL device |
 | `vpowerd.h`, `pci.h`, `pccard.h`, `vcache.h` | power management, PCI, PC Card and the block cache |
 | `ifs.h` | the installable file system manager (`ioreq`, `IFSFN_*`, the handle function tables) |
 | `ior.h`, `blockdev.h`, `drp.h`, `ilb.h`, `sgd.h`, `med.h`, `vrp.h`, `aep.h`, `isp.h`, `irs.h`, `ios.h`, `dcb.h`, `iop.h`, `ida.h`, `ddb.h`, `dvt.h`, `ivt.h` | IOS and the layered block device drivers (`.PDR` port drivers and the rest) |
 | `ndis.h`, `netvxd.h` | NDIS 3.1 network drivers (from the 95 and 98 DDKs; ME's `ndis.h` is NDIS 5's, for WDM) |
 | `minivdd.h` | display mini-VDDs (the VxD half of a 95, 98 or ME display driver): `vxd/minivdd.c` gets VDD.VXD's dispatch table with `VDD_Get_Mini_Dispatch_Table` at `Sys_Critical_Init` and fills in `VXD_CALLBACK`s at the function numbers it handles |
-| `mmdevldr.h` | MMDEVLDR, which loads sound cards' VxDs and 16-bit drivers (its services, `MMDEVLDR_Register_Device_Driver` and `_MMDEVLDR_SetDevicePresence` and the rest, are in `<vxdsvc.h>`) |
+| `mmdevldr.h` | MMDEVLDR, which loads sound cards' VxDs and 16-bit drivers (its documented service, `MMDEVLDR_Register_Device_Driver`, is in `<vxdsvc.h>`; the header itself is empty, because the documentation gives none of its names) |
 | `vkd.h`, `vmd.h` | the keyboard (`SS_*` shift states, the hot key flags, `Paste_Rec`) and the mouse (`VMD_Type_*`, `Mouse_Instance`, the cursor drawing VxD structures) |
 
 Each declaration is under `#if VXD_WINVER >=` the first DDK that has
 it, and one that changed between DDKs (a count of functions that grew, a
 structure with a new field) has each DDK's version. `dcb.h`'s `_DCB` is
 IOS's device control block, not `<vcomm.h>`'s, so a file can't include
-both, as with the DDKs. `tools/gen-vxd-headers.py` made these headers
-from the 95, 98 and ME DDKs' (with the block device ones from the DDKs'
-`block/inc`): it reads the names, values and types from clang's AST and
-preprocessor, leaving out comments, code and the service wrappers
-(`<vxdsvc.h>` has the services), and writes `vxd/layout/*.c`, which
-`vxd/run-tests.sh` compiles to check that each structure's size and
-offsets are the ones the DDK's compiler gave it. To make them again:
-
-```sh
-python3 tools/gen-vxd-headers.py --kits ~/kits PACKAGE/bin
-```
-
-with the `ms-w95-vxd`, `ms-w98-vxd` and `ms-me-vxd` kits imported into
-PACKAGE and `~/kits` the folder `import-ms-sdk.py` read them from.
-
-The DDKs have VKD's, VMOUSE's and MMDEVLDR's only as MASM include files
-(`vkd.inc`, `vkdpaste.inc`, `vmd.inc`, `mmdevldr.inc`), so
-`tools/gen-vxd-inc.py PACKAGE/bin` makes `vkd.h`, `vmd.h` and `mmdevldr.h`: it evaluates their `EQU`s, writing each as the number
-it comes to, and lays out their `STRUC`s and `UNION`s byte-packed as MASM
-does, for `vxd/layout/vkd.c` and `vmd.c` to check.
+both, as with the DDKs. The headers have only the names that the public
+documentation has; [the VxD sources](docs/vxd-sources.md) tell where
+each part comes from. `vxd/run-tests.sh` compiles `vxd/layout/*.c` to
+check that each structure has the size and offsets that the DDK's
+compiler gives it.
 
 An IOS port driver (`.PDR`, which IOS loads from `SYSTEM\IOSUBSYS` at
 boot) is a dynamic VxD whose `Sys_Dynamic_Device_Init` calls

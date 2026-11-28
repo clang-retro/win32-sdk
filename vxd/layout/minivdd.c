@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <minivdd.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <minivdd.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <minivdd.h>
 #include <stddef.h>
@@ -8,11 +8,6 @@
 #else
 #define A(e) _Static_assert(e, #e);
 #endif
-A(sizeof(struct tagVDD_IOCTL_SET_NOTIFY_INPUT) == 16)
-A(offsetof(struct tagVDD_IOCTL_SET_NOTIFY_INPUT, NotifyMask) == 0)
-A(offsetof(struct tagVDD_IOCTL_SET_NOTIFY_INPUT, NotifyType) == 4)
-A(offsetof(struct tagVDD_IOCTL_SET_NOTIFY_INPUT, NotifyProc) == 8)
-A(offsetof(struct tagVDD_IOCTL_SET_NOTIFY_INPUT, NotifyData) == 12)
 A(sizeof(struct DISPLAYINFO) == 74)
 A(offsetof(struct DISPLAYINFO, diHdrSize) == 0)
 A(offsetof(struct DISPLAYINFO, diInfoFlags) == 2)

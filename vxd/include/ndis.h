@@ -2,9 +2,16 @@
    statuses and the structures a miniport or protocol driver passes
    NDIS.
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_NDIS_H
 #define VXD_NDIS_H
 
@@ -13,20 +20,6 @@
 #include <configmg.h>
 
 #pragma pack(push, 1)
-#define NDIS_WIN 1
-#define NDIS_STDCALL 1
-#define NDIS_MAJOR_VERSION 0x03
-#define NDIS_MINOR_VERSION 0x0A
-#define BUFFER_POOL_SIGN 0x4C50424E
-#define BUFFER_SIGN 0x4655424E
-#define PACKET_POOL_SIGN 0x4C50504E
-#define PACKET_SIGN 0x4B41504E
-#define MAC_SIGN 0x43414D4E
-#define ADAPTER_SIGN 0x5044414E
-#define PROTOCOL_SIGN 0x5452504E
-#define OPEN_SIGN 0x4E504F4E
-#define MAX_MCA_CHANNELS 8
-#define MAX_EISA_CHANNELS 16
 #define EISA_FUNCTION_ENABLED 0x80
 #define EISA_FREE_FORM_DATA 0x40
 #define EISA_HAS_PORT_INIT_ENTRY 0x20
@@ -53,36 +46,16 @@
 #define CM_RESOURCE_PORT_MEMORY 0
 #define CM_RESOURCE_PORT_IO 1
 #define PAGE_SIZE 0x1000
-#define PAGE_OFFSET_MASK 0x0FFF
-#define PAGE_MASK 0xFFFFF000
 #define PAGE_SHIFT 12
 #define HIGH_LEVEL 31
-#define NO_DRIVER 0
 #define STATIC_DRIVER 1
-#define DYN_DRIVER 2
-#define LOAD_DYN_DRIVER 3
-#define NDIS2_DRIVER 4
-#define ODI_DRIVER 5
-#define WIDGET_DRIVER 6
-#define NDISPNP_NODE_BEING_REMOVED 0x01
-#define NDISPNP_NODE_REGISTERED 0x02
-#define NDISPNP_NODE_STOPPED 0x04
-#define NDISPNP_NODE_ALREADY_REMOVED 0x08
-#define NDISPNP_NODE_TEST_REMOVE_SUCCEEDED 0x10
-#define NDISPNP_NODE_INNEWDEVNODE 0x20
-#define NDISPNP_NODE_RECEIVED_PREREMOVE 0x40
-#define NDISPNP_NODE_DELAY_BINDING 0x80
-#define NDISPNP_NODE_DONT_REMOVE_RESOURCES 0x0100
-#define NDISPNP_NODE_DISABLE_WARNING 0x0200
 #define NDIS_MEMORY_CONTIGUOUS 0x01
 #define NDIS_MEMORY_NONCACHED 0x02
-#define NDIS_OPEN_RECEIVE_NOT_REENTRANT 0x01
 #define NDIS_STATUS_SUCCESS 0x00
 #define NDIS_STATUS_PENDING 0x0103
 #define NDIS_STATUS_NOT_RECOGNIZED 0x00010001
 #define NDIS_STATUS_NOT_COPIED 0x00010002
 #define NDIS_STATUS_NOT_ACCEPTED 0x00010003
-#define NDIS_STATUS_MAY_CLOSE 0x00010004
 #define NDIS_STATUS_ONLINE 0x40010003
 #define NDIS_STATUS_RESET_START 0x40010004
 #define NDIS_STATUS_RESET_END 0x40010005
@@ -317,7 +290,6 @@
 #define OID_ARCNET_PERMANENT_ADDRESS 0x06010101
 #define OID_ARCNET_CURRENT_ADDRESS 0x06010102
 #define OID_ARCNET_RECONFIGURATIONS 0x06020201
-#define OID_PRIVATE_PROTOCOL_HANDLE 0xFF010207
 #define PCI_TYPE0_ADDRESSES 6
 #define PCI_TYPE1_ADDRESSES 2
 #define PCI_MAX_DEVICES 32
@@ -576,12 +548,6 @@ typedef struct _CM_PARTIAL_RESOURCE_LIST CM_PARTIAL_RESOURCE_LIST;
 typedef struct _CM_PARTIAL_RESOURCE_LIST *PCM_PARTIAL_RESOURCE_LIST;
 typedef CM_PARTIAL_RESOURCE_LIST NDIS_RESOURCE_LIST;
 typedef CM_PARTIAL_RESOURCE_LIST *PNDIS_RESOURCE_LIST;
-struct _MEMORY_DESCRIPTOR {
-  PCHAR Address;
-  UINT Length;
-};
-typedef struct _MEMORY_DESCRIPTOR MEMORY_DESCRIPTOR;
-typedef struct _MEMORY_DESCRIPTOR *PMEMORY_DESCRIPTOR;
 struct _STRING {
   USHORT Length;
   USHORT MaximumLength;
@@ -591,7 +557,6 @@ typedef struct _STRING STRING;
 typedef struct _STRING *PSTRING;
 typedef STRING NDIS_STRING;
 typedef STRING *PNDIS_STRING;
-typedef short WCH;
 typedef short *PWCH;
 #if VXD_WINVER >= 0x040A
 typedef char CCHAR;
@@ -605,32 +570,6 @@ typedef unsigned char *PCCHAR;
 #endif
 typedef PVOID NDIS_HANDLE;
 typedef PVOID *PNDIS_HANDLE;
-struct _EISA_MCA_ADAPATER_IDS {
-  USHORT nEisaAdapters;
-  USHORT nMcaAdapters;
-  UCHAR IdArray[1];
-};
-typedef struct _EISA_MCA_ADAPATER_IDS EISA_MCA_ADAPTER_IDS;
-typedef struct _EISA_MCA_ADAPATER_IDS *PEISA_MCA_ADAPTER_IDS;
-enum WRAPPER_CONFIGURATION_CONTEXT_DRIVER_TYPE {
-  wccDriverTypeMac = 0,
-  wccDriverTypeProtocol = 1,
-  wccDriverTypeUnknown = 2,
-};
-struct _PROTOCOL_INTERFACES {
-  UINT cInterfaces;
-  NDIS_STRING ansInterfaces[1];
-};
-typedef struct _PROTOCOL_INTERFACES PROTOCOL_INTERFACES;
-typedef struct _PROTOCOL_INTERFACES *PPROTOCOL_INTERFACES;
-struct _WRAPPER_CONFIGURATION_CONTEXT {
-  PNDIS_STRING pModuleName;
-  PEISA_MCA_ADAPTER_IDS pIds;
-  enum WRAPPER_CONFIGURATION_CONTEXT_DRIVER_TYPE DriverType;
-  PNDIS_STRING pProtocolLogicalName;
-};
-typedef struct _WRAPPER_CONFIGURATION_CONTEXT WRAPPER_CONFIGURATION_CONTEXT;
-typedef struct _WRAPPER_CONFIGURATION_CONTEXT *PWRAPPER_CONFIGURATION_CONTEXT;
 typedef ULONG NDIS_STATUS;
 typedef NDIS_STATUS *PNDIS_STATUS;
 typedef NDIS_STATUS NTSTATUS;
@@ -1003,24 +942,6 @@ typedef void (*STATUS_COMPLETE_HANDLER)(NDIS_HANDLE) __attribute__((stdcall));
 typedef void (*BIND_ADAPTER_HANDLER)(PNDIS_STATUS, NDIS_HANDLE, PNDIS_STRING, PVOID, PVOID) __attribute__((stdcall));
 typedef void (*UNBIND_ADAPTER_HANDLER)(PNDIS_STATUS, NDIS_HANDLE, NDIS_HANDLE) __attribute__((stdcall));
 typedef void (*UNLOAD_PROTOCOL_HANDLER)() __attribute__((stdcall));
-struct _OLD_NDIS_PROTOCOL_CHARACTERISTICS {
-  UCHAR MajorNdisVersion;
-  UCHAR MinorNdisVersion;
-  ULONG Reserved;
-  OPEN_ADAPTER_COMPLETE_HANDLER OpenAdapterCompleteHandler;
-  CLOSE_ADAPTER_COMPLETE_HANDLER CloseAdapterCompleteHandler;
-  SEND_COMPLETE_HANDLER SendCompleteHandler;
-  TRANSFER_DATA_COMPLETE_HANDLER TransferDataCompleteHandler;
-  RESET_COMPLETE_HANDLER ResetCompleteHandler;
-  REQUEST_COMPLETE_HANDLER RequestCompleteHandler;
-  RECEIVE_HANDLER ReceiveHandler;
-  RECEIVE_COMPLETE_HANDLER ReceiveCompleteHandler;
-  STATUS_HANDLER StatusHandler;
-  STATUS_COMPLETE_HANDLER StatusCompleteHandler;
-  NDIS_STRING Name;
-};
-typedef struct _OLD_NDIS_PROTOCOL_CHARACTERISTICS OLD_NDIS_PROTOCOL_CHARACTERISTICS;
-typedef struct _OLD_NDIS_PROTOCOL_CHARACTERISTICS *POLD_NDIS_PROTOCOL_CHARACTERISTICS;
 struct _NDIS_PROTOCOL_CHARACTERISTICS {
   UCHAR MajorNdisVersion;
   UCHAR MinorNdisVersion;
@@ -1042,7 +963,6 @@ struct _NDIS_PROTOCOL_CHARACTERISTICS {
 };
 typedef struct _NDIS_PROTOCOL_CHARACTERISTICS NDIS_PROTOCOL_CHARACTERISTICS;
 typedef struct _NDIS_PROTOCOL_CHARACTERISTICS *PNDIS_PROTOCOL_CHARACTERISTICS;
-typedef void (*PNDIS_SYNCHRONIZE_ROUTINE)(PVOID) __attribute__((stdcall));
 typedef NDIS_STATUS (*OPEN_ADAPTER_HANDLER)(PNDIS_STATUS, NDIS_HANDLE *, PUINT, PNDIS_MEDIUM, UINT, NDIS_HANDLE, NDIS_HANDLE, UINT, PSTRING) __attribute__((stdcall));
 typedef NDIS_STATUS (*CLOSE_ADAPTER_HANDLER)(NDIS_HANDLE) __attribute__((stdcall));
 typedef NDIS_STATUS (*SEND_HANDLER)(NDIS_HANDLE, PNDIS_PACKET) __attribute__((stdcall));
@@ -1209,73 +1129,12 @@ struct _WRAPPER_OPEN_BLOCK {
   RECEIVE_COMPLETE_HANDLER ReceiveCompleteHandler;
   PWRAPPER_DEVNODE_LIST pChildDevNodeList;
 };
-enum _WRAPPER_RESOURCE_TYPE {
-  WrapperResourceTypeAll = 0,
-  WrapperResourceTypeMem = 1,
-  WrapperResourceTypeIO = 2,
-  WrapperResourceTypeDMA = 3,
-  WrapperResourceTypeIRQ = 4,
-};
-typedef enum _WRAPPER_RESOURCE_TYPE WRAPPER_RESOURCE_TYPE;
-typedef enum _WRAPPER_RESOURCE_TYPE *PWRAPPER_RESOURCE_TYPE;
-struct wMem_Des_s {
-  WORD MD_Count;
-  WORD MD_Type;
-  ULONG MD_Alloc_Base;
-  ULONG MD_Alloc_End;
-  WORD MD_Flags;
-  WORD MD_Reserved;
-};
-typedef struct wMem_Des_s WRAPPER_MEM_DES;
-typedef struct wMem_Des_s *PWRAPPER_MEM_DES;
-struct wIO_Des_s {
-  WORD IOD_Count;
-  WORD IOD_Type;
-  WORD IOD_Alloc_Base;
-  WORD IOD_Alloc_End;
-  WORD IOD_DesFlags;
-  BYTE IOD_Alloc_Alias;
-  BYTE IOD_Alloc_Decode;
-};
-typedef struct wIO_Des_s WRAPPER_IO_DES;
-typedef struct wIO_Des_s *PWRAPPER_IO_DES;
-struct wDMA_Des_s {
-  BYTE DD_Flags;
-  BYTE DD_Alloc_Chan;
-  BYTE DD_Req_Mask;
-  BYTE DD_Reserved;
-};
-typedef struct wDMA_Des_s WRAPPER_DMA_DES;
-typedef struct wDMA_Des_s *PWRAPPER_DMA_DES;
-struct wIRQ_Des_s {
-  WORD IRQD_Flags;
-  WORD IRQD_Alloc_Num;
-  WORD IRQD_Req_Mask;
-  WORD IRQD_Reserved;
-};
-typedef struct wIRQ_Des_s WRAPPER_IRQ_DES;
-typedef struct wIRQ_Des_s *PWRAPPER_IRQ_DES;
-union WRAPPER_ALL_RES_DES {
-  WRAPPER_MEM_DES memResDes;
-  WRAPPER_IO_DES ioResDes;
-  WRAPPER_DMA_DES dmaResDes;
-  WRAPPER_IRQ_DES irqResDes;
-};
-typedef union WRAPPER_ALL_RES_DES WRAPPER_ALL_RES_DES;
-typedef union WRAPPER_ALL_RES_DES *PWRAPPER_ALL_RES_DES;
 struct _LIST_ENTRY {
   struct _LIST_ENTRY *Flink;
   struct _LIST_ENTRY *Blink;
 };
 typedef struct _LIST_ENTRY LIST_ENTRY;
 typedef LIST_ENTRY *PLIST_ENTRY;
-enum _NET_COMPONENT_TYPE {
-  ComponentTypeAdapter = 0,
-  ComponentTypeMac = 1,
-  ComponentTypeProtocol = 2,
-};
-typedef enum _NET_COMPONENT_TYPE NET_COMPONENT_TYPE;
-typedef enum _NET_COMPONENT_TYPE *PNET_COMPONENT_TYPE;
 struct _PCI_SLOT_NUMBER {
   union {
     struct {

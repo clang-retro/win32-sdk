@@ -1,9 +1,16 @@
 /* ior.h: IOS's I/O request (IOR) and its IOR_* functions
    and flags.
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_IOR_H
 #define VXD_IOR_H
 
@@ -38,13 +45,6 @@
 #define IOR_FLUSH_DRIVE 0x27
 #define IOR_FLUSH_DRIVE_AND_DISCARD 0x28
 #define IOR_FSD_EXT 0x29
-#define IOR_FLOPTICAL_MODE_SENSE 0x2A
-#if VXD_WINVER >= 0x040A
-#define IOR_IDE_PASS_THROUGH 0x2B
-#define IOR_FLOPTICAL_INQUIRY 0x2C
-#define IOR_ENUMERATE_DEVICES 0x2D
-#define IOR_ASYNCHRONOUS_DRIVE_SPINUP 0x2E
-#endif
 #define IORS_SUCCESS 0x00
 #define IORS_SUCCESS_WITH_RETRY 0x01
 #define IORS_SUCCESS_WITH_ECC 0x02
@@ -79,69 +79,37 @@
 #define IORS_BIG_IO_BREAKUP_FAILED 0x2C
 #define IORS_ERROR_DESIGNTR 0x10
 #define IORS_INVALID_PARM 0x10
-#define IORF_HIGH_PRIORITY_BIT 0
 #define IORF_HIGH_PRIORITY 0x01
-#define IORF_SCATTER_GATHER_BIT 1
 #define IORF_SCATTER_GATHER 0x02
-#define IORF_DONT_CACHE_BIT 2
 #define IORF_DONT_CACHE 0x04
 #define IORF_BYPASS_VOLTRK 0x08
-#define IORF_BYPASS_VOLTRK_BIT 3
 #define IORF_16BIT_IOCTL 0x10
-#define IORF_16BIT_IOCTL_BIT 4
 #define IORF_SWAPPER_IO 0x20
-#define IORF_SWAPPER_IO_BIT 5
 #define IORF_DOUBLE_BUFFER 0x40
-#define IORF_DOUBLE_BUFFER_BIT 6
 #define IORF_SYNC_CMD_DONE 0x80
-#define IORF_SYNC_CMD_DONE_BIT 7
 #define IORF_SYNC_COMMAND 0x0100
-#define IORF_SYNC_COMMAND_BIT 8
 #define IORF_CHAR_COMMAND 0x0200
-#define IORF_CHAR_COMMAND_BIT 9
 #define IORF_VERSION_002 0x0400
-#define IORF_VERSION_002_BIT 10
 #define IORF_BYPASS_QUEUE 0x0800
-#define IORF_BYPASS_QUEUE_BIT 11
 #define IORF_BLOCKDEV_EMULATE 0x1000
-#define IORF_BLOCKDEV_EMULATE_BIT 12
 #define IORF_POSTPONED_VOL_OPS 0x2000
-#define IORF_POSTPONED_VOL_OPS_BIT 13
 #define IORF_INHIBIT_GEOM_RECOMPUTE 0x4000
-#define IORF_INHIBIT_GEOM_RECOMPUTE_BIT 14
 #define IORF_SRB_VALID 0x8000
-#define IORF_SRB_VALID_BIT 15
 #define IORF_BYPASS_A_B 0x00010000
-#define IOFR_BYPASS_A_B_BIT 16
 #define IORF_QUIET_VOLTRK 0x00020000
-#define IORF_QUIET_VOLTRL_BIT 17
 #define IORF_AUDIO_DATA_READ 0x00040000
-#define IORF_AUDIO_DATA_READ_BIT 18
 #define IORF_LOGICAL_START_SECTOR 0x00080000
-#define IORF_LOGICAL_START_SECTOR_BIT 19
 #define IORF_PARTITION_BIAS_ADDED 0x00100000
-#define IORF_PARTITION_BIAS_ADDED_BIT 20
-#define IORF_DATA_IN_BIT 21
 #define IORF_DATA_IN 0x00200000
-#define IORF_DATA_OUT_BIT 22
 #define IORF_DATA_OUT 0x00400000
-#define IORF_VOL_RETRY_BIT 23
 #define IORF_VOL_RETRY 0x00800000
-#define IORF_NO_COMPRESS_BIT 24
 #define IORF_NO_COMPRESS 0x01000000
-#define IORF_DIRECT_IO_BIT 25
 #define IORF_DIRECT_IO 0x02000000
-#define IORF_PHYS_SGDS_BIT 26
 #define IORF_PHYS_SGDS 0x04000000
-#define IORF_IO_TOO_BIG_BIT 27
 #define IORF_IO_TOO_BIG 0x08000000
-#define IORF_WIN32_BIT 28
 #define IORF_WIN32 0x10000000
-#define IORF_CHAR_DEVICE_BIT 29
 #define IORF_CHAR_DEVICE 0x20000000
-#define IORF_PHYS_CMD_BIT 30
 #define IORF_PHYS_CMD 0x40000000
-#define IORF_IDE_RESERVED_BIT 31
 #define IORF_IDE_RESERVED (-2147483648)
 struct type_sdeffsd_req_usage {
   USHORT _IOR_ioctl_drive;

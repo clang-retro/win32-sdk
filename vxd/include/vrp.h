@@ -1,9 +1,16 @@
 /* vrp.h: The volume request parameters (VRP)
    IOS keeps for each volume.
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_VRP_H
 #define VXD_VRP_H
 
@@ -23,9 +30,6 @@
 #define VRP_dmd_clear_media_chg 0x00040000
 #define VRP_dmd_no_xcl_required 0x00200000
 #define VRP_dmd_pageability 0x00400000
-#if VXD_WINVER >= 0x040A
-#define VRP_dmd_async_media_change 0x00800000
-#endif
 #define VRP_ef_media_changed 0x01
 #define VRP_ef_media_uncertain 0x02
 #define VRP_ef_prompting 0x04

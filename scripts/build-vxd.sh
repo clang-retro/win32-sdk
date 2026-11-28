@@ -2,8 +2,8 @@
 # Add the VxD support to a Windows 9x sysroot (build-win9x.sh's):
 #   $SYSROOT/include/vxd.h     the DDB, control messages, VMM calls
 #   $SYSROOT/include/vxd/      the subsystems' headers: vcomm.h (what a
-#                              VCOMM port driver hands to VCOMM) and those
-#                              tools/gen-vxd-headers.py made (configmg.h,
+#                              VCOMM port driver hands to VCOMM) and the
+#                              other subsystem headers (configmg.h,
 #                              ifs.h, ios.h, ndis.h ...), which
 #                              win95-vxd.cfg adds to the include path
 #   $SYSROOT/include/miniport9x/  the SCSI miniport headers, and

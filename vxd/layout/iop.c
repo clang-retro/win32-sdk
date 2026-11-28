@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <iop.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <iop.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <iop.h>
 #include <stddef.h>

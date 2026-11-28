@@ -2,9 +2,16 @@
    (REGISTER_DISPLAY_DRIVER ...) and the structures of its
    callbacks.
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_MINIVDD_H
 #define VXD_MINIVDD_H
 
@@ -12,16 +19,6 @@
 #include <vxdtypes.h>
 
 #pragma pack(push, 1)
-#define VDD_VerNum 0x0400
-#define VDD_MinVerNum 0x030A
-#define fVidTxtEmulate 0x01
-#define fVidNoTrpTxt 0x02
-#define fVidNoTrpLRGrfx 0x04
-#define fVidNoTrpHRGrfx 0x08
-#define fVidTextMd 0x10
-#define fVidLowRsGrfxMd 0x20
-#define fVidHghRsGrfxMd 0x40
-#define fVidRetainAllo 0x80
 #define REGISTER_DISPLAY_DRIVER 0
 #define GET_VDD_BANK 1
 #define SET_VDD_BANK 2
@@ -72,9 +69,6 @@
 #define VESA_CALL_POST_PROCESSING 47
 #define PRE_INT_10_MODE_SET 48
 #define NBR_MINI_VDD_FUNCTIONS_40 49
-#if VXD_WINVER >= 0x045A
-#define CM_POWERSTATE_HIBERNATE 0x10
-#endif
 #define GET_NUM_UNITS 49
 #define TURN_VGA_OFF 50
 #define TURN_VGA_ON 51
@@ -90,8 +84,6 @@
 #define COPYPROTECTION_ACCESS 61
 #define NBR_MINI_VDD_FUNCTIONS_41 62
 #define NBR_MINI_VDD_FUNCTIONS 0x31
-#define VDD_QUERY_VERSION 0
-#define MINIVDD_SVC_BASE_OFFSET 0x80
 #define VDD_DRIVER_REGISTER 0x80
 #define VDD_DRIVER_UNREGISTER 0x81
 #define VDD_SAVE_DRIVER_STATE 0x82
@@ -110,43 +102,22 @@
 #define VDD_CLOSE 0x8E
 #define VDD_OPEN_KEY 0x8F
 #define VDD_SET_POWER_STATE 0x90
-#define VDD_GET_POWER_STATE_CAPS 0x91
-#define VDD_GET_DISPLAY_CONFIG2 0x8085
 #define ENABLE_IO 0x01
 #define ENABLE_MEM 0x02
 #define ENABLE_VGA 0x30
 #define ENABLE_ROM 0x80
 #define ENABLE_ALL 0xFF
 #define ENABLE_NONE 0x00
-#define ENABLE_VALID 0xFF
 #define ENABLE_ERROR 0xFFFFFFFF
 #define VDD_OPEN_EXIST 0x01
 #define VDD_OPEN_ENUM 0x02
 #define VDD_OPEN_LOCK 0x00
-#define VDD_OPEN_TEST 0x01
 #define VDD_OPEN_KEY_WRITE 0x01
 #define VDD_OPEN_KEY_READ 0x02
 #define VDD_OPEN_KEY_USER 0x10
 #define VDD_OPEN_KEY_GLOBAL 0x20
-#define VDD_IOCTL_SET_NOTIFY 0x10000001
-#define VDD_IOCTL_GET_DDHAL 0x10000002
-#define VDD_IOCTL_COPY_PROTECTION 0x10000003
-#define VDD_IOCTL_I2C_OPEN 0x10000004
-#define VDD_IOCTL_I2C_ACCESS 0x10000005
-#define VDD_NOTIFY_START_MODE_CHANGE 0x01
-#define VDD_NOTIFY_END_MODE_CHANGE 0x02
-#define VDD_NOTIFY_ENABLE 0x04
-#define VDD_NOTIFY_DISABLE 0x08
-#define VDD_NOTIFY_TYPE_CALLBACK 1
 #define BYTE_LENGTHED 1
 #define WORD_LENGTHED 2
-#define GOING_TO_WINDOWS_MODE 1
-#define GOING_TO_VGA_MODE 2
-#define DISPLAY_DRIVER_DISABLED 4
-#define IN_WINDOWS_HIRES_MODE 8
-#if VXD_WINVER >= 0x045A
-#define BLOCK_INT10 16
-#endif
 #define RETURNED_DATA_IS_STALE 0x01
 #define MINIVDD_FAILED_TO_LOAD 0x02
 #define MINIVDD_CHIP_ID_DIDNT_MATCH 0x04
@@ -159,13 +130,6 @@
 #define REFRESH_RATE_MAX_ONLY 0x0200
 #define CARD_VDD_LOADED_OK 0x0400
 #define DEVICE_IS_NOT_VGA 0x0800
-struct tagVDD_IOCTL_SET_NOTIFY_INPUT {
-  DWORD NotifyMask;
-  DWORD NotifyType;
-  DWORD NotifyProc;
-  DWORD NotifyData;
-};
-typedef struct tagVDD_IOCTL_SET_NOTIFY_INPUT VDD_IOCTL_SET_NOTIFY_INPUT;
 struct DISPLAYINFO {
   WORD diHdrSize;
   WORD diInfoFlags;

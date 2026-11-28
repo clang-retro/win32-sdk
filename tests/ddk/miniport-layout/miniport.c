@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <miniport.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <miniport.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define _WIN32_WINDOWS 0x0410
 #include <miniport.h>
 #include <stddef.h>

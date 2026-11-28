@@ -1,9 +1,16 @@
 /* isp.h: The IOS service packets (ISP)
    drivers send to IOS.
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_ISP_H
 #define VXD_ISP_H
 
@@ -39,9 +46,6 @@
 #define ISP_M_FL_SMART_ALLOC 0x08
 #define ISP_M_FL_PERSISTENT_IOP 0x10
 #define ISP_M_FL_USE_SYSTEM_HEAP 0x20
-#if VXD_WINVER >= 0x040A
-#define ISP_M_FL_LOW_PRIORITY 0x40
-#endif
 #define ISP_D_A_FL_NOSHELLMSG 0x01
 #define ISP_Q_REMOVE_FL_MEDIA_ONLY 1
 #define ISP_DEV_REMOVED_FL_MEDIA_ONLY 1
@@ -51,9 +55,6 @@
 #define ISP_PDL_FL_OK_RM_CD 0x04
 #define ISP_PDL_FL_USE_RANGE 0x08
 #define ISP_PDL_FL_RELEASE 0x10
-#if VXD_WINVER >= 0x040A
-#define ISP_PDL_FL_IS_FLOPPY 0x20
-#endif
 struct ISP {
   USHORT ISP_func;
   USHORT ISP_result;
