@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <vxdldr.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <vxdldr.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <vxdldr.h>
 #include <stddef.h>
@@ -25,7 +25,3 @@ A(offsetof(struct DeviceInfo, DI_ObjInfo) == 23)
 A(offsetof(struct DeviceInfo, DI_V86_API_CSIP) == 27)
 A(offsetof(struct DeviceInfo, DI_PM_API_CSIP) == 31)
 A(offsetof(struct DeviceInfo, DI_InitCount) == 35)
-A(sizeof(struct _W32IoctlPkt) == 5)
-A(offsetof(struct _W32IoctlPkt, W32IO_ErrorCode) == 0)
-A(offsetof(struct _W32IoctlPkt, W32IO_DeviceID) == 2)
-A(offsetof(struct _W32IoctlPkt, W32IO_ModuleName) == 4)

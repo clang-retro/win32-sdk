@@ -5,9 +5,16 @@
    and graphics cursors and Int10Notify). The services are VMD_* in
    <vxdsvc.h>.
 
-   Made by tools/gen-vxd-inc.py from the names and values in the 95, 98
-   and ME DDKs' vmd.inc; each is under the first VXD_WINVER whose DDK
-   has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_VMD_H
 #define VXD_VMD_H
 
@@ -15,10 +22,6 @@
 #include <vxdtypes.h>
 
 #pragma pack(push, 1)
-#define VMD_Major_Version 4
-#define VMD_Minor_Version 0
-#define VMDINT33_Major_Version 8
-#define VMDINT33_Minor_Version 0x30
 #define VMDAPI_GET_VERSION 0
 #define VMDAPI_UPDATE_MOUSE_STATE 1
 #define VMDAPI_QUERY_WINDOWED_MOUSE_SUPPORT 2
@@ -27,7 +30,6 @@
 #define VMDAPI_GET_MOUSE_INFO 5
 #define VMDAPI_SET_MOUSE_TYPE 0x100
 #define VMDAPI_DETECT_MOUSE 0x101
-#define VMDAPI_GET_ADDON 0x102
 #define VMDAPI_MOUSEDRV_CONSISTENT 0x103
 #define VMD_Type_Undefined 0
 #define VMD_Type_Bus 1
@@ -36,8 +38,6 @@
 #define VMD_Type_PS2 4
 #define VMD_Type_HP 5
 #define VMD_Type_Serial_w_port 0x82
-#define VMD_Type_MSeries 6
-#define VMD_Type_CSeries 7
 struct Mouse_Instance {
   WORD MI_Flags;
   WORD MI_IO_Base;
@@ -54,29 +54,17 @@ struct Mouse_Instance {
   DWORD MI_LoadHandle;
 };
 typedef struct Mouse_Instance Mouse_Instance;
-#define MIF_Alloc_Bit 0
 #define MIF_Alloc 1
-#define MIF_Active_Bit 1
 #define MIF_Active 2
-#define MIF_Detected_Bit 2
 #define MIF_Detected 4
-#define MIF_BadDevNode_Bit 3
 #define MIF_BadDevNode 8
-#define MIF_NewConfig_Bit 4
 #define MIF_NewConfig 0x10
-#define MIF_BadIO_Bit 5
 #define MIF_BadIO 0x20
-#define MIF_BadIRQ_Bit 6
 #define MIF_BadIRQ 0x40
-#define MIF_NoIRQ_Bit 7
 #define MIF_NoIRQ 0x80
-#define MIF_BUSMOUSE_Bit 8
 #define MIF_BUSMOUSE 0x100
-#define MIF_INPMOUSE_Bit 9
 #define MIF_INPMOUSE 0x200
-#define MIF_AUXMOUSE_Bit 0xa
 #define MIF_AUXMOUSE 0x400
-#define MIF_OTHERMOUSE_Bit 0xb
 #define MIF_OTHERMOUSE 0x800
 struct Point_Struc {
   WORD PS_Y;
@@ -132,11 +120,6 @@ struct GRAPHICSCURSOR {
   WORD wType;
 };
 typedef struct GRAPHICSCURSOR GRAPHICSCURSOR;
-struct Int10Notify {
-  BYTE FunctionNumber;
-  DWORD NextNotifyStruc;
-};
-typedef struct Int10Notify Int10Notify;
 #define SETTEXTCURSOR 0
 #define SETGRAPHICSCURSOR 1
 #define MOVECURSOR 2
@@ -150,29 +133,6 @@ typedef struct Int10Notify Int10Notify;
 #define QUERYMEMORYUNDERCURSOR 0xa
 #define SETCURSORTRAIL 0xb
 #define RESETCURSORDRIVER 0xc
-#define DEFAULT_AND_MASK 0x77ff
-#define DEFAULT_XOR_MASK 0x7700
-#define TEXT_SMALL_BLOCK_SIZE 1
-#define TEXT_BYTES_PER_BLOCK 6
-#define TEXT_SMALL_MASK_SIZE 6
-#define GR_SMALL_WIDTH 0x10
-#define GR_SMALL_HEIGHT 0x10
-#define GR_SMALL_MASK_SIZE 0x20
-struct SMALLTEXTCURSOR {
-  struct TEXTCURSOR tc;
-  BYTE Blocks[6];
-};
-typedef struct SMALLTEXTCURSOR SMALLTEXTCURSOR;
-struct SMALLGRAPHICSCURSOR {
-  struct GRAPHICSCURSOR gc;
-  BYTE Masks[64];
-};
-typedef struct SMALLGRAPHICSCURSOR SMALLGRAPHICSCURSOR;
-union SMALLCURSOR {
-  struct SMALLGRAPHICSCURSOR smgc;
-  struct SMALLTEXTCURSOR smtc;
-};
-typedef union SMALLCURSOR SMALLCURSOR;
 
 #pragma pack(pop)
 

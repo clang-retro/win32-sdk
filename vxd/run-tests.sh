@@ -158,7 +158,7 @@ for opt in O0 O2 Os; do
     "--static --name MINIVDD --sym minivdd-$opt.sym" \
     -- -$opt -Wall -Wextra -Werror
 done
-# The subsystem headers (include/, from gen-vxd-headers.py): each on its
+# The subsystem headers (include/): each on its
 # own, all of them together (but vcomm.h, whose _DCB is not dcb.h's) at
 # each VXD_WINVER in each C standard and C++, and their layouts.
 hdr() { # NAME CLANG ARGS...

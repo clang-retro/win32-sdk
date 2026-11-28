@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <vpowerd.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <vpowerd.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <vpowerd.h>
 #include <stddef.h>
@@ -78,10 +78,3 @@ A(sizeof(union _OEM_APM_REGS) == 32)
 A(offsetof(union _OEM_APM_REGS, ByteRegs) == 0)
 A(offsetof(union _OEM_APM_REGS, WordRegs) == 0)
 A(offsetof(union _OEM_APM_REGS, DwordRegs) == 0)
-A(sizeof(struct _VPOWERD_BSMAPI_HEADER) == 10)
-A(offsetof(struct _VPOWERD_BSMAPI_HEADER, VBAPIH_Packet_Size) == 0)
-A(offsetof(struct _VPOWERD_BSMAPI_HEADER, VBAPIH_Function) == 4)
-A(offsetof(struct _VPOWERD_BSMAPI_HEADER, VBAPIH_Return_Code) == 6)
-A(sizeof(struct _VPOWERD_BSMAPI_W32_SET_SYSTEM_STATE) == 14)
-A(offsetof(struct _VPOWERD_BSMAPI_W32_SET_SYSTEM_STATE, VBWSSS_VBAPIH) == 0)
-A(offsetof(struct _VPOWERD_BSMAPI_W32_SET_SYSTEM_STATE, VBWSSS_Force_Flag) == 10)

@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <configmg.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <configmg.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <configmg.h>
 #include <stddef.h>
@@ -51,15 +51,9 @@ A(offsetof(struct IRQ_Des_s, IRQD_Reserved) == 6)
 A(sizeof(struct MEM_Resource_s) == 16)
 A(offsetof(struct MEM_Resource_s, MEM_Header) == 0)
 A(offsetof(struct MEM_Resource_s, MEM_Data) == 16)
-A(sizeof(struct MEM_Resource1_s) == 36)
-A(offsetof(struct MEM_Resource1_s, MEM_Header) == 0)
-A(offsetof(struct MEM_Resource1_s, MEM_Data) == 16)
 A(sizeof(struct IO_Resource_s) == 12)
 A(offsetof(struct IO_Resource_s, IO_Header) == 0)
 A(offsetof(struct IO_Resource_s, IO_Data) == 12)
-A(sizeof(struct IO_Resource1_s) == 24)
-A(offsetof(struct IO_Resource1_s, IO_Header) == 0)
-A(offsetof(struct IO_Resource1_s, IO_Data) == 12)
 A(sizeof(struct DMA_Resource_s) == 4)
 A(offsetof(struct DMA_Resource_s, DMA_Header) == 0)
 A(sizeof(struct IRQ_Resource_s) == 8)
@@ -133,18 +127,6 @@ A(offsetof(struct cm_performance_info_s, ctArbTime) == 1448)
 A(offsetof(struct cm_performance_info_s, dwStackSize) == 1928)
 A(offsetof(struct cm_performance_info_s, dwMaxProcessTreePasses) == 1932)
 A(offsetof(struct cm_performance_info_s, dwStackAlloc) == 1936)
-A(sizeof(struct MEM_Arb_s) == 4)
-A(offsetof(struct MEM_Arb_s, MEMA_Alloc) == 0)
-A(sizeof(struct IO_Arb_s) == 4)
-A(offsetof(struct IO_Arb_s, IOA_Alloc) == 0)
-A(sizeof(struct DMA_Arb_s) == 2)
-A(offsetof(struct DMA_Arb_s, DMAA_Alloc) == 0)
-A(sizeof(struct IRQ_Arb_s) == 24)
-A(offsetof(struct IRQ_Arb_s, IRQA_Alloc) == 0)
-A(offsetof(struct IRQ_Arb_s, IRQA_Share) == 2)
-A(offsetof(struct IRQ_Arb_s, IRQA_Share_Count) == 4)
-A(offsetof(struct IRQ_Arb_s, IRQA_Level) == 20)
-A(offsetof(struct IRQ_Arb_s, IRQA_Unused) == 22)
 A(sizeof(struct CM_API_s) == 12)
 A(offsetof(struct CM_API_s, pCMAPIStack) == 0)
 A(offsetof(struct CM_API_s, dwCMAPIService) == 4)

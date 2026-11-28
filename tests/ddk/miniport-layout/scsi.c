@@ -1,5 +1,5 @@
-/* The layouts of <scsi.h> that agree with the 98 DDK's compiler (the
-   numbers were made by tools/gen-vxd-headers.py from the 98 DDK). */
+/* The layouts of <scsi.h> that agree with the 98 DDK's compiler (checked
+   locally against the 98 DDK; no DDK file is used). */
 #define _WIN32_WINDOWS 0x0410
 #include <scsi.h>
 #include <stddef.h>

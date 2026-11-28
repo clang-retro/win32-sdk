@@ -27,7 +27,8 @@
    this includes, numbers the services of Windows 3.1 to ME; VxDCall
    calls the register ones, libvxd.a has the C ones (_HeapAllocate and
    the like), and VMMCALL_* below wrap a few. The numbers and names come
-   from tools/vxd-services.txt; no file of Microsoft's DDKs is used.
+   from tools/vxd-services.txt (see docs/vxd-sources.md); no file of
+   Microsoft's DDKs is used.
 
    With the configs import-ms-sdk.py makes from Microsoft's VxD DDKs
    (ms-w95-vxd.cfg and the like, which define VXD_MS_DDK), this includes

@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <dcb.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <dcb.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <dcb.h>
 #include <stddef.h>
@@ -118,12 +118,6 @@ A(offsetof(struct _DCB_disk, DCB_disk_tsd_private) == 301)
 A(sizeof(struct _DCB_floppy) == 307)
 A(offsetof(struct _DCB_floppy, DCB_filler_3) == 0)
 A(offsetof(struct _DCB_floppy, DCB_3mode_Flags) == 305)
-A(sizeof(struct _DCB_disk_geometry) == 24)
-A(offsetof(struct _DCB_disk_geometry, sector_cnt) == 0)
-A(offsetof(struct _DCB_disk_geometry, blk_size) == 8)
-A(offsetof(struct _DCB_disk_geometry, head_cnt) == 12)
-A(offsetof(struct _DCB_disk_geometry, cyl_cnt) == 16)
-A(offsetof(struct _DCB_disk_geometry, spt) == 20)
 A(sizeof(struct _DCB_cdrom) == 1196)
 A(offsetof(struct _DCB_cdrom, DCB_filler_2) == 0)
 A(offsetof(struct _DCB_cdrom, DCB_cdrom_Partition_Start) == 299)

@@ -1,6 +1,6 @@
-/* Links a VxD that calls a service of each convention through vxdsvc.h
-   and libvxd.a (run-tests.sh builds it with VXD_WINVER for ME and does
-   not load it). */
+/* Links a VxD that calls a service of each calling convention that a
+   documented service uses, through vxdsvc.h and libvxd.a (run-tests.sh
+   builds it with VXD_WINVER for ME and does not load it). */
 #include <vxd.h>
 
 VXD_DEVICE(LINKTEST, UNDEFINED_DEVICE_ID, UNDEFINED_INIT_ORDER, 1, 0);
@@ -13,8 +13,7 @@ VXD_PAGEABLE_CODE static DWORD calls(void) {
   n += (DWORD)_HeapAllocate(16, 0);          /* C, declared in vxd.h */
   n += (DWORD)_GetVxDName(0, 0);             /* C, typed in vxdsvc.h */
   n += _Allocate_Device_CB_Area(4, 0);       /* the same */
-  n += _NtKernClose(0);                      /* stdcall */
-  n += ObsoleteKfRaiseIrql(0);               /* fastcall */
+  n += KeCancelTimer(0);                     /* stdcall */
   return n;
 }
 

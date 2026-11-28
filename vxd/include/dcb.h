@@ -2,9 +2,16 @@
    block (DCB) a port driver makes for each device it finds, and the
    DCB_* types and flags. (In the DDKs' block/inc.)
 
-   Made by tools/gen-vxd-headers.py from the names, values and layouts
-   in the 95, 98 and ME DDKs; each declaration is under the first
-   VXD_WINVER whose DDK has it. */
+   SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (C) clang-retro contributors.
+
+   Each name here is documented in Microsoft's DDK documentation
+   (the Windows 3.1 Virtual Device Adaptation Guide and the 95, 98
+   and ME DDK help), in Ralf Brown's Interrupt List or in mingw-w64,
+   or is a type that a documented declaration needs. Values and
+   layouts that the documentation does not give are interface facts
+   from the 95, 98 and ME DDKs. No text of a DDK header is used. Each
+   declaration is under the first VXD_WINVER that has it. */
 #ifndef VXD_DCB_H
 #define VXD_DCB_H
 
@@ -12,33 +19,9 @@
 #include <vxdtypes.h>
 
 #pragma pack(push, 1)
-#define DCB_cd_table_depth 10
-#define DCB_IS_3MODE_DRIVE 0x01
-#define DCB_SET_RPM_ON_ACCESS 0x02
 #define DCBF_DISK_BPB_USEFAKE 0x01
 #define CDROM_MAX_TOC 804
-#define CDROM_MAX_MODE_BUF 20
-#define DCB_cdaudio_playing 0x01
-#define DCB_cdaudio_paused 0x02
-#define DCB_cdaudio_vol_set 0x04
-#define DCB_cd_supports_audio_play 0x01
-#define DCB_cd_supports_data_only 0x00
-#define DCB_cd_multi_session_valid 0x02
-#define DCB_CD_CHANGEABLE_BLOCK 0x04
-#define DCB_CD_FAKE_SCSI2 0x08
-#define DCB_CD_CDPLUS_DISC 0x10
 #define DCB_CD_FAKE_SCSI1 0x20
-#define DCB_CD_USE_ATAPI_READCD 0x40
-#if VXD_WINVER >= 0x040A
-#define DCB_CD_CHANGER_DEVICE 0x80
-#define DCB_CD_ISDVD 0x0100
-#define DCB_CD_ISMMC 0x0200
-#define DCB_CD_ISAUDIO 0x0400
-#define DCB_CD_ISDVD_MEDIA 0x0800
-#define DCB_CD_ISDA 0x1000
-#define DCB_CD_ISMESN 0x2000
-#define DCB_CD_ISMESN_BIT 13
-#endif
 #define DCB_q_fi_fo 0x00
 #define DCB_q_sort 0x01
 #define DCB_type_disk 0x00
@@ -60,29 +43,18 @@
 #define DCB_VF_INHIBIT_LOCKING 0x01
 #define DCB_VF_INHIBIT_IO 0x02
 #define DCB_VF_INHIBIT_GEOM_RECOMPUTE 0x04
-#define DCB_VF_INHIBIT_GEOM_RECOMPUTE_BIT 2
-#define DCB_VF_UNLOCK_SCHED_BIT 4
 #define DCB_VF_UNLOCK_SCHED 0x10
-#define DCB_VF_NEED_PHYS_RECOMP_BIT 5
 #define DCB_VF_NEED_PHYS_RECOMP 0x20
-#define DCB_VF_PROT_NEC_DRIVE_BIT 6
 #define DCB_VF_PROT_NEC_DRIVE 0x40
 #define DCB_TSD_INVALID_PARTITION 1
 #define DCB_TSD_BAD_MBR 1
-#define DCB_TSD_USER_LETTERS_CHECKED_BIT 1
 #define DCB_TSD_USER_LETTERS_CHECKED 0x02
-#define DCB_TSD_FIRST_USER_CHECK_BIT 2
 #define DCB_TSD_FIRST_USER_CHECK 0x04
 #define DCB_TSD_BID_SET_GEOM 0x08
-#define DCB_TSD_USER_SET_BIT 4
 #define DCB_TSD_USER_SET 0x10
 #define DCB_TSD_NO_USER_INT13 0x20
-#define DCB_TSD_PROTMODE_INT_13_BIT 6
 #define DCB_TSD_PROTMODE_INT_13 0x40
-#define DCB_TSD_NONEXIST_PARTITION_BIT 7
-#define DCB_TSD_NONEXIST_PARTITION 0x80
 #define DCB_TSD_MBPB_PBR 0x0100
-#define DCB_TSD_RBPB_INIT_BIT 0x09
 #define DCB_TSD_RBPB_INIT 0x0200
 #define DCB_TSD_MBPB_INIT 0x0400
 #define DCB_TSD_APPARENT_PBR 0x0800
@@ -90,21 +62,13 @@
 #define DCB_TSD_ACTUAL_SET 0x2000
 #define DCB_TSD_ACTUAL_PRE_SET 0x4000
 #define DCB_TSD_APPARENT_PRE_SET 0x8000
-#define DCB_DEV_SPINDOWN_SUPPORTED_BIT 31
 #define DCB_DEV_SPINDOWN_SUPPORTED (-2147483648)
-#define DCB_DEV_SPUN_DOWN_BIT 30
 #define DCB_DEV_SPUN_DOWN 0x40000000
-#define DCB_DEV_IO_ACTIVE_BIT 29
 #define DCB_DEV_IO_ACTIVE 0x20000000
-#define DCB_DEV_INT13_CONFIGURED_BIT 28
 #define DCB_DEV_INT13_CONFIGURED 0x10000000
-#define DCB_DEV_NO_ASPICAM_BIT 27
 #define DCB_DEV_NO_ASPICAM 0x08000000
-#define DCB_DEV_REMOVAL_PENDING_BIT 26
 #define DCB_DEV_REMOVAL_PENDING 0x04000000
-#define DCB_DEV_RMM_INT13_BIT 25
 #define DCB_DEV_RMM_INT13 0x02000000
-#define DCB_DEV_TSD_PROCESSED_BIT 24
 #define DCB_DEV_TSD_PROCESSED 0x01000000
 #define DCB_DEV_SINGLE_FLOPPY 0x00800000
 #define DCB_DEV_REAL_MODE 0x00400000
@@ -116,9 +80,7 @@
 #define DCB_DEV_SYNC_MED_CHG_SUPPORT 0x00010000
 #define DCB_DEV_PHYSICAL 0x8000
 #define DCB_DEV_LOGICAL 0x4000
-#define DCB_DEV_LOGICAL_BIT 14
 #define DCB_DEV_RMM 0x2000
-#define DCB_DEV_RMM_BIT 13
 #define DCB_DEV_UNCERTAIN_MEDIA 0x1000
 #define DCB_DEV_ROM_CFG_REQ 0x0800
 #define DCB_DEV_MUST_CONFIGURE 0x0400
@@ -129,21 +91,14 @@
 #define DCB_DEV_SERIAL_CMD 0x10
 #define DCB_DEV_REMOTE 0x08
 #define DCB_DEV_REMOVABLE 0x04
-#define DCB_DEV_REMOVABLE_BIT 2
 #define DCB_DEV_WRITEABLE 0x02
 #define DCB_DEV_INT13_DRIVE 0x01
 #define DCB_DEV2_THREAD_LOCK 0x01
-#define DCB_DEV2_THREAD_LOCK_BIT 0
 #define DCB_DEV2_ATAPI_DEVICE 0x02
-#define DCB_DEV2_ATAPI_DEVICE_BIT 1
 #define DCB_DEV2_DMF_DISK 0x04
-#define DCB_DEV2_DMF_DISK_BIT 2
 #define DCB_DEV2_I13_COPY_PROT 0x08
-#define DCB_DEV2_I13_COPY_PROT_BIT 3
 #define DCB_DEV2_FAIL_FORMAT 0x10
-#define DCB_DEV2_FAIL_FORMAT_BIT 4
 #define DCB_DEV2_FLOPTICAL 0x20
-#define DCB_DEV2_FLOPTICAL_BIT 5
 #if VXD_WINVER >= 0x040A
 #define DCB_DEV2_IDE_FLOPTICAL 0x40
 #define DCB_DEV2_IDE_FLOPTICAL_BIT 6
@@ -167,7 +122,6 @@
 #define DCB_dmd_lock_unlock_media 0x00010000
 #define DCB_dmd_load_eject_media 0x00020000
 #define DCB_dmd_clear_media_chg 0x00040000
-#define DCB_dmd_serialize_bit 19
 #define DCB_dmd_serialize 0x00080000
 #define DCB_dmd_prot_mode 0x00100000
 #define DCB_dmd_no_xclusive 0x00200000
@@ -175,7 +129,6 @@
 #if VXD_WINVER >= 0x040A
 #define DCB_dmd_preload 0x00800000
 #endif
-#define DCB_dmd_rsrv 0xE2
 struct _DCB_cd_entry {
   PVOID DCB_cd_io_address;
   ULONG DCB_cd_flags;
@@ -340,15 +293,6 @@ struct _DCB_floppy {
 };
 typedef struct _DCB_floppy DCB_floppy;
 typedef struct _DCB_floppy *pDCB_floppy;
-struct _DCB_disk_geometry {
-  ULONG sector_cnt[2];
-  ULONG blk_size;
-  ULONG head_cnt;
-  ULONG cyl_cnt;
-  ULONG spt;
-};
-typedef struct _DCB_disk_geometry DCB_disk_geometry;
-typedef struct _DCB_disk_geometry *pDCB_disk_geometry;
 #if VXD_WINVER >= 0x040A
 struct _DCB_cdrom {
   DCB DCB_filler_2;

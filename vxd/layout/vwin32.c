@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-headers.py: the layouts of <vwin32.h> as the 98 DDK's
-   compiler laid them out. */
+/* The layouts of <vwin32.h> as the 98 DDK's compiler lays them out (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <vwin32.h>
 #include <stddef.h>
@@ -28,21 +28,9 @@ A(offsetof(struct DIOCParams, lpcbBytesReturned) == 32)
 A(offsetof(struct DIOCParams, lpoOverlapped) == 36)
 A(offsetof(struct DIOCParams, hDevice) == 40)
 A(offsetof(struct DIOCParams, tagProcess) == 44)
-A(sizeof(struct DIOCRegs) == 28)
-A(offsetof(struct DIOCRegs, reg_EBX) == 0)
-A(offsetof(struct DIOCRegs, reg_EDX) == 4)
-A(offsetof(struct DIOCRegs, reg_ECX) == 8)
-A(offsetof(struct DIOCRegs, reg_EAX) == 12)
-A(offsetof(struct DIOCRegs, reg_EDI) == 16)
-A(offsetof(struct DIOCRegs, reg_ESI) == 20)
-A(offsetof(struct DIOCRegs, reg_Flags) == 24)
 A(sizeof(struct _OVERLAPPED) == 20)
 A(offsetof(struct _OVERLAPPED, O_Internal) == 0)
 A(offsetof(struct _OVERLAPPED, O_InternalHigh) == 4)
 A(offsetof(struct _OVERLAPPED, O_Offset) == 8)
 A(offsetof(struct _OVERLAPPED, O_OffsetHigh) == 12)
 A(offsetof(struct _OVERLAPPED, O_hEvent) == 16)
-A(sizeof(struct _R0OBJTYPETABLE) == 12)
-A(offsetof(struct _R0OBJTYPETABLE, ott_dwSize) == 0)
-A(offsetof(struct _R0OBJTYPETABLE, ott_pfnFree) == 4)
-A(offsetof(struct _R0OBJTYPETABLE, ott_pfnDup) == 8)

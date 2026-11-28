@@ -1,5 +1,5 @@
-/* Made by tools/gen-vxd-inc.py: the layouts of <vmd.h> as MASM lays out
-   the 98 DDK's vmd.inc. */
+/* The layouts of <vmd.h> as MASM lays out the 98 DDK's vmd.inc (checked
+   locally against the DDK; no DDK file is used). */
 #define VXD_WINVER 0x040A
 #include <vmd.h>
 #include <stddef.h>
@@ -61,15 +61,3 @@ A(offsetof(GRAPHICSCURSOR, wHeight) == 8)
 A(offsetof(GRAPHICSCURSOR, wHotX) == 10)
 A(offsetof(GRAPHICSCURSOR, wHotY) == 12)
 A(offsetof(GRAPHICSCURSOR, wType) == 14)
-A(sizeof(Int10Notify) == 5)
-A(offsetof(Int10Notify, FunctionNumber) == 0)
-A(offsetof(Int10Notify, NextNotifyStruc) == 1)
-A(sizeof(SMALLTEXTCURSOR) == 18)
-A(offsetof(SMALLTEXTCURSOR, tc) == 0)
-A(offsetof(SMALLTEXTCURSOR, Blocks) == 12)
-A(sizeof(SMALLGRAPHICSCURSOR) == 80)
-A(offsetof(SMALLGRAPHICSCURSOR, gc) == 0)
-A(offsetof(SMALLGRAPHICSCURSOR, Masks) == 16)
-A(sizeof(SMALLCURSOR) == 80)
-A(offsetof(SMALLCURSOR, smgc) == 0)
-A(offsetof(SMALLCURSOR, smtc) == 0)
