@@ -19,7 +19,7 @@
  * clang-retro took the first part of this file from ReactOS
  * (sdk/include/psdk/d3dnthal.h), which puts it in the public domain, and
  * changed its includes. The last part (from D3DNTHAL_DP2OPERATION on)
- * is clang-retro's own (AGPL-3.0-only), as its comment says.
+ * is clang-retro's own (Apache-2.0 WITH LLVM-exception), as its comment says.
  */
 
 #ifndef __DDK_D3DNTHAL_H
@@ -256,7 +256,7 @@ typedef struct _D3DNTHAL_CALLBACKS3 {
  * published documentation of the d3dnthal.h interface (the DirectX 6
  * and 7 command stream that D3dDrawPrimitives2 receives, and the device
  * capabilities). No text of a Microsoft header is used.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  * Copyright (C) clang-retro contributors. */
 
 /* D3dDrawPrimitives2's command buffer: a list of D3DNTHAL_DP2COMMAND,

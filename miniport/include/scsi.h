@@ -2,7 +2,7 @@
  * ME: the CDB layouts, the SCSI operation codes (SCSIOP_*), sense data and
  * inquiry data.
  *
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  * Copyright (C) clang-retro contributors.
  *
  * Written for clang-retro. No text of a Microsoft header is used. The

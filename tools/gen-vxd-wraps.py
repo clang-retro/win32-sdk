@@ -95,7 +95,10 @@ def main():
     os.makedirs(a.stubs, exist_ok=True)
     out = ["/* vxdsvc.h: the services of the VMM and the VxDs of Windows 3.1,",
            "   95, 98 and ME. Made by gen-vxd-wraps.py from vxd-services.txt;",
-           "   include vxd.h, which includes this. */",
+           "   include vxd.h, which includes this.",
+           "",
+           "   SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception",
+           "   Copyright (C) clang-retro contributors. */",
            "#ifndef CLANG_RETRO_VXDSVC_H",
            "#define CLANG_RETRO_VXDSVC_H", ""]
     by_version = {}

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # VxD services: device, device ID, service number, name,
 # convention, first Windows version that has it.
 #
