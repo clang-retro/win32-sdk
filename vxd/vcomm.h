@@ -13,7 +13,10 @@
    are those of the 95, 98 and ME DDKs' vcomm.h (packed: PortData's
    bMSRShadow, wFlags and LossByte share a dword). The Win32 versions of
    the DCB and COMMPROP, in <winbase.h>, are different structures; do not
-   include both headers. */
+   include both headers.
+
+   SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+   Copyright (C) clang-retro contributors. */
 #ifndef VXD_VCOMM_H
 #define VXD_VCOMM_H
 

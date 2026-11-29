@@ -4,7 +4,7 @@
    them: _alldiv, _aulldiv, _allrem and _aullrem, on top of libgcc's
    __divdi3 and the like.
 
-   SPDX-License-Identifier: AGPL-3.0-only
+   SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
    Copyright (C) clang-retro contributors. */
 #define VXD_MSVC_DIV(NAME, GCC)                                             \
   __asm__(".text\n.globl " NAME "\n" NAME ":\n"                            \

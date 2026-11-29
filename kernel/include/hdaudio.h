@@ -10,7 +10,10 @@
    hdaudio.h first came with the Vista WDK. GUID_HDAUDIO_BUS_INTERFACE
    is the interface XP's bus driver has; _BDL is the one with buffer
    descriptor lists. Include <initguid.h> first in one source file to
-   define the GUIDs. */
+   define the GUIDs.
+
+   SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+   Copyright (C) clang-retro contributors. */
 #ifndef WDM_HDAUDIO_H
 #define WDM_HDAUDIO_H
 
