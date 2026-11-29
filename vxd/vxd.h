@@ -1,7 +1,7 @@
 /* vxd.h: virtual device drivers (VxDs) for Windows 3.1 (386 enhanced
    mode), 95, 98 and ME with clang, from clang-retro/win32-sdk.
 
-   SPDX-License-Identifier: AGPL-3.0-only
+   SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
    Copyright (C) clang-retro contributors.
 
    A VxD is a 32-bit flat ring-0 module in the LE format that the Virtual

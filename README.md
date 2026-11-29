@@ -1343,9 +1343,10 @@ people use a modified version over a network, you must offer the
 program's complete source under the same license.
 
 The driver headers written from Microsoft's documentation (`1394.h`,
-`dxmini.h`, `hidport.h` and part of `d3dnthal.h`), the Windows 9x SCSI
-miniport headers (`miniport.h`, `scsi.h`) and the VxD subsystem headers
-and service lists are under the Apache License 2.0 with LLVM Exceptions
+`dxmini.h`, `hdaudio.h`, `hidport.h` and part of `d3dnthal.h`), the
+Windows 9x SCSI miniport headers (`miniport.h`, `scsi.h`) and all of the
+VxD files (`vxd.h`, the subsystem headers, `vxdsvc.h`, `libvxd.a` and the
+service lists) are under the Apache License 2.0 with LLVM Exceptions
 (`Apache-2.0 WITH LLVM-exception`), the licence of LLVM. The text is in
 [LICENSE-Apache-2.0-WITH-LLVM-exception.txt](LICENSE-Apache-2.0-WITH-LLVM-exception.txt).
 [NOTICE.md](NOTICE.md) tells which file has which licence.

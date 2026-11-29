@@ -1,7 +1,7 @@
 /* libvxd.a: the C functions that clang may call on its own in a VxD
    (structure copies and the like), which no VxD can import.
 
-   SPDX-License-Identifier: AGPL-3.0-only
+   SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
    Copyright (C) clang-retro contributors. */
 typedef __SIZE_TYPE__ size_t;
 
