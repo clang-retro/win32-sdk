@@ -2,7 +2,7 @@
  * (the kind of driver that HIDUSB.SYS is), for Windows 98, ME, 2000 and
  * later.
  *
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  * Copyright (C) clang-retro contributors.
  *
  * Written for clang-retro from Microsoft's published documentation of

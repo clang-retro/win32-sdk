@@ -1,7 +1,7 @@
 /* 1394.h: the IEEE 1394 (FireWire) bus interface for client drivers, for
  * Windows 98, 98 SE, ME (1394BUS.SYS), 2000 and later.
  *
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  * Copyright (C) clang-retro contributors.
  *
  * Written for clang-retro from Microsoft's published documentation of

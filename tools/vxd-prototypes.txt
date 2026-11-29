@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # The parameter types of the VxD services called like C functions:
 # name, return type, parameter types. Read from the DDK help: from the
 # C prototype of a service, or else from the parameters of its

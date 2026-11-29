@@ -1,6 +1,6 @@
 /* miniport.h: the types of a SCSI miniport for Windows 95, 98 and ME.
  *
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  * Copyright (C) clang-retro contributors.
  *
  * Written for clang-retro. No text of a Microsoft header is used.
