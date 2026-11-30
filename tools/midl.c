@@ -4,7 +4,7 @@
  * Takes the options of Microsoft's MIDL compiler as Visual C++ projects
  * pass them (/tlb, /h, /iid, /proxy, /dlldata, /out, /I, /D, /env,
  * /mktyplib203 and the rest) and runs widl, which sits next to it, once
- * for each output. The include and library paths of a clang-dos sysroot
+ * for each output. The include and library paths of a clang-retro sysroot
  * come first, so imports of the system IDL files (oaidl.idl, ocidl.idl)
  * and importlib("stdole2.tlb") work with no setup.
  *

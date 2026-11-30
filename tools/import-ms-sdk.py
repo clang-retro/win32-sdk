@@ -3,7 +3,7 @@
 
 Microsoft's kits can't be redistributed, so this repository and the
 toolchain package hold no Microsoft files. Run this on your own copies of
-the kits, once, to add them to an unpacked clang-dos toolchain package:
+the kits, once, to add them to an unpacked clang-retro toolchain package:
 
     import-ms-sdk.py --sdks DIR PACKAGE [KIT...]
 
@@ -860,7 +860,7 @@ def import_vxd_kit(name, kitdirs, package):
     lines = [
         "# %s (imported with import-ms-sdk.py): compile with -c and link"
         % kit["name"],
-        "# with share/clang-dos/vxd-link.py --kit %s" % sysname,
+        "# with share/clang-retro/vxd-link.py --kit %s" % sysname,
         "--target=%s" % kit["triple"],
         "-nostdlibinc",
         "-fms-compatibility-version=%s" % kit["msc"],
@@ -927,7 +927,7 @@ def import_masm_vxd_kit(name, kitdirs, package):
         "# %s (imported with import-ms-sdk.py): C headers made from its"
         % kit["name"],
         "# include files. Compile with -c and link with",
-        "# share/clang-dos/vxd-link.py --win31",
+        "# share/clang-retro/vxd-link.py --win31",
         "@win31-vxd.cfg",
         "-isystem <CFGDIR>/../sysroots/%s/include" % sysname,
     ]
@@ -958,7 +958,7 @@ HEADER_FIXES = {
 # example CString::Format of MFC 7.1. clang does not inline a function that
 # uses its builtins.
 STDARG_BUILTINS = """
-/* clang-dos: clang's va_start, va_arg and va_end (import-ms-sdk.py). */
+/* clang-retro: clang's va_start, va_arg and va_end (import-ms-sdk.py). */
 #if defined(__clang__) && defined(_M_IX86)
 #undef va_start
 #undef va_arg
@@ -1180,8 +1180,8 @@ def move_extern_templates(incdir):
     with open(p, "wb") as f:
         f.write(text.encode("latin-1"))
     for home, ms in moved.items():
-        guard = "_CLANG_DOS_EXTERN_" + home.upper()
-        end = ("\n/* clang-dos: these come from iosfwd (import-ms-sdk.py). */\n"
+        guard = "_CLANG_RETRO_EXTERN_" + home.upper()
+        end = ("\n/* clang-retro: these come from iosfwd (import-ms-sdk.py). */\n"
                "#if defined(_DLL) && !defined(CRTDLL2) && !defined(%s)\n"
                "#define %s\n_STD_BEGIN\n" % (guard, guard) +
                "".join(m.group(0).replace("\r\n", "\n") for m in ms) +
@@ -1223,7 +1223,7 @@ def fix_cxx_headers(incdir):
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHIM = "clang-dos-ms-intrin-shim.h"
+SHIM = "clang-retro-ms-intrin-shim.h"
 
 
 def fix_old_libs(libdir, libs, llvm_lib):

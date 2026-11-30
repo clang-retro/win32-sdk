@@ -1,14 +1,14 @@
 #!/bin/sh
-# Make the redistributable Win32 SDK archive from an assembled clang-dos
+# Make the redistributable Win32 SDK archive from an assembled clang-retro
 # package (dos-sdk's packaging/assemble.sh):
 #
 #   tools/make-dist.sh PACKAGE OUTPUT.tar.xz
 #
-# The archive unpacks over a clang-dos package (or next to its bin/):
+# The archive unpacks over a clang-retro package (or next to its bin/):
 #   bin/<target>.cfg                the --config files of the Windows targets
 #   sysroots/<name>/                the five mingw-w64 sysroots and the
 #                                   picolibc one, each with share/licenses/
-#   share/clang-dos/                check-imports.py, msvcrt-versions.txt,
+#   share/clang-retro/                check-imports.py, msvcrt-versions.txt,
 #                                   kernel-versions.txt,
 #                                   wdm9x-exports.txt,
 #                                   scsiport9x-exports.txt, vxd-link.py,
@@ -16,10 +16,10 @@
 #                                   vxd-check.py, build-modern-sysroot.sh
 #                                   (and except3.S, its libntseh.a),
 #                                   README
-#   share/clang-dos/ddk/            the test driver and its client
-#   share/clang-dos/ddk-include/    the DDK headers mingw-w64 lacks, for
+#   share/clang-retro/ddk/            the test driver and its client
+#   share/clang-retro/ddk-include/    the DDK headers mingw-w64 lacks, for
 #                                   fix-ddk-headers.sh
-#   share/clang-dos/vxd/            the test VxD and its client
+#   share/clang-retro/vxd/            the test VxD and its client
 #   share/licenses/win32-sdk/       the licences (see NOTICE.md)
 # Sysroots made by tools/import-ms-sdk.py from Microsoft's kits are left
 # out, as they cannot be passed on.
@@ -30,7 +30,7 @@ names="win9x-msvcrt win9x-crtdll win2k-xp win-vista win-vista-x64"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 d=$stage/win32-sdk
-mkdir -p "$d/bin" "$d/sysroots" "$d/share/clang-dos/docs" \
+mkdir -p "$d/bin" "$d/sysroots" "$d/share/clang-retro/docs" \
   "$d/share/licenses/win32-sdk"
 for f in "$here"/cfg/*.cfg; do cp "$f" "$d/bin/"; done
 for n in $names; do
@@ -55,11 +55,11 @@ cp "$here/tools/check-imports.py" "$here/tools/msvcrt-versions.txt" \
   "$here/scripts/build-modern-sysroot.sh" \
   "$here/scripts/fix-ddk-headers.sh" "$here/kernel/except3.S" \
   "$here/tools/vxd-link.py" "$here/tools/drvsign.py" \
-  "$here/tools/vxd-check.py" "$d/share/clang-dos/"
-cp -R "$here/tests/ddk" "$d/share/clang-dos/ddk"
-cp -R "$here/kernel/include" "$d/share/clang-dos/ddk-include"
-cp -R "$here/vxd" "$d/share/clang-dos/vxd"
-cp "$here/README.md" "$d/share/clang-dos/docs/win32-README.md"
+  "$here/tools/vxd-check.py" "$d/share/clang-retro/"
+cp -R "$here/tests/ddk" "$d/share/clang-retro/ddk"
+cp -R "$here/kernel/include" "$d/share/clang-retro/ddk-include"
+cp -R "$here/vxd" "$d/share/clang-retro/vxd"
+cp "$here/README.md" "$d/share/clang-retro/docs/win32-README.md"
 cp "$here/LICENSE" "$d/share/licenses/win32-sdk/LICENSE"
 cp "$here/NOTICE.md" "$d/share/licenses/win32-sdk/NOTICE.md"
 cp "$here/LICENSE-Apache-2.0-WITH-LLVM-exception.txt" "$d/share/licenses/win32-sdk/"

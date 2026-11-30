@@ -6,10 +6,10 @@
 # C99/C11 printf, long double, wide characters and locale functions, which
 # msvcrt.dll lacks.
 #
-#   LLVM_SRC      clang-dos/llvm checkout
+#   LLVM_SRC      clang-retro/llvm checkout
 #   MINGW_SRC     mingw-w64 checkout (the Windows API headers and import
 #                 libraries; its C library headers and CRT are left out)
-#   PICOLIBC_SRC  clang-dos/picolibc checkout (with libos/win32)
+#   PICOLIBC_SRC  clang-retro/picolibc checkout (with libos/win32)
 #   BIN           directory with clang, llvm-ar, llvm-ranlib, llvm-dlltool,
 #                 llvm-nm
 #   SYSROOT       output sysroot

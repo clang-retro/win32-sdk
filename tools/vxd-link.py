@@ -135,7 +135,7 @@ def main():
     ap.add_argument("-v", action="store_true", help="show the directives")
     ap.add_argument("inputs", nargs="+")
     a = ap.parse_args()
-    # In the package this script is in share/clang-dos/; in the repository,
+    # In the package this script is in share/clang-retro/; in the repository,
     # in tools/.
     pkg = os.path.normpath(os.path.join(HERE, "..", ".."))
     jwlink = a.jwlink or default(shutil.which("jwlink") or "jwlink",

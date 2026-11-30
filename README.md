@@ -3,11 +3,11 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Win32](https://clang-retro.github.io/assets/brand/badges/win32.svg)](https://clang-retro.github.io/win32-sdk/)
 
-The 32 and 64-bit Windows part of the clang-dos SDK: scripts that build
-mingw-w64 sysroots for clang from [clang-dos/llvm](https://github.com/clang-dos/llvm)
+The 32 and 64-bit Windows part of the clang-retro SDK: scripts that build
+mingw-w64 sysroots for clang from [clang-retro/llvm](https://github.com/clang-retro/llvm)
 that run on Win32s, Windows NT 3.1 to 4.0, Windows 95, 98 and ME, 2000 and
 XP, and Vista to 11, the `--config` files for each, an import checker and
-the tests. It was split out of [clang-dos/dos-sdk](https://github.com/clang-dos/dos-sdk)
+the tests. It was split out of [clang-retro/dos-sdk](https://github.com/clang-retro/dos-sdk)
 (its `win9x/` directory and the Windows parts of `packaging/`), which still
 builds the toolchain packages and takes these sysroots from here.
 
@@ -124,7 +124,7 @@ its own test suite runs on Windows 9x. The sysroot holds:
 
 Everything is compiled for an 80386 (`CPU=i386`), which Windows 95 and NT
 run on. An 80386 has no `BSWAP`, `XADD` or `CMPXCHG`. For `-march=i386`
-clang-dos/llvm swaps bytes with shifts and makes atomic writes calls to
+clang-retro/llvm swaps bytes with shifts and makes atomic writes calls to
 `__sync_*` functions in compiler-rt's builtins (`libgcc.a`). On an 80486
 or later those use `LOCK XADD` and `LOCK CMPXCHG`; on an 80386 they take a
 lock, which costs a `Sleep` only when two threads write atomics at once.
@@ -355,13 +355,13 @@ clang++ --target=i586-pc-windows5.1-gnu --sysroot=$SYSROOT -fuse-ld=lld \
   code has CMOV, which a Pentium MMX or K6 lacks. As for 9x, there is no
   SSE unless `-march` asks for it.
 * `__thread` and `thread_local` use emulated TLS, as with GCC: the clang
-  in clang-dos/llvm uses it by default for MinGW triples below 6.0, since
+  in clang-retro/llvm uses it by default for MinGW triples below 6.0, since
   before Vista Windows sets up native TLS only for the program and the
   DLLs loaded with it, not for one loaded with `LoadLibrary`.
   `-fno-emulated-tls` turns it off.
 * `build-cxx.sh` adds a static libc++, libc++abi and libunwind (DWARF
   unwinding). With the sysroot's `_WIN32_WINNT` below 0x0600, the libc++
-  in clang-dos/llvm uses no Vista functions:
+  in clang-retro/llvm uses no Vista functions:
   * threads: `std::mutex` is a `CRITICAL_SECTION` and
     `std::condition_variable` a queue of waiting threads with an event
     each; `call_once` is an interlocked flag; thread-specific data uses
@@ -399,7 +399,7 @@ clang++ --config=nt351.cfg -O2 hello.cpp -o hello.exe
 ```
 
 Their headers are for Windows before 2000 (`_WIN32_WINNT` 0x0400), for
-which the libc++ in clang-dos/llvm also does without what 9x, NT 3.x and
+which the libc++ in clang-retro/llvm also does without what 9x, NT 3.x and
 NT 4.0 lack. On top of the 2000/XP code (below):
 
 * threads: a mutex is a count of waiting threads and a semaphore, since 9x
@@ -429,7 +429,7 @@ sysroot (below) replaces it.
 ### picolibc instead of the system C runtime
 
 The `win32-picolibc` sysroot, built by `scripts/build-picolibc.sh`, has
-[picolibc](https://github.com/clang-dos/picolibc) (its `libos/win32`
+[picolibc](https://github.com/clang-retro/picolibc) (its `libos/win32`
 layer) as the C library in place of `msvcrt.dll` and `crtdll.dll`, and
 libc++ built on it. Programs link it statically and import only
 `kernel32.dll` and the system DLLs they call themselves, so one program
@@ -489,7 +489,7 @@ clang++ --config=win32-picolibc-emutls.cfg -shared plugin.cpp -o plugin.dll
 ### What does not work
 
 * PE TLS callbacks never run on 9x. `__thread` variables work in an EXE;
-  with clang-dos/llvm's default of emulated TLS for versions before 6.0
+  with clang-retro/llvm's default of emulated TLS for versions before 6.0
   they work in DLLs too. C++ `thread_local` destructors do not run on 9x.
 
 ### Checking imports
@@ -618,7 +618,7 @@ them stdcall, as the DDK builds them with `cl -Gz`; mingw-w64 left them
 cdecl), makes `<ndis.h>` compile next to `<ntddndis.h>`
 and adds a comma its `NdisMWanIndicateReceiveComplete` lacks. It also
 copies in the DDK headers mingw-w64 lacks, from `kernel/include`
-(`share/clang-dos/ddk-include` in the package): `<hidport.h>`, `<1394.h>`,
+(`share/clang-retro/ddk-include` in the package): `<hidport.h>`, `<1394.h>`,
 `<ddrawint.h>`, `<d3dnthal.h>`, `<dvp.h>`, `<dxmini.h>` and `<hdaudio.h>`. `build-win9x.sh` and
 `build-modern-sysroot.sh` run it on each sysroot.
 
@@ -641,7 +641,7 @@ mingw-w64's `<portcls.h>` and `-lportcls`, the import library
 
 ```sh
 clang --config=nt4-ddk.cfg -O2 mydriver.c -lportcls -o mydriver.sys
-python3 share/clang-dos/check-imports.py --wdm 98se mydriver.sys
+python3 share/clang-retro/check-imports.py --wdm 98se mydriver.sys
 ```
 
 Port class and kernel streaming (KS.SYS) grew in each version: 98's
@@ -668,7 +668,7 @@ the driver loads only on ME and later:
 
 ```sh
 clang --config=nt4-ddk.cfg -O2 myusb.c -lusbd9x -o myusb.sys
-python3 share/clang-dos/check-imports.py --wdm 98 myusb.sys
+python3 share/clang-retro/check-imports.py --wdm 98 myusb.sys
 ```
 
 HID drivers link mingw-w64's `-lhidparse` and `-lhidclass` (include
@@ -754,7 +754,7 @@ documentation, and `tests/ddk/wdm-layout/` checks their layouts:
 ```sh
 clang --config=nt4-ddk.cfg -O2 -shared -Wl,--entry,_DrvEnableDriver@12 \
   mydisp.c -lwin32k -o mydisp.dll
-python3 share/clang-dos/check-imports.py --nt 4.0 mydisp.dll
+python3 share/clang-retro/check-imports.py --nt 4.0 mydisp.dll
 ```
 
 Video miniports (`<miniport.h>`, `<video.h>`, `-lvideoprt`) that do
@@ -777,8 +777,8 @@ source file:
 
 ```sh
 clang --config=nt4-ddk.cfg -O2 -g myusb.c -lusbd9x -o myusb.sys
-python3 share/clang-dos/mapsym.py myusb.sys      # writes myusb.sym
-python3 share/clang-dos/mapsym.py --dump --lines myusb.sym
+python3 share/clang-retro/mapsym.py myusb.sys      # writes myusb.sym
+python3 share/clang-retro/mapsym.py --dump --lines myusb.sym
 ```
 
 For WinDbg (and KD) on NT 4.0 and later, build with `-g -gcodeview` and
@@ -809,7 +809,7 @@ caught a division by zero (with a `__finally` inside);
 `tests/ddk/client.c` talks to it. Wine runs drivers as services, so
 
 ```sh
-CFGDIR=~/clang-dos/bin sh tests/ddk/run-tests.sh
+CFGDIR=~/clang-retro/bin sh tests/ddk/run-tests.sh
 ```
 
 builds it with each `*-ddk.cfg` at `-O0` and `-O2`, checks it with
@@ -822,7 +822,7 @@ Windows', so a real Windows is still the final test.
 ### Signing drivers
 
 64-bit Vista and later load only signed drivers. `tools/drvsign.py`
-(`share/clang-dos/drvsign.py` in the package; Python only, no signtool,
+(`share/clang-retro/drvsign.py` in the package; Python only, no signtool,
 makecert, makecat or OpenSSL) signs them for test-signing:
 
 ```sh
@@ -878,7 +878,7 @@ DDK headers have Windows 2000's (80 and 140 bytes), which it refuses.
 
 ```sh
 clang --config=win95-miniport.cfg -O2 myadapter.c -o myadapter.mpd
-python3 share/clang-dos/check-imports.py --miniport myadapter.mpd
+python3 share/clang-retro/check-imports.py --miniport myadapter.mpd
 ```
 
 * `<miniport.h>`, `<srb.h>` and `<scsi.h>` (in
@@ -913,8 +913,8 @@ JWlink:
 
 ```sh
 clang --config=win95-vxd.cfg -O2 -c hello.c -o hello.o
-python3 share/clang-dos/vxd-link.py -o HELLO.VXD hello.o
-python3 share/clang-dos/vxd-check.py --dynamic HELLO.VXD
+python3 share/clang-retro/vxd-link.py -o HELLO.VXD hello.o
+python3 share/clang-retro/vxd-check.py --dynamic HELLO.VXD
 ```
 
 `<vxd.h>` has what a VxD written in C needs, with no Microsoft headers:
@@ -1037,7 +1037,7 @@ and records the events it got in the registry:
 
 ```sh
 clang --config=win95-vxd.cfg -O2 -c iospdr.c -o iospdr.o
-python3 share/clang-dos/vxd-link.py --name IOSPDR -o IOSPDR.PDR iospdr.o
+python3 share/clang-retro/vxd-link.py --name IOSPDR -o IOSPDR.PDR iospdr.o
 ```
 
 `vxd-link.py --version 1.2.3.4` adds a VERSIONINFO resource the way
@@ -1128,7 +1128,7 @@ registry, sets a time-out and an event from init code and answers from
 pageable code. `vxd/provider.c` provides services, V86 and PM entry
 points and two Win32 services. `client.c`, `vxd/apitest.c` (a DOS
 program) and `vxd/w32svc.c` call it, and all three ran on Windows 98 SE.
-`CFGDIR=~/clang-dos/bin sh vxd/run-tests.sh` builds `hello.c` as a
+`CFGDIR=~/clang-retro/bin sh vxd/run-tests.sh` builds `hello.c` as a
 dynamic, static and Windows 3.1 VxD, and `services.c`, `provider.c`,
 `async.c`, `hook.c` and `bios.c` as dynamic ones, at `-O0`, `-O2` and
 `-Os`, and checks each build. No emulator runs VxDs, so with `WIN9X_RUN`
@@ -1146,12 +1146,12 @@ with them should come with mingw-w64's runtime notice
 mingw-w64 build.
 
 ```sh
-sh tools/make-dist.sh ~/clang-dos-linux-x86_64 win32-sdk.tar.xz
+sh tools/make-dist.sh ~/clang-retro-linux-x86_64 win32-sdk.tar.xz
 ```
 
-makes the SDK on its own from an unpacked clang-dos package: the five
+makes the SDK on its own from an unpacked clang-retro package: the five
 sysroots, their config files, the checkers and the licences, laid out to
-unpack over a clang-dos package. dos-sdk's toolchain workflow makes it
+unpack over a clang-retro package. dos-sdk's toolchain workflow makes it
 with every package. Sysroots imported from Microsoft's own kits
 (`tools/import-ms-sdk.py`, below) are never put in it.
 
@@ -1165,7 +1165,7 @@ the toolchain package has any of their files: run the script once on your
 own copies to add them to an unpacked toolchain package.
 
 ```sh
-python3 tools/import-ms-sdk.py --sdks /path/to/WindowsSDKs ~/clang-dos
+python3 tools/import-ms-sdk.py --sdks /path/to/WindowsSDKs ~/clang-retro
 clang --config=ms-nt351.cfg -O2 hello.c -o hello.exe
 ```
 
@@ -1322,7 +1322,7 @@ C++ 4.0 to .NET 2003. They use the Microsoft C++ ABI of that compiler and
 its runtime DLLs (`msvcrt.dll`, `msvcp60.dll`, `mfc42.dll`, ...):
 
 ```sh
-python3 tools/import-ms-sdk.py --sdks /path/to/WindowsSDKs ~/clang-dos xp-vc6
+python3 tools/import-ms-sdk.py --sdks /path/to/WindowsSDKs ~/clang-retro xp-vc6
 clang++ --config=ms-xp-vc6.cfg -O2 app.cpp vendor.lib -o app.exe
 ```
 

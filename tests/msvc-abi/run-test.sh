@@ -2,8 +2,8 @@
 # Tests clang's Microsoft C++ ABI for old Visual C++ against code that a real
 # Visual C++ compiled, in Wine (or on Windows, with WINE empty).
 #
-#   PACKAGE=~/clang-dos DDK=/path/to/WINDDK sh tests/msvc-abi/run-test.sh
-#   PACKAGE=~/clang-dos KIT=vc60 VCDIR=/path/to/VS sh tests/msvc-abi/run-test.sh
+#   PACKAGE=~/clang-retro DDK=/path/to/WINDDK sh tests/msvc-abi/run-test.sh
+#   PACKAGE=~/clang-retro KIT=vc60 VCDIR=/path/to/VS sh tests/msvc-abi/run-test.sh
 #
 # PACKAGE    the toolchain package, with a C++ kit imported by
 #            tools/import-ms-sdk.py (KIT, default xp-vc6)

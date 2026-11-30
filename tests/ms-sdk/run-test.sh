@@ -9,7 +9,7 @@
 set -e
 : "${BIN:?set BIN}"
 here=$(cd "$(dirname "$0")" && pwd)
-# In the toolchain package this folder is share/clang-dos/ms-sdk, next to
+# In the toolchain package this folder is share/clang-retro/ms-sdk, next to
 # import-ms-sdk.py.
 import=$here/../import-ms-sdk.py
 [ -f "$import" ] || import=$here/../../tools/import-ms-sdk.py
