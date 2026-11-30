@@ -4,7 +4,7 @@
 # (msvcrt.dll), NT 3.x, Win32s and 95 (crtdll.dll), or 2000 and XP.
 #
 #   LLVM_SRC  llvm-project checkout with the changes to libc++ and libunwind
-#             for Windows before Vista (clang-dos/llvm)
+#             for Windows before Vista (clang-retro/llvm)
 #   BIN       directory with clang, llvm-ar, llvm-ranlib, llvm-nm
 #   SYSROOT   sysroot from build-win9x.sh
 #   WORK      build directory (default: ./build-win32-cxx)

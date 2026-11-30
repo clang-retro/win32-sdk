@@ -1,6 +1,6 @@
 #!/bin/sh
-# Build one of the 32 and 64-bit Windows sysroots of the clang-dos toolchain
-# package with the clang-dos tools in BIN.
+# Build one of the 32 and 64-bit Windows sysroots of the clang-retro toolchain
+# package with the clang-retro tools in BIN.
 #
 #   build-sysroot.sh NAME OUTPUT
 #
@@ -15,10 +15,10 @@
 #                   win-vista-x64   the same, 64-bit
 #   OUTPUT          the sysroot directory
 #   BIN             directory with clang, llvm-ar and so on
-#   LLVM_SRC        clang-dos/llvm checkout
+#   LLVM_SRC        clang-retro/llvm checkout
 #   MINGW_SRC       mingw-w64 checkout
 #   LIBUNICOWS_SRC  unpacked libunicows-1.1.2-src.tar.gz (win9x-msvcrt)
-#   PICOLIBC_SRC    clang-dos/picolibc checkout (win32-picolibc)
+#   PICOLIBC_SRC    clang-retro/picolibc checkout (win32-picolibc)
 #   WORK            build directory (default: ./build-sysroot-NAME)
 #   WIDL            a widl for the build machine (optional; otherwise one is
 #                   built from MINGW_SRC with HOST_CC or cc)

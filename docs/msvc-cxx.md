@@ -51,8 +51,8 @@ python3 tools/vc-from-cd.py vc71 "/path/to/Visual C++ .NET 2003" cd1 cd2
 To make the kits:
 
 ```sh
-python3 tools/import-ms-sdk.py --sdks /path/to/WindowsSDKs ~/clang-dos xp-vc6
-python3 tools/import-ms-sdk.py --kit-dir "vc60=/path/to/Microsoft Visual Studio" ~/clang-dos vc60
+python3 tools/import-ms-sdk.py --sdks /path/to/WindowsSDKs ~/clang-retro xp-vc6
+python3 tools/import-ms-sdk.py --kit-dir "vc60=/path/to/Microsoft Visual Studio" ~/clang-retro vc60
 ```
 
 To build programs and DLLs:
@@ -174,9 +174,9 @@ definition, and an explicit specialization without `template<>`.
 `cl.exe`, headers and libraries of that Visual C++.
 
 ```sh
-PACKAGE=~/clang-dos DDK="/path/to/5.2.3970.1830 DDK (unpacked)/WINDDK" \
+PACKAGE=~/clang-retro DDK="/path/to/5.2.3970.1830 DDK (unpacked)/WINDDK" \
 MFC42_DLL=/path/to/mfc42.dll sh tests/msvc-abi/run-test.sh
-PACKAGE=~/clang-dos KIT=vc60 VCDIR="/path/to/Visual C++ 6.0" \
+PACKAGE=~/clang-retro KIT=vc60 VCDIR="/path/to/Visual C++ 6.0" \
 MFC42_DLL=/path/to/mfc42.dll sh tests/msvc-abi/run-test.sh
 ```
 

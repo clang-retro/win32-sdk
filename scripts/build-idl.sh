@@ -31,7 +31,7 @@ if [ -z "$WIDL" ]; then
   mkdir -p "$b"
   (
     cd "$b"
-    # widl is ordinary C: the clang-dos tools on PATH are for the targets.
+    # widl is ordinary C: the clang-retro tools on PATH are for the targets.
     env CC="${HOST_CC:-cc}" CFLAGS="-O2" \
       "$MINGW_SRC/mingw-w64-tools/widl/configure" --prefix="$WORK/widl" \
       --target=i686-w64-mingw32 >configure.log 2>&1 || { cat configure.log; exit 1; }

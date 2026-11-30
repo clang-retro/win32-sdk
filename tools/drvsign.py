@@ -591,7 +591,7 @@ def main():
         description="Test-sign drivers and make catalogs.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("newcert", help="make a test certificate")
-    p.add_argument("--subject", default="clang-dos test driver signing")
+    p.add_argument("--subject", default="clang-retro test driver signing")
     p.add_argument("--years", type=int, default=10)
     p.add_argument("--hash", choices=("sha256", "sha1"), default="sha256")
     p.add_argument("--bits", type=int, default=2048)

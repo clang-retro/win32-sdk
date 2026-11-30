@@ -45,6 +45,6 @@ ErrorControl  = 1               ; normal
 ServiceBinary = %12%\clanghello.sys
 
 [Strings]
-Provider = "clang-dos"
-Desc     = "clang-dos test driver"
-Disk     = "clang-dos test driver disk"
+Provider = "clang-retro"
+Desc     = "clang-retro test driver"
+Disk     = "clang-retro test driver disk"

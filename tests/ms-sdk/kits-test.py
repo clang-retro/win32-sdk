@@ -88,7 +88,7 @@ def main():
     ap.add_argument("--wine", action="store_true", help="run them in Wine")
     ap.add_argument("--out", default=".")
     ap.add_argument("--stock-clang", action="store_true",
-                    help="a clang without clang-dos's MSVC changes: pass the"
+                    help="a clang without clang-retro's MSVC changes: pass the"
                     " subsystem version to the linker by hand")
     a, extra = ap.parse_known_args()
     a.extra = [x for x in extra if x != "--"]
