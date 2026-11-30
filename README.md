@@ -1,5 +1,8 @@
 # win32-sdk
 
+[![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
+[![target: Win32](https://clang-retro.github.io/assets/brand/badges/win32.svg)](https://clang-retro.github.io/win32-sdk/)
+
 The 32 and 64-bit Windows part of the clang-dos SDK: scripts that build
 mingw-w64 sysroots for clang from [clang-dos/llvm](https://github.com/clang-dos/llvm)
 that run on Win32s, Windows NT 3.1 to 4.0, Windows 95, 98 and ME, 2000 and
