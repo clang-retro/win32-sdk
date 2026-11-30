@@ -3,7 +3,7 @@
 # laid out as the NT 3.1 and NT 3.51 Win32 SDKs are (upper-case names, a C
 # runtime library whose objects ask for /DEFAULTLIB:LIBC), import them into
 # a fake package and build a program with a config file. The real kits are
-# tested by hand (see README).
+# tested by hand (see docs/ms-sdks.md).
 #
 #   BIN=~/llvm/build/bin sh tests/ms-sdk/run-test.sh
 set -e
