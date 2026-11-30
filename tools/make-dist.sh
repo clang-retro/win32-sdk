@@ -62,7 +62,6 @@ cp -R "$here/vxd" "$d/share/clang-retro/vxd"
 cp "$here/README.md" "$d/share/clang-retro/docs/win32-README.md"
 cp "$here/LICENSE" "$d/share/licenses/win32-sdk/LICENSE"
 cp "$here/NOTICE.md" "$d/share/licenses/win32-sdk/NOTICE.md"
-cp "$here/LICENSE-Apache-2.0-WITH-LLVM-exception.txt" "$d/share/licenses/win32-sdk/"
 cp "$here/kernel/include/LICENSE-docs-code.txt" \
   "$d/share/licenses/win32-sdk/microsoft-docs-code-LICENSE.txt"
 # The licences that every sysroot carries (build-sysroot.sh), once more at

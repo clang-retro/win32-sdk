@@ -33,6 +33,7 @@ clang --config=win95.cfg -Os hello.c -o hello.exe
 
 ## License
 
-The SDK is under the GNU Affero General Public License, version 3 only.
+The SDK is under the Apache License v2.0 with LLVM Exceptions, the
+license of the LLVM Project.
 Refer to [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) and
 [docs/license.md](docs/license.md).
