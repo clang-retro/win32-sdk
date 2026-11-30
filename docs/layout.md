@@ -1,0 +1,31 @@
+# Repository layout
+
+The repository has these files and directories:
+
+```
+build-sysroot.sh                 builds one of the package's sysroots (below)
+scripts/build-win9x.sh           mingw-w64 sysroot for 9x, NT 3.x/4.0, 2000/XP
+scripts/build-unicows.sh         adds libunicows to it
+scripts/build-cxx.sh             adds libc++, libc++abi and libunwind (9x to XP)
+scripts/build-libstdcxx.sh       adds libstdc++, GCC's C++ library (optional)
+scripts/libstdcxx/               its GCC patch and thread functions
+scripts/build-modern-sysroot.sh  sysroot for Vista and later, with libc++
+scripts/fix-ddk-headers.sh       fixes mingw-w64's DDK headers in a sysroot
+scripts/fix-api-headers.sh       corrects API header declarations to match the SDK
+scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
+idl/stdole2.idl                  the OLE Automation type library's source
+tools/midl.c                     midl, a MIDL-compatible front end for widl
+cfg/                             --config files for the toolchain package
+                                 (*-ddk.cfg for kernel-mode drivers)
+tools/check-imports.py           checks a program's or driver's imports for a
+                                 Windows version
+tools/kernel-versions.txt        which NT kernel has each function, for it
+tools/gen-kernel-versions.py     makes kernel-versions.txt from the DDKs
+tools/import-ms-sdk.py           sysroots from your own copies of Microsoft's kits
+tools/ms_oldlib.py               its fixes for the libraries of 1993-96 kits
+tools/ms-intrin-shim.h           its fix for the Server 2003 DDK's winnt.h
+tools/msvcrt-versions.txt        which msvcrt.dll has each function
+tools/gen-msvcrt-versions.py     makes msvcrt-versions.txt
+tests/                           the tests, run in Wine
+tests/ddk/                       the test driver and its tests
+```
