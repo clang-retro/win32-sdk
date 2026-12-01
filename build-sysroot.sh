@@ -79,6 +79,12 @@ if [ -n "${GCC_SRC:-}" ] && [ "$name" != win32-picolibc ]; then
 fi
 # Declarations in the API headers corrected to match the Windows SDK's.
 sh "$here/scripts/fix-api-headers.sh"
+# The imports of the Win32 SDKs that mingw-w64's import libraries do not
+# have (defs/lib32, 32-bit sysroots only).
+case $name in
+win-vista-x64) ;;
+*) WORK=$WORK/imports sh "$here/scripts/add-imports.sh" ;;
+esac
 # Visual C++'s COM support library, for comdef.h and #import. Not for
 # win32-picolibc, whose C library lacks what comdef.h needs (sprintf_s,
 # <new.h>).

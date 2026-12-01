@@ -1,0 +1,12 @@
+; Imports of ole32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libole32.a. They are the exports
+; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "OLE32.DLL"
+EXPORTS
+?WdtpInterfacePointer_UserFree@@YGXPAUIUnknown@@@Z
+?WdtpInterfacePointer_UserMarshal@@YGPAEPAU_USER_MARSHAL_CB@@KPAEPAUIUnknown@@ABU_GUID@@@Z
+?WdtpInterfacePointer_UserSize@@YGKPAU_USER_MARSHAL_CB@@KKPAUIUnknown@@ABU_GUID@@@Z
+?WdtpInterfacePointer_UserUnmarshal@@YGPAEPAU_USER_MARSHAL_CB@@PAEPAPAUIUnknown@@ABU_GUID@@@Z
+CoGetTIDFromIPID@4

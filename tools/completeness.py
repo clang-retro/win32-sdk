@@ -23,7 +23,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ms_oldlib  # noqa: E402
 
 HEADER_EXTS = (".h", ".hpp", ".hxx", ".inl", ".idl")
+# The entry points that Windows and COM call in each DLL. Programs do not
+# import them, so they are not part of the API that a sysroot must supply.
+ENTRY_POINTS = {"DllCanUnloadNow", "DllGetClassObject", "DllRegisterServer",
+                "DllUnregisterServer", "DllInstall", "DllEntryPoint",
+                "DllInitialize", "DLLInit", "WEP"}
+# The folders and headers of a kit that are for the Alpha, MIPS and PowerPC
+# processors. They do not apply to an x86 or x64 sysroot.
+OTHER_CPU_DIRS = {"alpha", "mips", "ppc"}
+OTHER_CPU_HEADERS = {"alphaops.h"}
 IDENT_CALL = re.compile(rb"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+# A function declared with a function typedef: "MAPIINITIALIZE MAPIInitialize;".
+IDENT_TYPEDEF_DECL = re.compile(
+    rb"^[ \t]*(?:extern[ \t]+)?[A-Z][A-Z0-9_]*[ \t]+([A-Za-z_][A-Za-z0-9_]*)[ \t]*;",
+    re.M)
+IDENT_DEFINE = re.compile(rb"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_][A-Za-z0-9_]*)",
+                          re.M)
 
 
 def undecorate(sym):
@@ -106,7 +121,8 @@ def library_imports(path):
 def scan_libs(libdir):
     """Return {DLL: set of C names} for every library in a directory."""
     out = {}
-    for root, _, files in os.walk(libdir):
+    for root, dirs, files in os.walk(libdir):
+        dirs[:] = [x for x in dirs if x.lower() not in OTHER_CPU_DIRS]
         for f in sorted(files):
             if not f.lower().endswith((".lib", ".a")):
                 continue
@@ -117,11 +133,15 @@ def scan_libs(libdir):
 
 def scan_headers(incdir):
     """Return (set of header names in lower case, set of identifiers that
-    are followed by "(") for every header in a directory tree."""
+    are followed by "(", that a #define defines, or that a function typedef
+    declares) for every header in a directory tree."""
     names, idents = set(), set()
-    for root, _, files in os.walk(incdir):
+    for root, dirs, files in os.walk(incdir):
+        dirs[:] = [x for x in dirs if x.lower() not in OTHER_CPU_DIRS]
         for f in files:
             if not f.lower().endswith(HEADER_EXTS):
+                continue
+            if f.lower() in OTHER_CPU_HEADERS:
                 continue
             names.add(f.lower())
             try:
@@ -129,6 +149,8 @@ def scan_headers(incdir):
             except OSError:
                 continue
             idents.update(x.decode("latin1") for x in IDENT_CALL.findall(text))
+            for rx in (IDENT_DEFINE, IDENT_TYPEDEF_DECL):
+                idents.update(x.decode("latin1") for x in rx.findall(text))
     return names, idents
 
 
@@ -138,12 +160,16 @@ def cmd_scan(args):
     for libdir in args.lib:
         for dll, names in scan_libs(libdir).items():
             imports.setdefault(dll, set()).update(names)
-    headers = set()
+    headers, idents = set(), set()
     for incdir in args.include:
-        headers |= scan_headers(incdir)[0]
+        h, i = scan_headers(incdir)
+        headers |= h
+        idents |= i
+    declared = {n for names in imports.values() for n in names if n in idents}
     ref = {
         "name": args.name,
         "headers": sorted(headers),
+        "declared": sorted(declared),
         "imports": {k: sorted(v) for k, v in sorted(imports.items())},
     }
     with open(args.output, "w") as f:
@@ -166,15 +192,16 @@ def measure(ref, sysroot):
     ref_headers = set(ref["headers"])
     per_dll, f_have, f_total, d_have, d_total, missing = {}, 0, 0, 0, 0, {}
     dll_have = 0
+    declared = set(ref.get("declared", []))
     for dll, names in ref["imports"].items():
-        names = set(names)
+        names = set(names) - ENTRY_POINTS
         got = got_imports.get(dll, set())
         have = names & got
         per_dll[dll] = (len(have), len(names))
         f_have += len(have)
         f_total += len(names)
         dll_have += bool(got)
-        c = {n for n in names if not n.startswith("?")}
+        c = {n for n in names if n in declared}
         d_have += len(c & idents)
         d_total += len(c)
         if names - got:

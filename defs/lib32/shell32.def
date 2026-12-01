@@ -1,0 +1,151 @@
+; Imports of shell32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libshell32.a. They are the exports
+; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "SHELL32.DLL"
+EXPORTS
+AddCommasW@8 @203 NONAME
+ArrangeWindows@20 @184 NONAME
+CallCPLEntry16@24 @166 NONAME
+CheckEscapesA@8
+Control_FillCache_RunDLL@16
+Control_FillCache_RunDLLA@16
+Control_FillCache_RunDLLW@16
+DAD_DragEnter@4 @130 NONAME
+DAD_SetDragImageFromListView@12 @177 NONAME
+Desktop_UpdateBriefcaseOnEvent@8 @139 NONAME
+DragQueryInfo@8 @76 NONAME
+ExitWindowsDialog@4 @60 NONAME
+ExtractVersionResource16W@8
+FOOBAR1217@12 @1217 NONAME
+FileIconInit@4 @660 NONAME
+FileMenu_AbortInitMenu@0 @120 NONAME
+FileMenu_AddFilesForPidl@28 @125 NONAME
+FileMenu_AppendFilesForPidl@12 @124 NONAME
+FileMenu_AppendItem@24 @115 NONAME
+FileMenu_Create@20 @114 NONAME
+FileMenu_DeleteAllItems@4 @104 NONAME
+FileMenu_DeleteItemByCmd@8 @117 NONAME
+FileMenu_DeleteItemByIndex@8 @140 NONAME
+FileMenu_DeleteMenuItemByFirstID@8 @141 NONAME
+FileMenu_DeleteSeparator@4 @142 NONAME
+FileMenu_Destroy@4 @118 NONAME
+FileMenu_DrawItem@8 @105 NONAME
+FileMenu_EnableItemByCmd@12 @143 NONAME
+FileMenu_FindSubMenuByPidl@8 @106 NONAME
+FileMenu_GetItemExtent@8 @144 NONAME
+FileMenu_GetLastSelectedItemPidls@12 @107 NONAME
+FileMenu_HandleMenuChar@8 @108 NONAME
+FileMenu_InitMenuPopup@4 @109 NONAME
+FileMenu_InsertUsingPidl@24 @110 NONAME
+FileMenu_Invalidate@4 @111 NONAME
+FileMenu_MeasureItem@8 @112 NONAME
+FileMenu_ReplaceUsingPidl@20 @113 NONAME
+FileMenu_TrackPopupMenuEx@24 @116 NONAME
+FindExeDlgProc@16
+ILGetDisplayName@8 @15 NONAME
+ILGlobalClone@4 @20 NONAME
+ILGlobalFree@4 @156 NONAME
+ILLoadFromStream@8 @26 NONAME
+Int64ToString@28 @209 NONAME
+InvalidateDriveType@4 @65 NONAME
+LargeIntegerToString@24 @210 NONAME
+Link_AddExtraDataSection@8 @206 NONAME
+Link_ReadExtraDataSection@8 @207 NONAME
+Link_RemoveExtraDataSection@8 @208 NONAME
+NTSHChangeNotifyDeregister@4 @641 NONAME
+NTSHChangeNotifyRegister@24 @640 NONAME
+OleStrToStrN@16 @78 NONAME
+ParseField@16 @58 NONAME
+PathAddBackslash@4 @32 NONAME
+PathAppend@8 @36 NONAME
+PathBuildRoot@8 @30 NONAME
+PathCombine@12 @37 NONAME
+PathFileExists@4 @45 NONAME
+PathFindExtension@4 @31 NONAME
+PathFindFileName@4 @34 NONAME
+PathFindOnPath@8 @145 NONAME
+PathGetArgs@4 @52 NONAME
+PathGetDriveNumber@4 @57 NONAME
+PathGetExtension@12 @158 NONAME
+PathIsDirectory@4 @159 NONAME
+PathIsRelative@4 @40 NONAME
+PathIsRoot@4 @29 NONAME
+PathIsSameRoot@8 @650 NONAME
+PathIsUNC@4 @39 NONAME
+PathMatchSpec@8 @46 NONAME
+PathParseIconLocation@4 @249 NONAME
+PathProcessCommand@16 @653 NONAME
+PathQuoteSpaces@4 @55 NONAME
+PathRemoveArgs@4 @251 NONAME
+PathRemoveBlanks@4 @33 NONAME
+PathRemoveExtension@4 @250 NONAME
+PathRemoveFileSpec@4 @35 NONAME
+PathSetDlgItemPath@12 @48 NONAME
+PathStripPath@4 @38 NONAME
+PathStripToRoot@4 @50 NONAME
+PathUnquoteSpaces@4 @56 NONAME
+Printer_AddPrinterPropPages@8 @212 NONAME
+Printer_LoadIconsW@12 @205 NONAME
+Printers_GetPidl@8 @211 NONAME
+Printers_RegisterWindowW@16 @213 NONAME
+Printers_UnregisterWindow@8 @214 NONAME
+RLBuildListOfPaths@0 @146 NONAME
+RealDriveTypeFlags@8 @525 NONAME
+ReceiveAddToRecentDocs@8 @647 NONAME
+RegisterShellHook@8 @181 NONAME
+RunDll_CallEntry16@20 @122 NONAME
+RunFileDlg@24 @61 NONAME
+SHAbortInvokeCommand@0 @198 NONAME
+SHAllocShared@12 @520 NONAME
+SHChangeNotifyReceive@16 @643 NONAME
+SHChangeNotifyUpdateEntryList@16 @5 NONAME
+SHChangeRegistrationReceive@8 @646 NONAME
+SHCreateDefClassObject@20 @70 NONAME
+SHCreateLinks@20 @172 NONAME
+SHDllGetClassObject@12 @128 NONAME
+SHFindComputer@8 @91 NONAME
+SHFlushClipboard@0 @121 NONAME
+SHFreeShared@8 @523 NONAME
+SHFreeUnusedLibraries@0 @123 NONAME
+SHGetFileIcon@16 @199 NONAME
+SHGetNetResource@16 @69 NONAME
+SHGetSpecialFolderPath@16 @175 NONAME
+SHGlobalDefect@4 @197 NONAME
+SHHandleDiskFull@8 @185 NONAME
+SHIsBadInterfacePtr@8 @84 NONAME
+SHLoadOLE@4 @151 NONAME
+SHLocalAlloc@8 @200 NONAME
+SHLocalFree@4 @201 NONAME
+SHLocalReAlloc@12 @202 NONAME
+SHLockShared@8 @521 NONAME
+SHNetConnectionDialog@12 @160 NONAME
+SHOutOfMemoryMessageBox@12 @126 NONAME
+SHRegCloseKey@4 @505 NONAME
+SHRegDeleteKeyW@8 @512 NONAME
+SHRegOpenKeyA@12 @506 NONAME
+SHRegOpenKeyW@12 @507 NONAME
+SHRegQueryValueA@16 @508 NONAME
+SHRegQueryValueExA@24 @509 NONAME
+SHRegQueryValueExW@24 @511 NONAME
+SHRegQueryValueW@16 @510 NONAME
+SHRegisterDragDrop@8 @86 NONAME
+SHRevokeDragDrop@4 @87 NONAME
+SHRunControlPanel@8 @161 NONAME
+SHStartNetConnectionDialog@12 @215 NONAME
+SHUnlockShared@4 @522 NONAME
+SHWaitForFileToOpen@12 @97 NONAME
+SHWaitOp_Operate@8 @648 NONAME
+SHWinHelp@16 @127 NONAME
+SetAppStartingCursor@8 @99 NONAME
+ShortSizeFormatW@8 @204 NONAME
+StrCpyNA@12
+StrCpyNW@12
+StrNCpyA@12
+StrNCpyW@12
+StrRetToStrN@16 @96 NONAME
+StrToOleStr@8 @163 NONAME
+StrToOleStrN@16 @79 NONAME
+Win32CreateDirectory@8 @93 NONAME
+Win32RemoveDirectory@4 @94 NONAME

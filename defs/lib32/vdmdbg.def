@@ -1,0 +1,10 @@
+; Imports of vdmdbg.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libvdmdbg.a. They are the exports
+; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "VDMDBG.DLL"
+EXPORTS
+VDMEnumTaskWOWEx@12
+VDMStartTaskInWOW@12
+VDMTerminateTaskWOW@8

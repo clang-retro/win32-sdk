@@ -3,7 +3,7 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Win32](https://clang-retro.github.io/assets/brand/badges/win32.svg)](https://clang-retro.github.io/win32-sdk/)
 
-Completeness: 91% ([how we measure it](docs/completeness.md))
+Completeness: 99% ([how we measure it](docs/completeness.md))
 
 The 32-bit and 64-bit Windows SDK builds mingw-w64 sysroots for clang
 from [clang-retro/llvm](https://github.com/clang-retro/llvm). The
