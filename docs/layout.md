@@ -11,7 +11,16 @@ scripts/build-libstdcxx.sh       adds libstdc++, GCC's C++ library (optional)
 scripts/libstdcxx/               its GCC patch and thread functions
 scripts/build-modern-sysroot.sh  sysroot for Vista and later, with libc++
 scripts/fix-ddk-headers.sh       fixes mingw-w64's DDK headers in a sysroot
-scripts/fix-api-headers.sh       corrects API header declarations to match the SDK
+scripts/fix-api-headers.sh       corrects API header declarations to match the SDK,
+                                 and adds the headers and declarations of include/
+scripts/add-imports.sh           adds the imports of defs/lib32/ to the import
+                                 libraries of a 32-bit sysroot
+defs/lib32/                      the imports of the 1995-96 kits that mingw-w64
+                                 does not have (.def files)
+include/                         the headers of the 1995-96 kits that mingw-w64
+                                 does not have
+include/retro/                   the declarations that mingw-w64's headers do not
+                                 have (<name>-ext.h, for <name>.h)
 scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
 idl/stdole2.idl                  the OLE Automation type library's source
 tools/midl.c                     midl, a MIDL-compatible front end for widl
@@ -22,6 +31,8 @@ tools/check-imports.py           checks a program's or driver's imports for a
 tools/kernel-versions.txt        which NT kernel has each function, for it
 tools/gen-kernel-versions.py     makes kernel-versions.txt from the DDKs
 tools/completeness.py            measures the sysroots against a Microsoft kit
+tools/kit-defs.py                writes the imports of a kit that a sysroot does
+                                 not have
 tools/import-ms-sdk.py           sysroots from your own copies of Microsoft's kits
 tools/ms_oldlib.py               its fixes for the libraries of 1993-96 kits
 tools/ms-intrin-shim.h           its fix for the Server 2003 DDK's winnt.h

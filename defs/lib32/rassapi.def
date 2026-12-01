@@ -1,0 +1,22 @@
+; Imports of rassapi.dll. mingw-w64 has no import library for this DLL, so
+; scripts/add-imports.sh makes librassapi.a from this file. The names are the
+; exports that the Win32 SDKs for NT 3.51 and NT 4.0 import
+; (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "RASSAPI.DLL"
+EXPORTS
+RasAdminCompressPhoneNumber @13 NONAME
+RasAdminDLLInit @1 NONAME
+RasAdminFreeBuffer@4 @10 NONAME
+RasAdminGetErrorString@12 @14 NONAME
+RasAdminGetUserAccountServer@12 @4 NONAME
+RasAdminGetUserParms@8 @12 NONAME
+RasAdminPortClearStatistics@8 @7 NONAME
+RasAdminPortDisconnect@8 @9 NONAME
+RasAdminPortEnum@12 @5 NONAME
+RasAdminPortGetInfo@20 @6 NONAME
+RasAdminServerGetInfo@8 @8 NONAME
+RasAdminSetUserParms@12 @11 NONAME
+RasAdminUserGetInfo@12 @3 NONAME
+RasAdminUserSetInfo@12 @2 NONAME

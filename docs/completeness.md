@@ -1,19 +1,20 @@
 # Completeness
 
 The README shows one completeness percentage. This page tells how we
-calculate it and gives the result for each area.
+calculate it, gives the result for each area and tells what we add to
+mingw-w64 to get it.
 
 ## The result
 
-Completeness is **91%**. The reference is the Win32 SDK for Windows NT 4.0
-and Windows 95 (August 1996). The sysroot is `win9x-msvcrt` from the
-nightly toolchain package of 1 December 2026.
+Completeness is **99%**. The reference is the Win32 SDK for Windows NT 4.0
+and Windows 95 (August 1996). The sysroot is `win9x-msvcrt`, made by
+`build-sysroot.sh` from this repository.
 
 | Reference kit | Headers | Import libraries | Functions | Declarations | Completeness |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Win32 SDK, NT 4.0 and 95 (August 1996) | 94.2% | 97.2% | 92.1% | 82.1% | **91%** |
-| Win32 SDK, NT 3.51 (June 1995) | 91.5% | 100.0% | 96.6% | 85.6% | 93% |
-| Server 2003 SP1 DDK, XP libraries (`lib/wxp/i386`, `inc/wxp`) | 89.8% | 51.6% | 63.9% | 68.9% | 68% |
+| Win32 SDK, NT 4.0 and 95 (August 1996) | 100.0% | 98.3% | 99.8% | 99.9% | **99%** |
+| Win32 SDK, NT 3.51 (June 1995) | 100.0% | 100.0% | 100.0% | 100.0% | 100% |
+| Server 2003 SP1 DDK, XP libraries (`lib/wxp/i386`, `inc/wxp`) | 90.1% | 53.1% | 64.8% | 97.1% | 76% |
 
 The README uses the NT 4.0 and 95 kit. It is the last complete Win32 SDK
 that is in the scope of this repository, and it has the API of Windows
@@ -34,15 +35,28 @@ number.
 | Headers | A header file of the kit (`.h`, `.hpp`, `.hxx`, `.inl`, `.idl`) | A header with the same name is in `include/` (the case of the letters is ignored) |
 | Import libraries | A DLL that an import library of the kit imports from | An import library in `lib/` imports one or more functions from that DLL |
 | Functions | A pair of DLL name and function name in an import library of the kit | An import library in `lib/` imports the same function from the same DLL |
-| Declarations | A function name from the functions area (C names only) | A header in `include/` has the name followed by `(` |
+| Declarations | A function of the functions area that a header of the kit declares | A header in `include/` declares the same name |
+
+The script reads all the folders under the `LIB` and `INCLUDE` folders of
+the kit. It does not read these items:
+
+* The folders `ALPHA`, `MIPS` and `PPC`, and the header `alphaops.h`.
+  They are for other processors.
+* The entry points that Windows and COM call in a DLL
+  (`DllGetClassObject`, `DllCanUnloadNow`, `DllRegisterServer`,
+  `DllUnregisterServer`, `DllInstall`, `DllEntryPoint`, `DllInitialize`,
+  `DLLInit` and `WEP`). Programs do not import them.
 
 The script compares the C names of the functions. It removes the `__imp_`
 prefix, the leading underscore and the `@N` suffix of `__stdcall` and
 `__fastcall` names. It does not compare the argument sizes.
 
-The declarations area is an approximate measure. It finds the name of the
-function in a prototype or in a function-like macro. It does not examine
-the parameter types.
+The declarations area is an approximate measure. A header declares a name
+when the name is followed by `(`, when a `#define` defines the name, or
+when a function typedef declares it (`MAPIINITIALIZE MAPIInitialize;`).
+The area counts only the functions that the headers of the kit declare.
+Many exports of the kits have no declaration, because Microsoft did not
+document them.
 
 ## The functions of each DLL
 
@@ -50,60 +64,114 @@ This table is for the NT 4.0 and 95 kit.
 
 | DLL | Have | Reference | Percent |
 | --- | ---: | ---: | ---: |
-| advapi32.dll | 373 | 397 | 93.9% |
+| advapi32.dll | 397 | 397 | 100.0% |
 | avicap32.dll | 6 | 6 | 100.0% |
 | avifil32.dll | 74 | 74 | 100.0% |
-| comctl32.dll | 89 | 137 | 64.9% |
-| comdlg32.dll | 23 | 24 | 95.8% |
+| cap.dll | 4 | 4 | 100.0% |
+| comctl32.dll | 137 | 137 | 100.0% |
+| comdlg32.dll | 24 | 24 | 100.0% |
 | d3drm.dll | 21 | 21 | 100.0% |
-| ddraw.dll | 7 | 19 | 36.8% |
+| ddraw.dll | 7 | 17 | 41.1% |
+| dflayout.dll | 1 | 1 | 100.0% |
+| dlcapi.dll | 3 | 3 | 100.0% |
 | dplay.dll | 0 | 2 | 0.0% |
 | dsound.dll | 3 | 3 | 100.0% |
-| gdi32.dll | 333 | 334 | 99.7% |
+| gdi32.dll | 342 | 342 | 100.0% |
+| glu32.dll | 52 | 52 | 100.0% |
 | imagehlp.dll | 61 | 61 | 100.0% |
 | imm32.dll | 73 | 73 | 100.0% |
-| kernel32.dll | 675 | 741 | 91.0% |
+| kernel32.dll | 753 | 753 | 100.0% |
+| loadperf.dll | 4 | 4 | 100.0% |
+| lsapi32.dll | 10 | 10 | 100.0% |
 | lz32.dll | 12 | 12 | 100.0% |
 | mapi32.dll | 133 | 133 | 100.0% |
-| mpr.dll | 68 | 76 | 89.4% |
+| mfcuia32.dll | 10 | 10 | 100.0% |
+| mgmtapi.dll | 9 | 9 | 100.0% |
+| mpr.dll | 76 | 76 | 100.0% |
 | msacm32.dll | 44 | 44 | 100.0% |
 | msvfw32.dll | 47 | 47 | 100.0% |
 | mswsock.dll | 26 | 26 | 100.0% |
-| ole32.dll | 250 | 255 | 98.0% |
+| nddeapi.dll | 28 | 28 | 100.0% |
+| netapi32.dll | 273 | 273 | 100.0% |
+| ole32.dll | 255 | 255 | 100.0% |
 | oleaut32.dll | 285 | 285 | 100.0% |
 | oledlg.dll | 23 | 23 | 100.0% |
 | olepro32.dll | 7 | 7 | 100.0% |
+| opengl32.dll | 367 | 367 | 100.0% |
+| pdh.dll | 46 | 46 | 100.0% |
+| penwin32.dll | 103 | 103 | 100.0% |
+| pkpd32.dll | 34 | 34 | 100.0% |
 | rasapi32.dll | 73 | 73 | 100.0% |
+| rasdlg.dll | 10 | 10 | 100.0% |
+| rassapi.dll | 14 | 14 | 100.0% |
 | rpcns4.dll | 58 | 58 | 100.0% |
-| rpcrt4.dll | 386 | 419 | 92.1% |
-| setupapi.dll | 214 | 257 | 83.2% |
-| shell32.dll | 206 | 350 | 58.8% |
-| user32.dll | 559 | 559 | 100.0% |
+| rpcrt4.dll | 419 | 419 | 100.0% |
+| setupapi.dll | 257 | 257 | 100.0% |
+| shell32.dll | 350 | 350 | 100.0% |
+| snmpapi.dll | 38 | 38 | 100.0% |
+| sporder.dll | 1 | 1 | 100.0% |
+| svrapi.dll | 20 | 20 | 100.0% |
+| user32.dll | 570 | 570 | 100.0% |
+| vdmdbg.dll | 19 | 19 | 100.0% |
 | version.dll | 14 | 14 | 100.0% |
-| winmm.dll | 194 | 197 | 98.4% |
-| winspool.drv | 136 | 139 | 97.8% |
+| win32spl.dll | 3 | 3 | 100.0% |
+| winmm.dll | 197 | 197 | 100.0% |
+| winspool.drv | 139 | 139 | 100.0% |
 | winstrm.dll | 7 | 7 | 100.0% |
-| wintrust.dll | 1 | 3 | 33.3% |
-| ws2_32.dll | 104 | 105 | 99.0% |
-| wsock32.dll | 72 | 75 | 96.0% |
+| wintrust.dll | 3 | 3 | 100.0% |
+| wow32.dll | 17 | 17 | 100.0% |
+| ws2_32.dll | 104 | 104 | 100.0% |
+| wsock32.dll | 74 | 74 | 100.0% |
+| wst.dll | 1 | 1 | 100.0% |
 
-## The main gaps
+## The gaps
 
-* `kernel32.dll`: the Windows 95 thunk functions (`QT_Thunk`, `FT_Thunk`,
-  `FT_Exit*`, `MapSL`, `MapLS`, `SMapLS*`, `ThunkConnect32` and others)
-  are not in the import library.
-* `shell32.dll` and `comctl32.dll`: the kit exports many functions that
-  Microsoft did not document (`FileMenu_*`, `Path*` without `A` or `W`,
-  the `Str*` and MRU functions of `comctl32.dll`).
-* `setupapi.dll`: the internal helper functions of the 1996 kit
-  (`StringTable*`, `pSetup*` and others) are not in the import library.
-* `ddraw.dll`, `dplay.dll` and `wintrust.dll`: the first DirectDraw and
-  DirectPlay exports, and the 1996 WinTrust functions, are not available.
-* `advapi32.dll`: the provider-independent access functions of NT 4.0
-  (`GrantAccessRights*`, `SetAccessRights*` and others) are not available.
-* Headers: 13 headers of the NT 4.0 and 95 kit are not available. Most of
-  them are for the Alpha, MIPS and PowerPC processors, or for old NetDDE
-  and LAN Manager APIs.
+* `ddraw.dll` and `dplay.dll`: the first DirectDraw and DirectPlay exports
+  are not available. The [softgfx](https://github.com/clang-retro/softgfx)
+  repository supplies DirectDraw and DirectPlay.
+
+## What we add to mingw-w64
+
+mingw-w64 does not have all the exports and declarations of the 1995 and
+1996 kits. `build-sysroot.sh` adds them to each 32-bit sysroot. All of
+these files are our own work. They have names, ordinals and declarations
+only, and no file from a Microsoft kit.
+
+| Files | Contents | Script that adds them |
+| --- | --- | --- |
+| `defs/lib32/*.def` | The imports that mingw-w64's import libraries do not have, in the `.def` syntax of `llvm-dlltool` | `scripts/add-imports.sh` |
+| `include/retro/<name>-ext.h` | The declarations that mingw-w64's `<name>.h` does not have | `scripts/fix-api-headers.sh` |
+| `include/*.h` | The headers that mingw-w64 does not have | `scripts/fix-api-headers.sh` |
+
+`scripts/add-imports.sh` makes an import library with `llvm-dlltool` for
+each `.def` file. When `lib<name>.a` is in the sysroot, the script adds
+only the imports that it does not have. When `lib<name>.a` is not in the
+sysroot, the script makes it. These import libraries are new:
+`liblsapi32.a`, `libpsxdll.a`, `librassapi.a`, `libsporder.a` and
+`libdflayout.a`.
+
+`scripts/fix-api-headers.sh` copies `include/retro/` into the sysroot and
+adds `#include <retro/<name>-ext.h>` at the end of `<name>.h`. It copies
+each header of `include/` only if the sysroot does not have a header with
+that name.
+
+The `@N` suffix of each import is the suffix that our declaration gives.
+When a function has no declaration, the suffix is the one of the kit.
+Some exports of the kits are imported by ordinal. The `.def` files keep
+the ordinal and the `NONAME` flag for them.
+
+Notes:
+
+* The functions of `<lmchdev.h>` (`NetCharDev*` and `NetHandle*`) are not
+  exported by Windows NT 4.0 and later. The header declares them, but no
+  import library has them.
+* The old iostream headers of the NT 3.51 kit (`<iostream.h>`,
+  `<iomanip.h>`, `<streamb.h>`, `<strstrea.h>` and `<stdiostr.h>`) use
+  the standard C++ library. They put the standard names in the global
+  namespace. The classes are the standard classes, thus their behavior
+  can be different from the classes of 1995.
+* `libpsxdll.a` is for programs of the POSIX subsystem of Windows NT.
+  Do not link it with a Win32 program.
 
 ## How to measure again
 
@@ -118,10 +186,10 @@ names and counts.
    ```sh
    K="4.0 W95 SDK (expanded)/sdk/MSTOOLS"
    python3 tools/completeness.py scan --name "Win32 SDK, NT 4.0 and 95" \
-       --lib "$K/LIB/I386" --include "$K/INCLUDE" -o nt40.json
+       --lib "$K/LIB" --include "$K/INCLUDE" -o nt40.json
    ```
 
-3. Unpack a sysroot from the toolchain package, for example
+3. Build a sysroot, or unpack one from the toolchain package, for example
    `clang-retro-sysroot-win9x-msvcrt.tar.xz`.
 4. Compare the sysroot with the names:
 
@@ -139,3 +207,16 @@ SP1 DDK.
 
 When you change the sysroots, measure again. Then update this page and
 the percentage in the README.
+
+## How to add missing imports
+
+`tools/kit-defs.py` writes the imports of a kit that a sysroot does not
+have, with their decorated names, ordinals and `DATA` flags:
+
+```sh
+python3 tools/kit-defs.py --lib "$K/LIB" win9x-msvcrt -o missing.json
+```
+
+Write the imports into `defs/lib32/<name>.def`. Give each function the
+`@N` suffix that its declaration in our headers gives. Then build the
+sysroot again and measure again.

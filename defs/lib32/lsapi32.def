@@ -1,0 +1,18 @@
+; Imports of lsapi32.dll. mingw-w64 has no import library for this DLL, so
+; scripts/add-imports.sh makes liblsapi32.a from this file. The names are the
+; exports that the Win32 SDKs for NT 3.51 and NT 4.0 import
+; (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "LSAPI32.DLL"
+EXPORTS
+LSEnumProviders@8
+LSFreeHandle@4
+LSGetMessage@16
+LSInstall@4
+LSLicenseUnitsGet@24
+LSLicenseUnitsSet@36
+LSQuery@20
+LSRelease@12
+LSRequest@36
+LSUpdate@24

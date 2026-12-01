@@ -1,0 +1,55 @@
+; Imports of comctl32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libcomctl32.a. They are the exports
+; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "COMCTL32.DLL"
+EXPORTS
+AddMRUData@12 @167 NONAME
+AddMRUStringA@8 @153 NONAME
+Alloc@4 @71 NONAME
+CreateMRUListA@4 @151 NONAME
+CreatePage@8 @163 NONAME
+CreateProxyPage@8 @164 NONAME
+DelMRUString@8 @156 NONAME
+DoReaderMode@4 @383 NONAME
+EnumMRUListA@16 @154 NONAME
+FindMRUData@16 @169 NONAME
+FindMRUStringA@12 @155 NONAME
+FindMRUStringW@12 @402 NONAME
+Free@4 @73 NONAME
+GetSize@4 @74 NONAME
+IntlStrEqWorkerA@16 @376 NONAME
+IntlStrEqWorkerW@16 @377 NONAME
+ReAlloc@8 @72 NONAME
+SendNotify@16 @341 NONAME
+SendNotifyEx@20 @342 NONAME
+SetPathWordBreakProc@8 @384 NONAME
+SmoothScrollWindow@4 @382 NONAME
+StrCSpnA@8 @356 NONAME
+StrCSpnIA@8 @374 NONAME
+StrCSpnIW@8 @375 NONAME
+StrCSpnW@8 @364 NONAME
+StrChrA@8 @350 NONAME
+StrChrIA@8 @366 NONAME
+StrChrIW@8 @367 NONAME
+StrChrW@8 @358 NONAME
+StrCmpNA@12 @352 NONAME
+StrCmpNIA@12 @353 NONAME
+StrCmpNIW@12 @361 NONAME
+StrCmpNW@12 @360 NONAME
+StrRChrA@12 @351 NONAME
+StrRChrIA@12 @368 NONAME
+StrRChrIW@12 @369 NONAME
+StrRChrW@12 @359 NONAME
+StrRStrIA@12 @372 NONAME
+StrRStrIW@12 @373 NONAME
+StrStrA@8 @354 NONAME
+StrStrIA@8 @355 NONAME
+StrStrIW@8 @363 NONAME
+StrStrW@8 @362 NONAME
+StrToIntA@4 @357 NONAME
+StrToIntW@4 @365 NONAME
+Str_GetPtrA@12 @233 NONAME
+Str_GetPtrW@12 @235 NONAME
+Str_SetPtrA@8 @234 NONAME

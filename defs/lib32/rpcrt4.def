@@ -1,0 +1,40 @@
+; Imports of rpcrt4.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to librpcrt4.a. They are the exports
+; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "RPCRT4.DLL"
+EXPORTS
+?I_RpcBlockingFunc@@YGJPAX@Z
+?I_RpcSetOleCallback@@YGJPAX@Z
+?PerformRpcInitialization@@YGJXZ
+GlobalMutexClear@0
+GlobalMutexRequest@0
+I_RpcAsyncSendReceive@12
+I_RpcBindingSetAsync@8
+I_RpcGetThreadEvent@0
+I_RpcGetThreadWindowHandle@4
+I_RpcLaunchDatagramReceiveThread@4
+I_RpcServerAllocatePort@8
+I_RpcServerStartListening@4
+I_RpcServerStopListening@0
+I_RpcSetWMsgEndpoint@4
+I_RpcTransCancelMigration@4
+I_RpcTransMaybeMakeReceiveAny@4
+I_RpcTransMaybeMakeReceiveDirect@8
+I_RpcTransPingServer@4
+I_RpcWindowProc@16
+NdrGetPartialBuffer@4
+NdrGetPipeBuffer@12
+NdrIsAppDoneWithPipes@4
+NdrMarkNextActivePipe@8
+NdrPipePull@16
+NdrPipePush@12
+NdrPipeSendReceive@8
+NdrPipesDone@4
+NdrPipesInitialize@24
+NdrpSetRpcSsDefaults@8
+RpcMgmtBindingInqParameter@12
+RpcMgmtBindingSetParameter@12
+RpcMgmtInqParameter@8
+RpcMgmtSetParameter@8
