@@ -11,7 +11,7 @@
 // VT_BYREF ones, are passed as pointers.
 //
 // Part of clang-retro win32-sdk.
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 #include <comdef.h>
 #include <stdarg.h>
 #include <string.h>

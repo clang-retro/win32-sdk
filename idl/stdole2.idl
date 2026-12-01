@@ -10,7 +10,7 @@
  * here, so they are declared in full rather than imported.
  *
  * Part of clang-retro win32-sdk.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 import "wtypes.idl";
 

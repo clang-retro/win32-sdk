@@ -21,7 +21,7 @@
 #   CPU      -march for the library (default: i686)
 #
 # Part of clang-retro win32-sdk.
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 set -e
 : "${BIN:?set BIN}" "${SYSROOT:?set SYSROOT}"
 here=$(cd "$(dirname "$0")/.." && pwd)
