@@ -3,6 +3,8 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Win32](https://clang-retro.github.io/assets/brand/badges/win32.svg)](https://clang-retro.github.io/win32-sdk/)
 
+Completeness: 91% ([how we measure it](docs/completeness.md))
+
 The 32-bit and 64-bit Windows SDK builds mingw-w64 sysroots for clang
 from [clang-retro/llvm](https://github.com/clang-retro/llvm). The
 programs operate on Win32s, Windows NT 3.1 to 4.0, Windows 95, 98 and
@@ -28,6 +30,7 @@ clang --config=win95.cfg -Os hello.c -o hello.exe
 - [C++](docs/cxx.md)
 - [Kernel-mode drivers](docs/drivers.md)
 - [Checks and tests](docs/checks.md)
+- [Completeness](docs/completeness.md)
 - [Repository layout](docs/layout.md)
 - [Documentation site](https://clang-retro.github.io/win32-sdk/)
 
