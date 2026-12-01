@@ -21,6 +21,7 @@ tools/check-imports.py           checks a program's or driver's imports for a
                                  Windows version
 tools/kernel-versions.txt        which NT kernel has each function, for it
 tools/gen-kernel-versions.py     makes kernel-versions.txt from the DDKs
+tools/completeness.py            measures the sysroots against a Microsoft kit
 tools/import-ms-sdk.py           sysroots from your own copies of Microsoft's kits
 tools/ms_oldlib.py               its fixes for the libraries of 1993-96 kits
 tools/ms-intrin-shim.h           its fix for the Server 2003 DDK's winnt.h
