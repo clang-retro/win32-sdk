@@ -1,0 +1,19 @@
+; Imports of ddraw.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libddraw.a. They are the exports that
+; the Win32 SDK for NT 4.0 and Windows 95 imports: the DirectDraw thread
+; lock and the video memory heap functions of <dmemmgr.h> that display
+; drivers call (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DDRAW.DLL"
+EXPORTS
+AcquireDDThreadLock@0
+ReleaseDDThreadLock@0
+DDHAL32_VidMemAlloc@16
+DDHAL32_VidMemFree@12
+VidMemAlloc@12
+VidMemAmountFree@4
+VidMemFini@4
+VidMemFree@8
+VidMemInit@20
+VidMemLargestFree@4
