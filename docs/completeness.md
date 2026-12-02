@@ -6,13 +6,13 @@ mingw-w64 to get it.
 
 ## The result
 
-Completeness is **99%**. The reference is the Win32 SDK for Windows NT 4.0
+Completeness is **100%**. The reference is the Win32 SDK for Windows NT 4.0
 and Windows 95 (August 1996). The sysroot is `win9x-msvcrt`, made by
 `build-sysroot.sh` from this repository.
 
 | Reference kit | Headers | Import libraries | Functions | Declarations | Completeness |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Win32 SDK, NT 4.0 and 95 (August 1996) | 100.0% | 98.3% | 99.8% | 99.9% | **99%** |
+| Win32 SDK, NT 4.0 and 95 (August 1996) | 100.0% | 100.0% | 100.0% | 100.0% | **100%** |
 | Win32 SDK, NT 3.51 (June 1995) | 100.0% | 100.0% | 100.0% | 100.0% | 100% |
 | Server 2003 SP1 DDK, XP libraries (`lib/wxp/i386`, `inc/wxp`) | 90.1% | 53.1% | 64.8% | 97.1% | 76% |
 
@@ -71,10 +71,10 @@ This table is for the NT 4.0 and 95 kit.
 | comctl32.dll | 137 | 137 | 100.0% |
 | comdlg32.dll | 24 | 24 | 100.0% |
 | d3drm.dll | 21 | 21 | 100.0% |
-| ddraw.dll | 7 | 17 | 41.1% |
+| ddraw.dll | 17 | 17 | 100.0% |
 | dflayout.dll | 1 | 1 | 100.0% |
 | dlcapi.dll | 3 | 3 | 100.0% |
-| dplay.dll | 0 | 2 | 0.0% |
+| dplay.dll | 2 | 2 | 100.0% |
 | dsound.dll | 3 | 3 | 100.0% |
 | gdi32.dll | 342 | 342 | 100.0% |
 | glu32.dll | 52 | 52 | 100.0% |
@@ -126,9 +126,14 @@ This table is for the NT 4.0 and 95 kit.
 
 ## The gaps
 
-* `ddraw.dll` and `dplay.dll`: the first DirectDraw and DirectPlay exports
-  are not available. The [softgfx](https://github.com/clang-retro/softgfx)
-  repository supplies DirectDraw and DirectPlay.
+The NT 4.0 and 95 kit and the NT 3.51 kit have no gaps (measured on
+2026-12-02).
+
+The import libraries `libddraw.a` and `libdplay.a` let a program link to
+the `ddraw.dll` and `dplay.dll` of Windows. The
+[softgfx](https://github.com/clang-retro/softgfx) repository supplies a
+DirectDraw and DirectPlay implementation for systems that do not have
+DirectX.
 
 ## What we add to mingw-w64
 
@@ -147,8 +152,8 @@ only, and no file from a Microsoft kit.
 each `.def` file. When `lib<name>.a` is in the sysroot, the script adds
 only the imports that it does not have. When `lib<name>.a` is not in the
 sysroot, the script makes it. These import libraries are new:
-`liblsapi32.a`, `libpsxdll.a`, `librassapi.a`, `libsporder.a` and
-`libdflayout.a`.
+`liblsapi32.a`, `libpsxdll.a`, `librassapi.a`, `libsporder.a`,
+`libdflayout.a` and `libdplay.a`.
 
 `scripts/fix-api-headers.sh` copies `include/retro/` into the sysroot and
 adds `#include <retro/<name>-ext.h>` at the end of `<name>.h`. It copies
@@ -172,6 +177,13 @@ Notes:
   can be different from the classes of 1995.
 * `libpsxdll.a` is for programs of the POSIX subsystem of Windows NT.
   Do not link it with a Win32 program.
+* `libdplay.a` and `<dplay.h>` have `DirectPlayEnumerate`, the function
+  of DirectX 1 and 2. It gets the ANSI names of the service providers.
+  Later versions of DirectX also have `DirectPlayEnumerateA` and
+  `DirectPlayEnumerateW`.
+* `<ddraw.h>` declares `AcquireDDThreadLock` and `ReleaseDDThreadLock`.
+  `<dmemmgr.h>` declares the `VidMem*` functions. `libddraw.a` imports
+  them and the `DDHAL32_VidMem*` functions of display drivers.
 
 ## How to measure again
 

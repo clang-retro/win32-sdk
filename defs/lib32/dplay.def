@@ -1,0 +1,10 @@
+; Imports of dplay.dll, the DirectPlay DLL of DirectX 1 and 2. mingw-w64 has
+; no import library for this DLL, so scripts/add-imports.sh makes
+; libdplay.a from this file. The names are the exports that the Win32 SDK
+; for NT 4.0 and Windows 95 imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DPLAY.DLL"
+EXPORTS
+DirectPlayCreate@12
+DirectPlayEnumerate@8
