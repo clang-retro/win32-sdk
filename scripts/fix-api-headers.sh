@@ -75,12 +75,13 @@ fi
 # Declarations that the Win32 SDKs for NT 3.51 and NT 4.0 have and
 # mingw-w64's headers do not (include/retro/*-ext.h, docs/completeness.md).
 # Each <name>.h includes retro/<name>-ext.h at its end. The headers in
-# include/ that mingw-w64 does not have are copied as they are.
+# include/ (and the .inl files) that mingw-w64 does not have are copied
+# as they are.
 src=$(cd "$(dirname "$0")/.." && pwd)/include
 if [ -d "$src" ]; then
   mkdir -p "$inc/retro"
   cp "$src"/retro/*.h "$inc/retro/"
-  for f in "$src"/*.h; do
+  for f in "$src"/*.h "$src"/*.inl; do
     [ -f "$f" ] || continue
     [ -f "$inc/$(basename "$f")" ] || cp "$f" "$inc/"
   done

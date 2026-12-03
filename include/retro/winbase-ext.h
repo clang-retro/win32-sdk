@@ -78,4 +78,7 @@ WINBOOL WINAPI MakeAbsoluteSD2(PSECURITY_DESCRIPTOR pSelfRelativeSecurityDescrip
 }
 #endif
 
+/* The isolation-aware wrappers, when ISOLATION_AWARE_ENABLED is 1. */
+#include <winbase.inl>
+
 #endif

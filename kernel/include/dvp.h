@@ -36,7 +36,8 @@ DEFINE_GUID( DDVPTYPE_PHILIPS, 0x332CF160L,0xDA61,0x11CF,0x9B,0x06,0x00,0xA0,0xC
 #if defined( _WIN32 )  && !defined( _NO_COM )
 #define COM_NO_WINDOWS_H
 #include <objbase.h>
-#else
+#elif !defined(__IUnknown_FWD_DEFINED__)
+/* Use void only when no COM header declared IUnknown before. */
 #define IUnknown void
 #endif
 
