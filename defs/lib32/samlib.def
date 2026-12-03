@@ -1,0 +1,72 @@
+; Imports of samlib.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libsamlib.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "SAMLIB.DLL"
+EXPORTS
+SamAddMemberToAlias@8
+SamAddMemberToGroup@12
+SamAddMultipleMembersToAlias@12
+SamChangePasswordUser2@16
+SamChangePasswordUser3@24
+SamChangePasswordUser@12
+SamCloseHandle@4
+SamConnect@16
+SamConnectWithCreds@28
+SamCreateAliasInDomain@20
+SamCreateGroupInDomain@20
+SamCreateUser2InDomain@28
+SamCreateUserInDomain@20
+SamDeleteAlias@4
+SamDeleteGroup@4
+SamDeleteUser@4
+SamEnumerateAliasesInDomain@20
+SamEnumerateDomainsInSamServer@20
+SamEnumerateGroupsInDomain@20
+SamEnumerateUsersInDomain@24
+SamFreeMemory@4
+SamGetAliasMembership@20
+SamGetCompatibilityMode@8
+SamGetDisplayEnumerationIndex@16
+SamGetGroupsForUser@12
+SamGetMembersInAlias@12
+SamGetMembersInGroup@16
+SamLookupDomainInSamServer@12
+SamLookupIdsInDomain@20
+SamLookupNamesInDomain@20
+SamOpenAlias@16
+SamOpenDomain@16
+SamOpenGroup@16
+SamOpenUser@16
+SamQueryDisplayInformation@36
+SamQueryInformationAlias@12
+SamQueryInformationDomain@12
+SamQueryInformationGroup@12
+SamQueryInformationUser@12
+SamQuerySecurityObject@12
+SamRemoveMemberFromAlias@8
+SamRemoveMemberFromForeignDomain@8
+SamRemoveMemberFromGroup@8
+SamRemoveMultipleMembersFromAlias@12
+SamRidToSid@12
+SamSetInformationAlias@12
+SamSetInformationDomain@12
+SamSetInformationGroup@12
+SamSetInformationUser@12
+SamSetMemberAttributesOfGroup@12
+SamSetSecurityObject@12
+SamShutdownSamServer@4
+SamTestPrivateFunctionsDomain@4
+SamTestPrivateFunctionsUser@4
+SamiChangeKeys@0
+SamiChangePasswordUser2@28
+SamiChangePasswordUser@28
+SamiEncryptPasswords@28
+SamiGetBootKeyInformation@8
+SamiLmChangePasswordUser@12
+SamiOemChangePasswordUser2@16
+SamiSetBootKeyInformation@16
+SamiSetDSRMPassword@12
+SamiSetDSRMPasswordOWF@12

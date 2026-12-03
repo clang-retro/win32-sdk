@@ -1,0 +1,51 @@
+; Imports of ntmarta.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libntmarta.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "NTMARTA.DLL"
+EXPORTS
+?AccFreeIndexArray@@YGKPAU_INHERITED_FROMW@@GP6GKPAX@Z@Z
+?AccGetInheritanceSource@@YGKPAGW4_SE_OBJECT_TYPE@@KHPAPAU_GUID@@KPAU_ACL@@PAU_GENERIC_MAPPING@@PAU_FN_OBJECT_MGR_FUNCTIONS@@PAU_INHERITED_FROMW@@@Z
+?AccProvHandleGrantAccessRights@@YGKPAXW4_SE_OBJECT_TYPE@@PAU_ACTRL_ALISTW@@2PAU_ACTRL_OVERLAPPED@@@Z
+?AccRewriteGetExplicitEntriesFromAcl@@YGKPAU_ACL@@PAKPAPAU_EXPLICIT_ACCESS_W@@@Z
+?AccRewriteGetHandleRights@@YGKPAXW4_SE_OBJECT_TYPE@@KPAPAX2PAPAU_ACL@@32@Z
+?AccRewriteGetNamedRights@@YGKPAGW4_SE_OBJECT_TYPE@@KPAPAX2PAPAU_ACL@@32@Z
+?AccRewriteSetEntriesInAcl@@YGKKPAU_EXPLICIT_ACCESS_W@@PAU_ACL@@PAPAU2@@Z
+?AccRewriteSetHandleRights@@YGKPAXW4_SE_OBJECT_TYPE@@K0@Z
+?AccRewriteSetNamedRights@@YGKPAGW4_SE_OBJECT_TYPE@@KPAXH@Z
+?AccTreeResetNamedSecurityInfo@@YGKPAGW4_SE_OBJECT_TYPE@@KPAX2PAU_ACL@@3HP6GX0KPAW4_PROGRESS_INVOKE_SETTING@@2H@ZW43@2@Z
+AccConvertAccessMaskToActrlAccess@16
+AccConvertAccessToSD@36
+AccConvertAccessToSecurityDescriptor@20
+AccConvertAclToAccess@12
+AccConvertSDToAccess@24
+AccGetAccessForTrustee@24
+AccGetExplicitEntries@24
+AccLookupAccountName@20
+AccLookupAccountSid@16
+AccLookupAccountTrustee@12
+AccProvCancelOperation@4
+AccProvGetAccessInfoPerObjectType@32
+AccProvGetAllRights@28
+AccProvGetCapabilities@8
+AccProvGetOperationResults@12
+AccProvGetTrusteesAccess@16
+AccProvGrantAccessRights@20
+AccProvHandleGetAccessInfoPerObjectType@32
+AccProvHandleGetAllRights@28
+AccProvHandleGetTrusteesAccess@16
+AccProvHandleIsAccessAudited@28
+AccProvHandleIsObjectAccessible@8
+AccProvHandleRevokeAccessRights@24
+AccProvHandleRevokeAuditRights@24
+AccProvHandleSetAccessRights@32
+AccProvIsAccessAudited@28
+AccProvIsObjectAccessible@8
+AccProvRevokeAccessRights@24
+AccProvRevokeAuditRights@24
+AccProvSetAccessRights@32
+AccSetEntriesInAList@32
+EventGuidToName@12
+EventNameFree@4

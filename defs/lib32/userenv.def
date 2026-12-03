@@ -1,0 +1,69 @@
+; Imports of userenv.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libuserenv.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "USERENV.DLL"
+EXPORTS
+?MyGetPrivateProfileInt@@YGIPBG0H0@Z @133 NONAME
+?MyGetPrivateProfileString@@YGKPBG00PAGK0@Z @132 NONAME
+?MyWritePrivateProfileString@@YGKPBG0PAG0@Z @134 NONAME
+?RsopSidsFromToken@@YGJPAXPAPAU_TOKEN_GROUPS@@@Z @141 NONAME
+AddDesktopItemA@32 @113 NONAME
+AddDesktopItemW@32 @114 NONAME
+AddItemA@36 @105 NONAME
+AddItemW@36 @106 NONAME
+ApplyGroupPolicy@20 @140 NONAME
+ApplySystemPolicyA@24 @129 NONAME
+ApplySystemPolicyW@24 @130 NONAME
+CheckAccessForPolicyGeneration@20 @146 NONAME
+CopyProfileDirectoryA@12 @111 NONAME
+CopyProfileDirectoryExA@20 @123 NONAME
+CopyProfileDirectoryExW@20 @124 NONAME
+CopyProfileDirectoryW@12 @112 NONAME
+CopySystemProfile@4 @155 NONAME
+CreateGroupA@8 @101 NONAME
+CreateGroupExA@16 @136 NONAME
+CreateGroupExW@16 @137 NONAME
+CreateGroupW@8 @102 NONAME
+CreateLinkFileA@40 @119 NONAME
+CreateLinkFileExA@48 @138 NONAME
+CreateLinkFileExW@48 @139 NONAME
+CreateLinkFileW@40 @120 NONAME
+CreateURLFile@36 @200 NONAME
+CreateUserProfileA@20 @109 NONAME
+CreateUserProfileExA@24 @153 NONAME
+CreateUserProfileExW@24 @154 NONAME
+CreateUserProfileW@20 @110 NONAME
+DeleteDesktopItemA@8 @115 NONAME
+DeleteDesktopItemW@8 @116 NONAME
+DeleteGroupA@8 @103 NONAME
+DeleteGroupW@8 @104 NONAME
+DeleteItemA@16 @107 NONAME
+DeleteItemW@16 @108 NONAME
+DeleteLinkFileA@16 @121 NONAME
+DeleteLinkFileW@16 @122 NONAME
+DeleteURLFile@16 @201 NONAME
+DetermineProfilesLocation@4 @118 NONAME
+EnterUserProfileLock@4 @144 NONAME
+GenerateRsopPolicy@48
+GetGroupPolicyNetworkName@8 @147 NONAME
+GetSystemTempDirectoryA@8 @125 NONAME
+GetSystemTempDirectoryW@8 @126 NONAME
+GetUserAppDataPathA@8 @148 NONAME
+GetUserAppDataPathW@8 @149 NONAME
+GetUserProfileDirFromSidA@12 @156 NONAME
+GetUserProfileDirFromSidW@12 @157 NONAME
+GetUserSid@4 @142 NONAME
+InitializeProfiles@4 @100 NONAME
+InitializeUserProfile@0 @117 NONAME
+IsSyncForegroundPolicyRefresh@8 @152 NONAME
+LeaveUserProfileLock@4 @145 NONAME
+MigrateNT4ToNT5@0 @127 NONAME
+ResetUserSpecialFolderPaths@0 @128 NONAME
+SecureUserProfiles@0 @143 NONAME
+SetNextFgPolicyRefreshInfo@12 @158 NONAME
+ShutdownGPOProcessing@4 @131 NONAME
+SignalMachinePolicyForegroundProcessingDone@0 @151 NONAME
+SignalUserPolicyForegroundProcessingDone@0 @150 NONAME

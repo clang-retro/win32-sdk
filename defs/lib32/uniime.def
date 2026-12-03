@@ -1,0 +1,33 @@
+; Imports of uniime.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libuniime.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "UNIIME.DLL"
+EXPORTS
+UniAttachMiniIME@32 @61 NONAME
+UniCandWndProc@24 @33 NONAME
+UniCompWndProc@24 @32 NONAME
+UniContextMenuWndProc@24 @36 NONAME
+UniDetachMiniIME@8 @62 NONAME
+UniImeConfigure@24 @2 NONAME
+UniImeConversionList@28 @1 NONAME
+UniImeDestroy@12 @3 NONAME
+UniImeEnumRegisterWord@28 @15 NONAME
+UniImeEscape@20 @4 NONAME
+UniImeGetRegisterWordStyle@16 @14 NONAME
+UniImeInquire@20 @5 NONAME
+UniImeProcessKey@24 @6 NONAME
+UniImeRegisterWord@20 @12 NONAME
+UniImeSelect@16 @7 NONAME
+UniImeSetActiveContext@16 @8 NONAME
+UniImeSetCompositionString@32 @9 NONAME
+UniImeToAsciiEx@32 @10 NONAME
+UniImeUnregisterWord@20 @13 NONAME
+UniNotifyIME@24 @11 NONAME
+UniOffCaretWndProc@24 @35 NONAME
+UniSearchPhrasePredictionA@40
+UniSearchPhrasePredictionW@40
+UniStatusWndProc@24 @34 NONAME
+UniUIWndProc@24 @31 NONAME

@@ -14,6 +14,8 @@
 # LIBRARY line.
 #
 #   SYSROOT  the sysroot whose lib directory to change
+#   DEFS     directory of the .def files (default: defs/lib32; defs/ddk32
+#            has the imports of the kernel-mode modules, for drivers)
 #   BIN      directory with llvm-dlltool, llvm-ar, llvm-ranlib, llvm-nm
 #            (default: from PATH)
 #   WORK     build directory (default: ./build-add-imports)
@@ -23,7 +25,7 @@
 set -e
 : "${SYSROOT:?set SYSROOT}"
 here=$(cd "$(dirname "$0")" && pwd)
-defs=$here/../defs/lib32
+defs=${DEFS:-$here/../defs/lib32}
 tool() { if [ -n "${BIN:-}" ]; then echo "$BIN/$1"; else echo "$1"; fi; }
 DLLTOOL=$(tool llvm-dlltool) AR=$(tool llvm-ar) RANLIB=$(tool llvm-ranlib)
 NM=$(tool llvm-nm)

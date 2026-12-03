@@ -1,6 +1,7 @@
 ; Imports of shell32.dll that mingw-w64's import library does not have.
 ; scripts/add-imports.sh adds them to libshell32.a. They are the exports
-; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; that the Win32 SDKs for NT 3.51 and NT 4.0 and the
+; Server 2003 SP1 DDK (XP libraries) import (docs/completeness.md).
 ; Part of clang-retro win32-sdk.
 ; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 LIBRARY "SHELL32.DLL"
@@ -149,3 +150,8 @@ StrToOleStr@8 @163 NONAME
 StrToOleStrN@16 @79 NONAME
 Win32CreateDirectory@8 @93 NONAME
 Win32RemoveDirectory@4 @94 NONAME
+; Windows XP (Server 2003 SP1 DDK, lib/wxp)
+CDefFolderMenu_Create@36 @700 NONAME
+SHGetSetFolderCustomSettingsW@12 @709 NONAME
+SHGetShellStyleHInstance@0 @749 NONAME
+SHMapIDListToImageListIndexAsync@36 @148 NONAME

@@ -1,0 +1,26 @@
+; Imports of comsvcs.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libcomsvcs.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "COMSVCS.DLL"
+EXPORTS
+?GetMTAThreadPoolMetrics@@YGXPAUMTA_METRICS@@@Z
+CoCreateActivity@12
+CoCreateStdTrustable@12
+CoEnterServiceDomain@4
+CoLeaveServiceDomain@4
+CoLoadServices@16
+CoVerifyTrust@12
+ComSvcsExceptionFilter@12
+ComSvcsLogError@16
+CreateActivityInMTA@8 @7 NONAME
+DispManGetContext@8
+DllUnregisterServerWeReallyMeanIt@0 @6 NONAME
+GetObjectContext
+GetTrkSvrObject@8
+MTSCreateActivity@8
+MiniDumpW@16
+RecycleSurrogate
+SafeRef

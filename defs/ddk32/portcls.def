@@ -1,0 +1,62 @@
+; Imports of portcls.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libportcls.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "PORTCLS.SYS"
+EXPORTS
+?KsoDispatchCreateWithGenericFactory@@YGJPAU_DEVICE_OBJECT@@PAU_IRP@@@Z
+?KsoGetIrpTargetFromFileObject@@YGPAUIIrpTarget@@PAU_FILE_OBJECT@@@Z
+?KsoGetIrpTargetFromIrp@@YGPAUIIrpTarget@@PAU_IRP@@@Z
+PcAcquireFormatResources@16
+PcAddAdapterDevice@20
+PcAddContentHandlers@12
+PcAddToEventTable@20
+PcAddToPropertyTable@20
+PcCaptureFormat@16
+PcCompleteIrp@12
+PcCompletePendingEventRequest@8
+PcCompletePendingPropertyRequest@8
+PcCreateContentMixed@12
+PcCreateSubdeviceDescriptor@56
+PcDeleteSubdeviceDescriptor@4
+PcDestroyContent@4
+PcDispatchIrp@8
+PcDmaMasterDescription@40
+PcDmaSlaveDescription@32
+PcForwardContentToDeviceObject@12
+PcForwardContentToFileObject@8
+PcForwardContentToInterface@12
+PcForwardIrpSynchronous@8
+PcFreeEventTable@4
+PcFreePropertyTable@4
+PcGenerateEventDeferredRoutine@16
+PcGenerateEventList@28
+PcGetContentRights@8
+PcGetDeviceProperty@20
+PcGetTimeInterval@8
+PcHandleDisableEventWithTable@8
+PcHandleEnableEventWithTable@8
+PcHandlePropertyWithTable@16
+PcInitializeAdapterDriver@12
+PcNewDmaChannel@20
+PcNewInterruptSync@20
+PcNewMiniport@8
+PcNewPort@8
+PcNewRegistryKey@36
+PcNewResourceList@20
+PcNewResourceSublist@20
+PcNewServiceGroup@8
+PcPinPropertyHandler@12
+PcRegisterAdapterPowerManagement@8
+PcRegisterIoTimeout@12
+PcRegisterPhysicalConnection@20
+PcRegisterPhysicalConnectionFromExternal@20
+PcRegisterPhysicalConnectionToExternal@20
+PcRegisterSubdevice@12
+PcRequestNewPowerState@8
+PcTerminateConnection@12
+PcUnregisterIoTimeout@12
+PcValidateConnectRequest@12
+PcVerifyFilterIsReady@8

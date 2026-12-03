@@ -1,0 +1,72 @@
+; Imports of streams.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libstreams.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "STREAMS.SYS"
+EXPORTS
+SAMESTR@4
+StrmConvertCentisecondsToRelativeTimeout@4
+StrmDeregisterDriver@8
+StrmDeregisterModule@8
+StrmGetError@0
+StrmGetRegValue@20
+StrmLogEvent@28
+StrmOpenRegKey@8
+StrmQueryLbolt@0
+StrmQuerySecondsSince1970Time@0
+StrmRegisterDriver@16
+StrmRegisterModule@12
+StrmSetError@4
+StrmWaitForMultipleObjects@36
+StrmWaitForMutexObject@24
+StrmWaitForSingleObject@24
+adjmsg@8
+allocb@8
+backq@4
+bufcall@16
+canput@4
+canputnext@4
+copyb@4
+copymsg@4
+disable_procs@4
+dupb@4
+dupmsg@4
+enable_procs@4
+enableok@4
+esballoc@16
+esbbcall@12
+flushq@8
+freeb@4
+freemsg@4
+getadmin@4
+getmid@4
+getq@4
+insq@12
+linkb@8
+msgdsize@4
+noenable@4
+pullupmsg@8
+put@8
+putbq@8
+putctl1@12
+putctl@8
+putnext@8
+putnextctl1@12
+putnextctl@8
+putq@8
+qenable@4
+qreply@8
+qsize@4
+rmvb@8
+rmvq@8
+strlog
+strqget@16
+strqset@16
+suser@0
+testb@8
+timeout@12
+unbufcall@4
+unlinkb@4
+untimeout@4

@@ -1,0 +1,76 @@
+; Imports of cscdll.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libcscdll.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "CSCDLL.DLL"
+EXPORTS
+BreakConnections@8 @7 NONAME
+CSCBeginSynchronizationW@12 @58 NONAME
+CSCCheckShareOnlineA@4 @33 NONAME
+CSCCheckShareOnlineExW@8 @57 NONAME
+CSCCheckShareOnlineW@4 @53 NONAME
+CSCCopyReplicaA@8 @28 NONAME
+CSCCopyReplicaW@8 @48 NONAME
+CSCDeleteA@4 @25 NONAME
+CSCDeleteW@4 @45 NONAME
+CSCDoEnableDisable@4 @14 NONAME
+CSCDoLocalRenameA@12 @34 NONAME
+CSCDoLocalRenameExW@20 @56 NONAME
+CSCDoLocalRenameW@12 @54 NONAME
+CSCEncryptDecryptDatabase@12 @62 NONAME
+CSCEndSynchronizationW@8 @59 NONAME
+CSCEnumForStatsA@12 @29 NONAME
+CSCEnumForStatsExA@12 @35 NONAME
+CSCEnumForStatsExW@12 @55 NONAME
+CSCEnumForStatsW@12 @49 NONAME
+CSCFillSparseFilesA@16 @26 NONAME
+CSCFillSparseFilesW@16 @46 NONAME
+CSCFindClose@4 @10 NONAME
+CSCFindFirstFileA@24 @23 NONAME
+CSCFindFirstFileForSidA@28 @36 NONAME
+CSCFindFirstFileForSidW@28 @60 NONAME
+CSCFindFirstFileW@24 @43 NONAME
+CSCFindNextFileA@24 @24 NONAME
+CSCFindNextFileW@24 @44 NONAME
+CSCFreeSpace@8 @12 NONAME
+CSCGetSpaceUsageA@32 @31 NONAME
+CSCGetSpaceUsageW@32 @51 NONAME
+CSCIsCSCEnabled@0 @9 NONAME
+CSCIsServerOfflineA@8 @30 NONAME
+CSCIsServerOfflineW@8 @50 NONAME
+CSCMergeShareA@12 @27 NONAME
+CSCMergeShareW@12 @47 NONAME
+CSCPinFileA@20 @20 NONAME
+CSCPinFileW@20 @40 NONAME
+CSCPurgeUnpinnedFiles@12 @39 NONAME
+CSCQueryDatabaseStatus@8 @63 NONAME
+CSCQueryFileStatusA@16 @22 NONAME
+CSCQueryFileStatusExA@24 @37 NONAME
+CSCQueryFileStatusExW@24 @64 NONAME
+CSCQueryFileStatusW@16 @42 NONAME
+CSCQueryShareStatusA@24 @38 NONAME
+CSCQueryShareStatusW@24 @65 NONAME
+CSCSetMaxSpace@8 @11 NONAME
+CSCShareIdToShareName@12 @66 NONAME
+CSCTransitionServerOnlineA@4 @32 NONAME
+CSCTransitionServerOnlineW@4 @52 NONAME
+CSCUnpinFileA@20 @21 NONAME
+CSCUnpinFileW@20 @41 NONAME
+CheckCSC@8 @8 NONAME
+CheckCSCEx@16 @13 NONAME
+LogoffHappened@4 @4 NONAME
+LogonHappened@4 @3 NONAME
+MprServiceProc@4 @1 NONAME
+ReInt_WndProc@16 @2 NONAME
+RefreshConnections@8 @6 NONAME
+Update@8 @5 NONAME
+WinlogonLockEvent@4 @204 NONAME
+WinlogonLogoffEvent@4 @201 NONAME
+WinlogonLogonEvent@4 @200 NONAME
+WinlogonScreenSaverEvent@4 @202 NONAME
+WinlogonShutdownEvent@4 @203 NONAME
+WinlogonStartShellEvent@4 @206 NONAME
+WinlogonStartupEvent@4 @207 NONAME
+WinlogonUnlockEvent@4 @205 NONAME

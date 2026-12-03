@@ -1,9 +1,12 @@
 ; Imports of dflayout.dll. mingw-w64 has no import library for this DLL, so
 ; scripts/add-imports.sh makes libdflayout.a from this file. The names are the
-; exports that the Win32 SDKs for NT 3.51 and NT 4.0 import
+; exports that the Win32 SDKs for NT 3.51 and NT 4.0 and the
+; Server 2003 SP1 DDK (XP libraries) import
 ; (docs/completeness.md).
 ; Part of clang-retro win32-sdk.
 ; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 LIBRARY "DFLAYOUT.DLL"
 EXPORTS
 StgOpenLayoutDocfile@16
+; Windows XP (Server 2003 SP1 DDK, lib/wxp)
+?StgLayoutDocfile@@YGJPAXPBG1@Z

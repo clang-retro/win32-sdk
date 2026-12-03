@@ -1,0 +1,36 @@
+; Imports of ntfrsapi.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libntfrsapi.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "NTFRSAPI.DLL"
+EXPORTS
+NtFrsApiDestroyBackupRestore@20
+NtFrsApiEnumBackupRestoreSets@12
+NtFrsApiFinishedRestoringDirectory@12
+NtFrsApiGetBackupRestoreSetDirectory@16
+NtFrsApiGetBackupRestoreSetPaths@24
+NtFrsApiGetBackupRestoreSets@4
+NtFrsApiInitializeBackupRestore@12
+NtFrsApiIsBackupRestoreSetASysvol@12
+NtFrsApiRestoringDirectory@12
+NtFrsApi_AbortDemotionW@0
+NtFrsApi_AbortPromotionW@0
+NtFrsApi_CommitDemotionW@8
+NtFrsApi_CommitPromotionW@8
+NtFrsApi_DeleteSysvolMember@16
+NtFrsApi_Get_DsPollingIntervalW@16
+NtFrsApi_InfoFreeW@4
+NtFrsApi_InfoLineW@8
+NtFrsApi_InfoMoreW@4
+NtFrsApi_InfoW@16
+NtFrsApi_Initialize@12
+NtFrsApi_PrepareForDemotionUsingCredW@12
+NtFrsApi_PrepareForDemotionW@4
+NtFrsApi_PrepareForPromotionW@4
+NtFrsApi_Set_DsPollingIntervalW@16
+NtFrsApi_StartDemotionW@8
+NtFrsApi_StartPromotionW@40
+NtFrsApi_WaitForDemotionW@8
+NtFrsApi_WaitForPromotionW@8

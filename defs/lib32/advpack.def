@@ -1,0 +1,39 @@
+; Imports of advpack.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libadvpack.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "ADVPACK.DLL"
+EXPORTS
+AddDelBackupEntry@16
+AdvInstallFile@28
+CloseINFEngine@4
+DelNode@8
+DelNodeRunDLL32@16
+DoInfInstall@4
+ExecuteCab@12
+ExtractFiles@24
+FileSaveMarkNotExist@12
+FileSaveRestore@20
+FileSaveRestoreOnINF@28
+GetVersionFromFile@16
+GetVersionFromFileEx@16
+IsNTAdmin@8
+LaunchINFSection@16
+LaunchINFSectionEx@16
+NeedReboot@4
+NeedRebootInit@0
+OpenINFEngine@20
+RebootCheckOnInstall@16
+RegInstall@12
+RegRestoreAll@12
+RegSaveRestore@28
+RegSaveRestoreOnINF@28
+RegisterOCX@16
+RunSetupCommand@32
+SetPerUserSecValues@4
+TranslateInfString@32
+TranslateInfStringEx@32
+UserInstStubWrapper@16
+UserUnInstStubWrapper@16

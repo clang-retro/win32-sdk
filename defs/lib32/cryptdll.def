@@ -1,0 +1,22 @@
+; Imports of cryptdll.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libcryptdll.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "CRYPTDLL.DLL"
+EXPORTS
+CDBuildIntegrityVect@8
+CDBuildVect@8
+CDFindCommonCSystem@12
+CDFindCommonCSystemWithKey@20
+CDGenerateRandomBits@8
+CDLocateCSystem@8
+CDLocateCheckSum@8
+CDLocateRng@8
+CDRegisterCSystem@4
+CDRegisterCheckSum@4
+CDRegisterRng@4
+MD5Final@4
+MD5Init@4
+MD5Update@12

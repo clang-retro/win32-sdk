@@ -1,0 +1,22 @@
+; Imports of tcpip6.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libtcpip6.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "TCPIP6.SYS"
+EXPORTS
+AdjustPacketBuffer@12
+CreateInterface@12
+DestroyInterface@4
+IPv6DisableFirewallHook@4
+IPv6EnableFirewallHook@4
+IPv6GetBestRouteInfo@16
+IPv6ObtainPacketData@12
+IPv6Receive@4
+IPv6ReceiveComplete@0
+IPv6SendComplete@12
+ReleaseInterface@4
+RestartLinkLayerMulticast@8
+SetInterfaceLinkStatus@8
+UndoAdjustPacketBuffer@4

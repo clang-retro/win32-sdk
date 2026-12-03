@@ -1,0 +1,17 @@
+; Imports of vssapi.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libvssapi.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "VSSAPI.DLL"
+EXPORTS
+?Initialize@CVssJetWriter@@QAGJU_GUID@@PBG_N211@Z
+?Initialize@CVssWriter@@QAGJU_GUID@@PBGW4VSS_USAGE_TYPE@@W4VSS_SOURCE_TYPE@@W4_VSS_APPLICATION_LEVEL@@KW4VSS_ALTERNATE_WRITER_STATE@@_N@Z
+?IsVolumeSnapshotted@@YGJPAGPAHPAJ@Z @5 NONAME
+?LoadVssSnapshotSetDescription@@YGJPBGPAPAVIVssSnapshotSetDescription@@@Z
+?RegisterSnapshotSubscriptions@@YGJPAP6GJU_GUID@@KKPAPAGPC_N@ZPAP6GJ0@Z@Z @1 NONAME
+?SimulateSnapshotFreeze@@YGJU_GUID@@KKPAPAGPAPAUIVssAsync@@@Z @3 NONAME
+?SimulateSnapshotThaw@@YGJU_GUID@@@Z @4 NONAME
+?UnregisterSnapshotSubscriptions@@YGJXZ @2 NONAME
+?VssFreeSnapshotProperties@@YGXPAU_VSS_SNAPSHOT_PROP@@@Z @6 NONAME

@@ -1,0 +1,15 @@
+; Imports of scarddlg.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libscarddlg.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "SCARDDLG.DLL"
+EXPORTS
+?SCardUIDlgChangePINA@@YGJPAUCHANGEPIN@@@Z @7 NONAME
+?SCardUIDlgGetPINA@@YGJPAUPINPROMPT@@@Z @6 NONAME
+GetOpenCardNameA@4 @1 NONAME
+GetOpenCardNameW@4 @2 NONAME
+SCardDlgExtendedError@0 @3 NONAME
+SCardUIDlgSelectCardA@4 @4 NONAME
+SCardUIDlgSelectCardW@4 @5 NONAME

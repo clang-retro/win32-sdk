@@ -1,0 +1,52 @@
+; Imports of mcd32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libmcd32.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "MCD32.DLL"
+EXPORTS
+MCDAddState@12
+MCDAddStateStruct@16
+MCDAlloc@16
+MCDAllocBuffers@8
+MCDBeginState@8
+MCDBindContext@12
+MCDClear@24
+MCDCopyPixels@24
+MCDCreateContext@20
+MCDCreateTexture@16
+MCDDeleteContext@4
+MCDDeleteTexture@8
+MCDDescribeLayerPlane@16
+MCDDescribeMcdLayerPlane@16
+MCDDescribeMcdPixelFormat@12
+MCDDescribePixelFormat@12
+MCDDestroyWindow@8
+MCDDrawPixels@28
+MCDFlushState@4
+MCDFree@8
+MCDGetBuffers@8
+MCDGetDriverInfo@8
+MCDGetTextureFormats@12
+MCDLock@4
+MCDPixelMap@16
+MCDProcessBatch2@40
+MCDProcessBatch@24
+MCDQueryMemStatus@4
+MCDReadPixels@32
+MCDReadSpan@24
+MCDSetLayerPalette@20
+MCDSetScissorRect@12
+MCDSetViewport@12
+MCDSwap@8
+MCDSwapMultiple@12
+MCDSync@4
+MCDTextureKey@8
+MCDTextureStatus@8
+MCDUnlock@4
+MCDUpdateSubTexture@20
+MCDUpdateTexturePalette@20
+MCDUpdateTexturePriority@12
+MCDUpdateTextureState@12
+MCDWriteSpan@24

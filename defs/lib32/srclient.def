@@ -1,0 +1,31 @@
+; Imports of srclient.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libsrclient.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "SRCLIENT.DLL"
+EXPORTS
+?CreateFirstRunRp@@YGXPAUHWND__@@PAUHINSTANCE__@@PADH@Z
+CreateSnapshot@4
+DisableFIFO@4
+DisableSR@4
+EnableFIFO@0
+EnableSR@4
+EnableSREx@8
+ResetSR@4
+RestoreSnapshot@4
+SRCompress@4
+SRFifo@20
+SRFreeze@4
+SRNotify@12
+SRPrintState@0
+SRRegisterSnapshotCallback@4
+SRRemoveRestorePoint@4
+SRSetRestorePointA@8
+SRSetRestorePointW@8
+SRSwitchLog@0
+SRUnregisterSnapshotCallback@4
+SRUpdateDSSize@12
+SRUpdateMonitoredListA@4
+SRUpdateMonitoredListW@4

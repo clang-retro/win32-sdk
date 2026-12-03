@@ -1,0 +1,16 @@
+; Imports of wshisotp.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libwshisotp.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "WSHISOTP.DLL"
+EXPORTS
+WSHEnumProtocols@16
+WSHGetSockaddrType@12
+WSHGetSocketInformation@32
+WSHGetWildcardSockaddr@12
+WSHGetWinsockMapping@8
+WSHNotify@20
+WSHOpenSocket@24
+WSHSetSocketInformation@32

@@ -1,0 +1,36 @@
+; Imports of win32k.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libwin32k.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "WIN32K.SYS"
+EXPORTS
+?FLOATOBJ_AddFloatObj@@YGXPAU_FLOATOBJ@@0@Z
+?FLOATOBJ_DivFloatObj@@YGXPAU_FLOATOBJ@@0@Z
+?FLOATOBJ_MulFloatObj@@YGXPAU_FLOATOBJ@@0@Z
+?FLOATOBJ_SubFloatObj@@YGXPAU_FLOATOBJ@@0@Z
+EngAllocSectionMem@16
+EngBugCheckEx@20
+EngCreateDriverObj@12
+EngDxIoctl@12
+EngFileIoControl@28
+EngFileWrite@16
+EngFreeSectionMem@8
+EngGetTickCount@0
+EngLockDriverObj@4
+EngMapSection@16
+EngNineGrid@36
+RtlAnsiCharToUnicodeChar@4
+RtlMultiByteToUnicodeN@20
+RtlRaiseException@4
+RtlUnicodeToMultiByteN@20
+RtlUnicodeToMultiByteSize@12
+RtlUnwind@16
+RtlUpcaseUnicodeToMultiByteN@20
+_abnormal_termination
+_except_handler2
+_global_unwind2
+_itoa
+_itow
+_local_unwind2

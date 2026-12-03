@@ -1,0 +1,26 @@
+; Imports of certadm.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libcertadm.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "CERTADM.DLL"
+EXPORTS
+CertSrvBackupClose@4 @5 NONAME
+CertSrvBackupEnd@4 @6 NONAME
+CertSrvBackupFree@4 @15 NONAME
+CertSrvBackupGetBackupLogsW@12 @7 NONAME
+CertSrvBackupGetDatabaseNamesW@12 @8 NONAME
+CertSrvBackupGetDynamicFileListW@12 @14 NONAME
+CertSrvBackupOpenFileW@16 @9 NONAME
+CertSrvBackupPrepareW@16 @10 NONAME
+CertSrvBackupRead@16 @11 NONAME
+CertSrvBackupTruncateLogs@4 @12 NONAME
+CertSrvIsServerOnlineW@8 @13 NONAME
+CertSrvRestoreEnd@4 @21 NONAME
+CertSrvRestoreGetDatabaseLocationsW@12 @17 NONAME
+CertSrvRestorePrepareW@12 @18 NONAME
+CertSrvRestoreRegisterComplete@8 @20 NONAME
+CertSrvRestoreRegisterThroughFile@32 @22 NONAME
+CertSrvRestoreRegisterW@32 @19 NONAME
+CertSrvServerControlW@16 @16 NONAME

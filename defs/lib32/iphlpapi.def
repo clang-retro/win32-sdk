@@ -1,0 +1,68 @@
+; Imports of iphlpapi.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libiphlpapi.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "IPHLPAPI.DLL"
+EXPORTS
+AllocateAndGetArpEntTableFromStack@20
+AllocateAndGetIfTableFromStack@20
+AllocateAndGetIpForwardTableFromStack@16
+AllocateAndGetIpNetTableFromStack@20
+AllocateAndGetTcpExTable2FromStack@24
+AllocateAndGetTcpExTableFromStack@20
+AllocateAndGetTcpTableFromStack@16
+AllocateAndGetUdpExTable2FromStack@24
+AllocateAndGetUdpExTableFromStack@20
+AllocateAndGetUdpTableFromStack@16
+FlushIpNetTableFromStack@4
+GetBestInterfaceFromStack@8
+GetBestRouteFromStack@12
+GetIcmpStatsFromStack@4
+GetIcmpStatsFromStackEx@8
+GetIfEntryFromStack@12
+GetIfTableFromStack@16
+GetIgmpList@12
+GetIpAddrTableFromStack@12
+GetIpForwardTableFromStack@12
+GetIpNetTableFromStack@16
+GetIpStatsFromStack@4
+GetIpStatsFromStackEx@8
+GetTcpExTable2FromStack@20
+GetTcpStatsFromStack@4
+GetTcpStatsFromStackEx@8
+GetTcpTableFromStack@12
+GetUdpExTable2FromStack@20
+GetUdpStatsFromStack@4
+GetUdpStatsFromStackEx@8
+GetUdpTableFromStack@12
+IsLocalAddress@4
+NhpGetInterfaceIndexFromStack@8
+NotifyRouteChangeEx@12
+PfAddFiltersToInterface@24
+PfAddGlobalFilterToInterface@8
+PfBindInterfaceToIPAddress@12
+PfBindInterfaceToIndex@16
+PfCreateInterface@24
+PfDeleteInterface@4
+PfDeleteLog@0
+PfGetInterfaceStatistics@16
+PfMakeLog@4
+PfRebindFilters@8
+PfRemoveFilterHandles@12
+PfRemoveFiltersFromInterface@20
+PfRemoveGlobalFilterFromInterface@8
+PfSetLogBuffer@28
+PfTestPacket@20
+PfUnBindInterface@4
+SetBlockRoutes@12
+SetIfEntryToStack@8
+SetIpForwardEntryToStack@4
+SetIpMultihopRouteEntryToStack@4
+SetIpNetEntryToStack@8
+SetIpRouteEntryToStack@4
+SetIpStatsToStack@4
+SetProxyArpEntryToStack@20
+SetRouteWithRef@4
+SetTcpEntryToStack@4

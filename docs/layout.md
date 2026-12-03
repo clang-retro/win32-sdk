@@ -13,10 +13,12 @@ scripts/build-modern-sysroot.sh  sysroot for Vista and later, with libc++
 scripts/fix-ddk-headers.sh       fixes mingw-w64's DDK headers in a sysroot
 scripts/fix-api-headers.sh       corrects API header declarations to match the SDK,
                                  and adds the headers and declarations of include/
-scripts/add-imports.sh           adds the imports of defs/lib32/ to the import
-                                 libraries of a 32-bit sysroot
-defs/lib32/                      the imports of the 1995-96 kits that mingw-w64
-                                 does not have (.def files)
+scripts/add-imports.sh           adds the imports of defs/lib32/ (or DEFS) to the
+                                 import libraries of a 32-bit sysroot
+defs/lib32/                      the user-mode imports of the 1995-96 kits and of
+                                 the XP DDK that mingw-w64 does not have (.def files)
+defs/ddk32/                      the kernel-mode imports of the XP DDK that
+                                 mingw-w64 does not have (.def files, for drivers)
 include/                         the headers of the 1995-96 kits that mingw-w64
                                  does not have
 include/retro/                   the declarations that mingw-w64's headers do not

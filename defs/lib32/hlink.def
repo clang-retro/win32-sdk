@@ -1,0 +1,36 @@
+; Imports of hlink.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libhlink.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "HLINK.DLL"
+EXPORTS
+HlinkClone@20 @7 NONAME
+HlinkCreateBrowseContext@12 @6 NONAME
+HlinkCreateExtensionServices@28 @32 NONAME
+HlinkCreateFromData@24 @5 NONAME
+HlinkCreateFromMoniker@32 @3 NONAME
+HlinkCreateFromString@32 @4 NONAME
+HlinkCreateShortcut@24 @23 NONAME
+HlinkCreateShortcutFromMoniker@28 @29 NONAME
+HlinkCreateShortcutFromString@28 @27 NONAME
+HlinkGetSpecialReference@8 @22 NONAME
+HlinkGetValueFromParams@12 @28 NONAME
+HlinkIsShortcut@4 @25 NONAME
+HlinkNavigate@24 @10 NONAME
+HlinkNavigateToStringReference@36 @8 NONAME
+HlinkOnNavigate@28 @9 NONAME
+HlinkOnRenameDocument@16 @12 NONAME
+HlinkParseDisplayName@20 @18 NONAME
+HlinkPreprocessMoniker@12 @33 NONAME
+HlinkQueryCreateFromData@4 @20 NONAME
+HlinkResolveMonikerForData@28 @14 NONAME
+HlinkResolveShortcut@24 @24 NONAME
+HlinkResolveShortcutToMoniker@12 @30 NONAME
+HlinkResolveShortcutToString@12 @26 NONAME
+HlinkResolveStringForData@28 @15 NONAME
+HlinkSetSpecialReference@8 @21 NONAME
+HlinkTranslateURL@12 @31 NONAME
+HlinkUpdateStackItem@24 @11 NONAME
+OleSaveToStreamEx@12 @16 NONAME
