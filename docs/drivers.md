@@ -88,10 +88,16 @@ and XP got Vista's IRP layout), adds `STREAMAPI` to four `<strmini.h>`
 functions that lack it, makes `<ks.h>`'s callbacks `NTAPI` (KS.SYS calls
 them stdcall, as the DDK builds them with `cl -Gz`; mingw-w64 left them
 cdecl), makes `<ndis.h>` compile next to `<ntddndis.h>`
-and adds a comma its `NdisMWanIndicateReceiveComplete` lacks. It also
-copies in the DDK headers mingw-w64 lacks, from `kernel/include`
-(`share/clang-retro/ddk-include` in the package): `<hidport.h>`, `<1394.h>`,
-`<ddrawint.h>`, `<d3dnthal.h>`, `<dvp.h>`, `<dxmini.h>` and `<hdaudio.h>`. `build-win9x.sh` and
+and adds a comma its `NdisMWanIndicateReceiveComplete` lacks, and makes
+`<storport.h>` compile next to the `<srb.h>` it includes (both defined
+`SCSI_WMI_REQUEST_BLOCK`). It also copies in the DDK headers mingw-w64
+lacks, from `kernel/include` (`share/clang-retro/ddk-include` in the
+package): `<hidport.h>`, `<1394.h>`, `<ddrawint.h>`, `<d3dnthal.h>`,
+`<dvp.h>`, `<dxmini.h>`, `<hdaudio.h>`, `<ksi.h>` and `<ipfirewall.h>`.
+`scripts/fix-api-headers.sh` adds the XP DDK functions that mingw-w64's
+`<ntddk.h>`, `<ndis.h>`, `<storport.h>`, `<minitape.h>`, `<tdikrnl.h>`,
+`<video.h>`, `<portcls.h>` and `<msports.h>` do not declare
+(`include/retro/ddk/`). `build-win9x.sh` and
 `build-modern-sysroot.sh` run it on each sysroot.
 
 Drivers for Windows 95, 98 and ME are mostly VxDs (LE files, below), not

@@ -14,7 +14,7 @@ and Windows 95 (August 1996). The sysroot is `win9x-msvcrt`, made by
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Win32 SDK, NT 4.0 and 95 (August 1996) | 100.0% | 100.0% | 100.0% | 100.0% | **100%** |
 | Win32 SDK, NT 3.51 (June 1995) | 100.0% | 100.0% | 100.0% | 100.0% | 100% |
-| Server 2003 SP1 DDK, XP (`lib/wxp/i386`, `inc/wxp`, `inc/ddk/wxp`) | 86.1% | 85.9% | 79.2% | 95.9% | 86% |
+| Server 2003 SP1 DDK, XP (`lib/wxp/i386`, `inc/wxp`, `inc/ddk/wxp`) | 89.6% | 86.3% | 79.9% | 99.9% | 88% |
 
 The README uses the NT 4.0 and 95 kit. It is the last complete Win32 SDK
 that is in the scope of this repository, and it has the API of Windows
@@ -24,11 +24,12 @@ The XP row is for information only. It compares the `win2k-xp` sysroot
 with the libraries and headers of the XP build environment of the DDK.
 The `lib/wxp/i386` folder has three parts:
 
-* The user-mode API: the libraries of the DLLs that programs use.
+* The user-mode API: the libraries of the DLLs that programs use, and of
+  `ntvdm.exe`. Virtual device drivers (VDDs) link with `ntvdm.exe`.
 * The kernel-mode API: the libraries of `ntoskrnl.exe`, `hal.dll` and
   the `.sys` modules. Drivers link with them.
 * The tools: the libraries of DLLs that are parts of Windows itself (the
-  LSA, the directory service, the VDM, Network Monitor) or of the
+  LSA, the directory service, Network Monitor) or of the
   debugger and tools of the DDK. Programs and drivers do not link with
   them. We do not supply them.
 
@@ -36,12 +37,15 @@ The `lib/wxp/i386` folder has three parts:
 
 | Part | Import libraries | Functions | Percent |
 | --- | ---: | ---: | ---: |
-| User mode | 195 of 196 | 16491 of 16493 | 99.9% |
+| User mode | 196 of 197 | 16653 of 16655 | 99.9% |
 | Kernel mode | 35 of 35 | 3138 of 3138 | 100.0% |
-| Tools | 3 of 40 | 206 of 5389 | 3.8% |
+| Tools | 3 of 39 | 206 of 5227 | 3.9% |
 
 The tools part makes the functions area of the XP row low. The headers
-area is low because 50 headers of the DDK are not in the sysroot.
+area is low because 37 headers of the DDK are not in the sysroot. Most of
+them have only types and constants, for example `printoem.h`, `sddef.h`,
+`ntddft2.h` and `mcdrv.h`. The declarations of the missing headers that
+the import libraries need are in the sysroot.
 
 ## The areas
 
@@ -59,8 +63,8 @@ number.
 The script reads all the folders under the `LIB` and `INCLUDE` folders of
 the kit. It does not read these items:
 
-* The folders `ALPHA`, `MIPS` and `PPC`, and the header `alphaops.h`.
-  They are for other processors.
+* The folders `ALPHA`, `MIPS` and `PPC`, and the headers `alphaops.h`
+  and `ntia64.h`. They are for other processors.
 * The entry points that Windows and COM call in a DLL
   (`DllGetClassObject`, `DllCanUnloadNow`, `DllRegisterServer`,
   `DllUnregisterServer`, `DllInstall`, `DllEntryPoint`, `DllInitialize`,
@@ -72,7 +76,9 @@ prefix, the leading underscore and the `@N` suffix of `__stdcall` and
 
 The declarations area is an approximate measure. A header declares a name
 when the name is followed by `(`, when a `#define` defines the name, or
-when a function typedef declares it (`MAPIINITIALIZE MAPIInitialize;`).
+when a function typedef declares it (`MAPIINITIALIZE MAPIInitialize;`),
+or when a data declaration declares it
+(`extern NTKERNELAPI PVOID MmHighestUserAddress;`).
 The area counts only the functions that the headers of the kit declare.
 Many exports of the kits have no declaration, because Microsoft did not
 document them.
@@ -175,15 +181,17 @@ only, and no file from a Microsoft kit.
 | `defs/ddk32/*.def` | The kernel-mode imports (`ntoskrnl.exe`, `hal.dll`, the `.sys` modules) that mingw-w64 does not have, for drivers | `scripts/add-imports.sh` with `DEFS=defs/ddk32` |
 | `include/retro/<name>-ext.h` | The declarations that mingw-w64's `<name>.h` does not have | `scripts/fix-api-headers.sh` |
 | `include/*.h` | The headers that mingw-w64 does not have | `scripts/fix-api-headers.sh` |
+| `include/retro/ddk/<name>-ext.h` | The declarations that mingw-w64's `ddk/<name>.h` does not have | `scripts/fix-api-headers.sh` |
+| `kernel/include/*.h` | The DDK headers that mingw-w64 does not have | `scripts/fix-ddk-headers.sh` |
 
 `scripts/add-imports.sh` makes an import library with `llvm-dlltool` for
 each `.def` file. When `lib<name>.a` is in the sysroot, the script adds
 only the imports that it does not have. When `lib<name>.a` is not in the
 sysroot, the script makes it. These import libraries are new:
 `liblsapi32.a`, `libpsxdll.a`, `librassapi.a`, `libsporder.a`,
-`libdflayout.a` and `libdplay.a`. The XP kit adds 75 more, for example
-`libframedyn.a`, `libmsasn1.a`, `libwinsta.a`, `libsamlib.a` and
-`libuserenv.a`.
+`libdflayout.a` and `libdplay.a`. The XP kit adds 76 more, for example
+`libframedyn.a`, `libmsasn1.a`, `libwinsta.a`, `libsamlib.a`,
+`libuserenv.a` and `libntvdm.a`.
 
 `build-sysroot.sh` adds `defs/ddk32` only to the `win2k-xp` and
 `win-vista` sysroots. The drivers of `win2000-ddk.cfg`, `winxp-ddk.cfg`
@@ -196,9 +204,28 @@ libraries are, for example, `libportcls.a`, `libstorport.a`,
 `libbdasup.a` and `libtape.a`.
 
 `scripts/fix-api-headers.sh` copies `include/retro/` into the sysroot and
-adds `#include <retro/<name>-ext.h>` at the end of `<name>.h`. It copies
-each header of `include/` only if the sysroot does not have a header with
-that name.
+adds `#include <retro/<name>-ext.h>` at the end of `<name>.h`, and
+`#include <retro/ddk/<name>-ext.h>` at the end of `ddk/<name>.h`. It
+copies each header of `include/` only if the sysroot does not have a
+header with that name.
+
+These headers of the XP DDK are new in `include/`:
+
+| Header | Contents | Link with |
+| --- | --- | --- |
+| `nt_vdd.h`, `vddsvc.h` | The services of `ntvdm.exe` for virtual device drivers: I/O, memory and user hooks, DMA, the registers of the 16-bit processor | `-lntvdm` |
+| `ntregapi.h` | The native registry functions of `ntdll.dll` (`NtCreateKey`, `NtQueryValueKey` ...) and their information classes | `-lntdll` |
+| `immdev.h` | The input context of `imm32.dll` for input method editors, and the functions that an IME exports | `-limm32` |
+| `winppi.h` | The EMF spool file functions of `gdi32.dll` for print processors | `-lgdi32` |
+| `nspapip.h` | `NPLoadNameSpaces`, the entry point of an old name space provider | `-lwsock32` |
+| `wiamindr.h`, `wiamdef.h` | The WIA minidriver interfaces and the WIA service functions (`wias*`) | `-lwiaservc` |
+| `stiusd.h` | `IStiUSD` and `IStiDeviceControl`, for still image user-mode drivers | |
+| `msacmdrv.h` | The `ACMDM_*` messages and structures of audio compression manager drivers | |
+
+`kernel/include` has `ksi.h` (the default clock helpers of `ks.sys`,
+`-lks`) and `ipfirewall.h` (the firewall hook of `tcpip.sys`,
+`-ltcpip`). The `@N` suffix of each function of these headers is the same
+as the suffix in the import library of the kit.
 
 The `@N` suffix of each import is the suffix that our declaration gives.
 When a function has no declaration, the suffix is the one of the kit.
@@ -279,3 +306,39 @@ Write the imports into `defs/lib32/<name>.def`. Write the imports of the
 kernel and its `.sys` modules into `defs/ddk32/<name>.def`. Give each function the
 `@N` suffix that its declaration in our headers gives. Then build the
 sysroot again and measure again.
+
+## How to check a new header
+
+Write each header from the published documentation of the API. Then do
+these checks:
+
+1. Compile a reference to each function. Compare the `@N` suffix of each
+   `__stdcall` import with the import library of the kit.
+2. Compare the members of each structure and enumeration with the kit.
+   `tools/kit-fields.py` reads the names of the members and the values of
+   the enumerators from your copy of the kit. It keeps no other text:
+
+   ```sh
+   W=WINDDK/inc
+   python3 tools/kit-fields.py scan "$W/wxp;$W/ddk/wxp" nt_vdd.h,ksi.h \
+       -o fields.json
+   python3 tools/kit-fields.py compare fields.json include/nt_vdd.h \
+       kernel/include/ksi.h
+   ```
+
+   The script prints each structure, enumeration or constant that is
+   different, and each structure or enumeration that is missing. Add
+   `--defines` to also list the constants that our header does not
+   define. A different order of the members is an ABI error.
+
+The headers of this repository pass these checks, with these exceptions:
+
+* `ksi.h`: `KSIDEFAULTCLOCK` and `KSCLOCKINSTANCE` have no members. They
+  are internal to `ks.sys`, and a driver uses only pointers to them.
+* `ntregapi.h`: the information classes also have a `Max...` value at
+  the end, as in `<wdm.h>`.
+* `immdev.h`: the structures of `<imm.h>` come from mingw-w64's
+  `<imm.h>`. `IMEPENDATA` is not defined.
+* Some constants that the published documentation does not give are not
+  defined, for example the `DEST_*` values of `ipfirewall.h` and the
+  `WIALOG_*` values of `wiamdef.h`.

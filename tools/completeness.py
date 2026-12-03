@@ -31,11 +31,12 @@ ENTRY_POINTS = {"DllCanUnloadNow", "DllGetClassObject", "DllRegisterServer",
 # The folders and headers of a kit that are for the Alpha, MIPS and PowerPC
 # processors. They do not apply to an x86 or x64 sysroot.
 OTHER_CPU_DIRS = {"alpha", "mips", "ppc"}
-OTHER_CPU_HEADERS = {"alphaops.h"}
+OTHER_CPU_HEADERS = {"alphaops.h", "ntia64.h"}
 # The DLLs of the XP DDK's libraries that are parts of Windows itself
 # (the LSA, the directory service, the VDM, Network Monitor, the net card
 # detection DLLs) or of the DDK's debugger and tools. No program or driver
-# links with them, so --split counts them apart from the API.
+# links with them, so --split counts them apart from the API. NTVDM.EXE
+# is not one of them: virtual device drivers (VDDs) link with it.
 TOOL_DLLS = {
     "actdbg.dll", "apidll.dll", "basesrv.dll", "bhsupp.dll", "d3dx8d.dll",
     "dnsperf.dll", "dnsrslvr.dll", "framedyd.dll", "gapi32.dll",
@@ -43,13 +44,15 @@ TOOL_DLLS = {
     "nal.dll", "ndrd.dll", "netrap.dll", "netui2.dll", "nia35det.dll",
     "nibcdet.dll", "nmapi.dll", "nmsupp.dll", "npptools.dll", "ntdsa.dll",
     "ntdsatq.dll", "ntdsetup.dll", "ntlanman.dll", "ntlanui.dll",
-    "ntsdexts.dll", "ntvdm.exe", "parser.dll", "query.dll", "r81wdet.dll",
+    "ntsdexts.dll", "parser.dll", "query.dll", "r81wdet.dll",
     "rpcdbg.dll", "samsrv.dll", "scesrv.dll", "sisbkup.dll", "tlog.dll",
     "tsec.dll", "xactsrv.dll"}
 IDENT_CALL = re.compile(rb"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
-# A function declared with a function typedef: "MAPIINITIALIZE MAPIInitialize;".
+# A function declared with a function typedef: "MAPIINITIALIZE MAPIInitialize;",
+# or data: "extern NTKERNELAPI PVOID MmHighestUserAddress;".
 IDENT_TYPEDEF_DECL = re.compile(
-    rb"^[ \t]*(?:extern[ \t]+)?[A-Z][A-Z0-9_]*[ \t]+([A-Za-z_][A-Za-z0-9_]*)[ \t]*;",
+    rb"^[ \t]*(?:extern[ \t]+)?(?:[A-Z][A-Z0-9_]*[ \t]+)+\*?[ \t]*"
+    rb"([A-Za-z_][A-Za-z0-9_]*)[ \t]*;",
     re.M)
 IDENT_DEFINE = re.compile(rb"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_][A-Za-z0-9_]*)",
                           re.M)
