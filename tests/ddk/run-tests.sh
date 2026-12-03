@@ -14,8 +14,9 @@
 # Direct3D HAL (win32k.sys, check-imports.py --nt); hello.c is built with
 # a PDB for WinDbg (llvm-symbolizer reads it); hdafunc.c is an HD Audio
 # function driver for XP and later; stormini.c is a Storport miniport;
-# vidmini.c is a video miniport with kernel-mode DirectDraw; and
-# miniport.c is
+# vidmini.c is a video miniport with kernel-mode DirectDraw;
+# xpkhdrs.c and xpuhdrs.c include the XP DDK headers that win32-sdk adds;
+# and miniport.c is
 # built as a SCSI miniport for Windows 9x (check-imports.py --miniport).
 #
 #   CFGDIR   folder with clang and the config files (a toolchain package's
@@ -344,6 +345,22 @@ if [ -f "$CFGDIR/winxp-ddk.cfg" ]; then
   else
     pass=$((pass + 1))
   fi
+fi
+# The headers of the XP DDK that win32-sdk adds: xpkhdrs.c (kernel mode,
+# winxp-ddk.cfg) and xpuhdrs.c (user mode, winxp.cfg). Each must compile
+# as C and as C++ without warnings.
+if [ -f "$CFGDIR/winxp-ddk.cfg" ] && [ -f "$CFGDIR/winxp.cfg" ]; then
+  for lang in c c++; do
+    t=xphdrs-$lang
+    if ! "$CFGDIR/clang" --config="$CFGDIR/winxp-ddk.cfg" -x $lang -Wall \
+         -Wextra -Werror -fsyntax-only "$here/xpkhdrs.c" >$t.log 2>&1 ||
+       ! "$CFGDIR/clang" --config="$CFGDIR/winxp.cfg" -x $lang -Wall \
+         -Wextra -Werror -fsyntax-only "$here/xpuhdrs.c" >>$t.log 2>&1; then
+      bad "$t build" $t.log
+    else
+      pass=$((pass + 1))
+    fi
+  done
 fi
 # WinDbg symbols: with -g -gcodeview and --pdb, lld writes a PDB, and
 # the image's debug directory names it (only its name, with

@@ -93,7 +93,9 @@ and adds a comma its `NdisMWanIndicateReceiveComplete` lacks, and makes
 `SCSI_WMI_REQUEST_BLOCK`). It also copies in the DDK headers mingw-w64
 lacks, from `kernel/include` (`share/clang-retro/ddk-include` in the
 package): `<hidport.h>`, `<1394.h>`, `<ddrawint.h>`, `<d3dnthal.h>`,
-`<dvp.h>`, `<dxmini.h>`, `<hdaudio.h>`, `<ksi.h>` and `<ipfirewall.h>`.
+`<dvp.h>`, `<dxmini.h>`, `<hdaudio.h>`, `<ksi.h>`, `<ipfirewall.h>`,
+`<sddef.h>`, `<ntddsd.h>`, `<sffprtcl.h>`, `<mf.h>`, `<i2cgpio.h>` and
+`<dmusprop.h>`.
 `scripts/fix-api-headers.sh` adds the XP DDK functions that mingw-w64's
 `<ntddk.h>`, `<ndis.h>`, `<storport.h>`, `<minitape.h>`, `<tdikrnl.h>`,
 `<video.h>`, `<portcls.h>` and `<msports.h>` do not declare

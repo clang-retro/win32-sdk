@@ -42,6 +42,10 @@ def body_end(text, i):
     return len(text)
 
 
+# A function pointer member: "RET (CALLCONV *NAME)(ARGS)".
+FUNC_PTR = re.compile(r'\(\s*(?:\w+\s+)*\*\s*(\w+)\s*\)\s*\(')
+
+
 def members(kind, body):
     """Return the member names of a struct/union/enum body (top level)."""
     out, depth, cur = [], 0, ''
@@ -64,6 +68,10 @@ def members(kind, body):
             if ids:
                 val = ' '.join(parts[1].split()) if len(parts) > 1 else ''
                 names.append(ids[0] + ('=' + val if val else ''))
+            continue
+        fp = FUNC_PTR.search(m)
+        if fp:
+            names.append(fp.group(1))
             continue
         ids = re.findall(r'[A-Za-z_]\w*', m.split(':')[0])
         if ids:
@@ -117,6 +125,29 @@ def cmd_scan(a):
                                           sum(len(v) for v in res.values())))
 
 
+def same_value(ours, kit):
+    """Return False when two #define values differ. Ignore white space
+    and the case of number literals (0X10L is 0x10l)."""
+    def lit(m):
+        t = m.group(0).lower().rstrip('ul')
+        try:
+            return str(int(t, 0) if not re.fullmatch(r'0\d+', t) else
+                       int(t, 8))
+        except ValueError:
+            return m.group(0).lower()
+
+    def norm(v):
+        return re.sub(r'\b\d\w*', lit, v.replace(' ', ''))
+    def ev(v):
+        if re.fullmatch(r'[0-9()<>|+*~ -]+', v):
+            try:
+                return eval(v)
+            except Exception:
+                pass
+        return v
+    return ev(norm(ours)) == ev(norm(kit))
+
+
 def cmd_compare(a):
     """Print each typedef of the kit that our header lacks or differs from.
     Return 1 when there is a difference."""
@@ -128,7 +159,7 @@ def cmd_compare(a):
         kd = kit.get(name, {}).get('#define', ['define', {}])[1]
         od = ours['#define'][1]
         for d in sorted(kd):
-            if d in od and od[d].replace(' ', '') != kd[d].replace(' ', ''):
+            if d in od and same_value(od[d], kd[d]) is False:
                 print('%s: #define %s differs\n  kit:  %s\n  ours: %s'
                       % (name, d, kd[d], od[d]))
                 bad += 1

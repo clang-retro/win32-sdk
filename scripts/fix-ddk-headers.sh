@@ -36,7 +36,8 @@
 # package, ddk-include next to this script): hidport.h (HID minidrivers)
 # and 1394.h (IEEE 1394 client drivers), and the DirectDraw and Direct3D
 # HAL of display drivers that mingw-w64's winddi.h includes, ddrawint.h,
-# d3dnthal.h and dvp.h, and dxmini.h (DirectDraw in video miniports),
+# d3dnthal.h and dvp.h (also copied to include, next to winddi.h, for
+# user-mode printer drivers), and dxmini.h (DirectDraw in video miniports),
 # hdaudio.h (HD Audio function drivers on XP's and later's
 # HDAUDBUS.SYS), ksi.h (the default clock helpers of KS.SYS) and
 # ipfirewall.h (the firewall hook of TCPIP.SYS). ddrawint.h, dvp.h and
@@ -50,6 +51,11 @@ inc=${1:?usage: fix-ddk-headers.sh SYSROOT}/include/ddk
 here=$(dirname "$0")
 for d in "$here/../kernel/include" "$here/ddk-include"; do
   if [ -d "$d" ]; then cp "$d"/*.h "$inc/"; break; fi
+done
+# winddi.h is in include, for user-mode printer drivers too, and includes
+# ddrawint.h and d3dnthal.h (which includes dvp.h): put them next to it.
+for f in ddrawint.h d3dnthal.h dvp.h; do
+  if [ -f "$inc/$f" ] && [ ! -f "$inc/../$f" ]; then cp "$inc/$f" "$inc/../"; fi
 done
 ks=$inc/../ksmedia.h
 if [ -f "$ks" ] && ! grep -q 'ifdef _NTDDK_ /\* fix-ddk-headers' "$ks"; then

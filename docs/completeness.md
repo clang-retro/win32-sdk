@@ -14,7 +14,7 @@ and Windows 95 (August 1996). The sysroot is `win9x-msvcrt`, made by
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Win32 SDK, NT 4.0 and 95 (August 1996) | 100.0% | 100.0% | 100.0% | 100.0% | **100%** |
 | Win32 SDK, NT 3.51 (June 1995) | 100.0% | 100.0% | 100.0% | 100.0% | 100% |
-| Server 2003 SP1 DDK, XP (`lib/wxp/i386`, `inc/wxp`, `inc/ddk/wxp`) | 89.6% | 86.3% | 79.9% | 99.9% | 88% |
+| Server 2003 SP1 DDK, XP (`lib/wxp/i386`, `inc/wxp`, `inc/ddk/wxp`) | 98.6% | 86.3% | 79.9% | 99.9% | 91% |
 
 The README uses the NT 4.0 and 95 kit. It is the last complete Win32 SDK
 that is in the scope of this repository, and it has the API of Windows
@@ -41,11 +41,8 @@ The `lib/wxp/i386` folder has three parts:
 | Kernel mode | 35 of 35 | 3138 of 3138 | 100.0% |
 | Tools | 3 of 39 | 206 of 5227 | 3.9% |
 
-The tools part makes the functions area of the XP row low. The headers
-area is low because 37 headers of the DDK are not in the sysroot. Most of
-them have only types and constants, for example `printoem.h`, `sddef.h`,
-`ntddft2.h` and `mcdrv.h`. The declarations of the missing headers that
-the import libraries need are in the sysroot.
+The tools part makes the functions area of the XP row low. Five headers
+of the DDK are not in the sysroot (see [The gaps](#the-gaps)).
 
 ## The areas
 
@@ -168,6 +165,16 @@ The XP kit has these gaps in user mode and kernel mode (measured on
 * `ntdll.dll`: `_chkstk`. The import would have the symbol `__chkstk` of
   compiler-rt's builtins. Thus we do not add it.
 
+These five headers of the XP kit are not in the sysroot:
+
+| Header | Reason |
+| --- | --- |
+| `wbemtime.h` | The C++ classes `WBEMTime` and `WBEMTimeSpan` of `framedyn.dll`. The DLL exports them with the C++ names of the Microsoft compiler. Code that our compilers make cannot link with these names. |
+| `wiautil.h` | The functions of `wiautil.lib`, a static library of the DDK. We cannot supply this library. |
+| `mcdrv.h` | The OpenGL mini client driver (MCD) interface of display drivers of Windows NT 4.0 and 2000. The published documentation does not give all the structures. |
+| `dx95type.h` | The names of the Windows 95 DirectDraw HAL types for drivers that Windows NT and Windows 95 share. The published documentation does not give these names. |
+| `hbapiwmi.h` | The WMI classes of Fibre Channel host bus adapters. The WMI compiler makes this file from the MOF file of the DDK. The published documentation does not give all the data IDs. |
+
 ## What we add to mingw-w64
 
 mingw-w64 does not have all the exports and declarations of the 1995 and
@@ -221,10 +228,27 @@ These headers of the XP DDK are new in `include/`:
 | `wiamindr.h`, `wiamdef.h` | The WIA minidriver interfaces and the WIA service functions (`wias*`) | `-lwiaservc` |
 | `stiusd.h` | `IStiUSD` and `IStiDeviceControl`, for still image user-mode drivers | |
 | `msacmdrv.h` | The `ACMDM_*` messages and structures of audio compression manager drivers | |
+| `kbd.h` | The tables of a keyboard layout DLL (`KBDTABLES`, the scan code to virtual key tables, the `T00`...`T7F` and `X*` names) | |
+| `printoem.h`, `prcomoem.h`, `minidrv.h`, `pdrvver.h` | The plug-ins of the Unidrv and PScript5 printer drivers: structures, the COM interfaces (`IPrintOemUI`, `IPrintOemUni`, `IPrintOemPS` ...), the version resource of a driver | |
+| `oemupgex.h` | The upgrade DLL of a network component | |
+| `sffdisk.h` | The I/O control codes of `sffdisk.sys` (SD and MMC cards) | |
+| `ntddft2.h`, `fttypes.h`, `ntdskreg.h` | The fault tolerant disks of `ftdisk.sys` and the disk registry of Windows NT 4.0 | |
+| `gameport.h` | The game port bus driver (`gameenum.sys`) | |
+| `ddkernel.h`, `ddkmapi.h` | The DirectDraw kernel-mode handles and `DxApi`, for video capture drivers | `-ldxapi` |
+| `msviddrv.h`, `vfwext.h` | Video for Windows capture drivers, and the property page DLL of WDM capture devices | |
+| `wiamicro.h`, `wiacammc.h`, `ptpusd.h`, `wiatwcmp.h`, `wiaintfc.h` | WIA scanner and camera microdrivers, the PTP camera escapes, the TWAIN pass-through and the device interface of still image devices | |
+| `ntmsv1_0.h` | The protocol messages of the MSV1_0 (NTLM) authentication package | `-lsecur32` |
+| `isvbop.h` | The BOP instructions of 16-bit programs that call a VDD | |
+| `warning.h` | The short names of the SEH keywords (`try`, `except` ...). Compile with `-fms-extensions` to use them | |
+| `provexce.h` | The C++ exception classes of the WMI provider framework | |
+| `winbase.inl`, `winuser.inl` | The isolation-aware wrappers (`ISOLATION_AWARE_ENABLED`). `<winbase.h>` and `<winuser.h>` include them | |
 
 `kernel/include` has `ksi.h` (the default clock helpers of `ks.sys`,
-`-lks`) and `ipfirewall.h` (the firewall hook of `tcpip.sys`,
-`-ltcpip`). The `@N` suffix of each function of these headers is the same
+`-lks`), `ipfirewall.h` (the firewall hook of `tcpip.sys`, `-ltcpip`),
+`sddef.h`, `ntddsd.h` and `sffprtcl.h` (SD cards and `sdbus.sys`),
+`mf.h` (the multifunction driver `mf.sys`), `i2cgpio.h` (the I2C and
+GPIO interfaces of video miniports) and `dmusprop.h` (the DirectMusic
+synthesizer properties). The `@N` suffix of each function of these headers is the same
 as the suffix in the import library of the kit.
 
 The `@N` suffix of each import is the suffix that our declaration gives.
