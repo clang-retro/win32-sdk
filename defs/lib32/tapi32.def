@@ -1,0 +1,37 @@
+; Imports of tapi32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libtapi32.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "TAPI32.DLL"
+EXPORTS
+GetTapi16CallbackMsg@8
+LAddrParamsInited@4
+LOpenDialAsst@16
+LocWizardDlgProc@16
+MMCAddProvider@16
+MMCConfigProvider@12
+MMCGetAvailableProviders@8
+MMCGetDeviceFlags@24
+MMCGetLineInfo@8
+MMCGetLineStatus@24
+MMCGetPhoneInfo@8
+MMCGetPhoneStatus@24
+MMCGetProviderList@8
+MMCGetServerConfig@8
+MMCInitialize@16
+MMCRemoveProvider@12
+MMCSetLineInfo@8
+MMCSetPhoneInfo@8
+MMCSetServerConfig@8
+MMCShutdown@4
+NonAsyncEventThread@0
+TAPIWndProc@16
+TUISPIDLLCallback@16
+internalConfig@16
+internalCreateDefLocation@4
+internalNewLocationW@4
+internalPerformance@4
+internalRemoveLocation@4
+internalRenameLocationW@8

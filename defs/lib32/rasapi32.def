@@ -1,0 +1,19 @@
+; Imports of rasapi32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to librasapi32.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "RASAPI32.DLL"
+EXPORTS
+DwRasRefreshKerbScCreds@4
+DwRasUninitialize@0
+RasDeleteSubEntryA@12
+RasDeleteSubEntryW@12
+RasScriptExecute@20
+RasScriptGetEventCode@4
+RasScriptGetIpAddress@8
+RasScriptInit@28
+RasScriptReceive@12
+RasScriptSend@12
+RasScriptTerm@4

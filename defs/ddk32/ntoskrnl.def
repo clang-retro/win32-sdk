@@ -1,0 +1,31 @@
+; Imports of ntoskrnl.exe that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libntoskrnl.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "NTOSKRNL.EXE"
+EXPORTS
+@IoAssignDriveLetters@16
+@KeSetTimeUpdateNotifyRoutine@4
+@WmiGetClock@8
+@WmiTraceFastEvent@4
+CcFastReadNotPossible DATA
+CcFastReadWait DATA
+IoPnPDeliverServicePowerNotification@16
+KeConnectInterrupt@4
+KeDcacheFlushCount DATA
+KeDisconnectInterrupt@4
+KeIcacheFlushCount DATA
+KeTerminateThread@4
+KeUpdateRunTime@4
+Kei386EoiHelper@0
+KiEnableTimerWatchdog DATA
+KiUnexpectedInterrupt
+Kii386SpinOnSpinLock@8
+RtlCopyMemory
+WmiFlushTrace@4
+WmiQueryTrace@4
+WmiStartTrace@4
+WmiStopTrace@4
+WmiUpdateTrace@4

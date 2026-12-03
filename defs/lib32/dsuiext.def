@@ -1,0 +1,41 @@
+; Imports of dsuiext.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libdsuiext.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DSUIEXT.DLL"
+EXPORTS
+CheckDsPolicy@8 @575 NONAME
+DsBrowseForContainerA@4 @9 NONAME
+DsBrowseForContainerW@4 @10 NONAME
+DsGetFriendlyClassName@12 @259 NONAME
+DsGetIcon@16 @257 NONAME
+FormatDirectoryName@12 @578 NONAME
+FormatMsgBox @571 NONAME
+FormatMsgResource @570 NONAME
+GetArrayContents@12 @576 NONAME
+GetDisplayNameFromADsPath@20 @574 NONAME
+GetStringElementA@16 @562 NONAME
+GetStringElementW@16 @563 NONAME
+LocalAllocStringA2W@8 @544 NONAME
+LocalAllocStringA@8 @520 NONAME
+LocalAllocStringLenA@8 @521 NONAME
+LocalAllocStringLenW@8 @541 NONAME
+LocalAllocStringW2A@8 @524 NONAME
+LocalAllocStringW@8 @540 NONAME
+LocalFreeStringA@4 @522 NONAME
+LocalFreeStringW@4 @542 NONAME
+LocalQueryStringA@12 @523 NONAME
+LocalQueryStringW@12 @543 NONAME
+ObjectClassFromSearchColumn@8 @573 NONAME
+PutStringElementA@12 @560 NONAME
+PutStringElementW@12 @561 NONAME
+ShowDirectoryUI@0 @577 NONAME
+StringDPA_AppendStringA@12 @514 NONAME
+StringDPA_AppendStringW@12 @515 NONAME
+StringDPA_DeleteString@8 @516 NONAME
+StringDPA_Destroy@4 @517 NONAME
+StringDPA_InsertStringA@12 @512 NONAME
+StringDPA_InsertStringW@12 @513 NONAME
+StringFromSearchColumn@8 @572 NONAME

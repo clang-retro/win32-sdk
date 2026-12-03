@@ -1,0 +1,26 @@
+; Imports of devmgr.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libdevmgr.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DEVMGR.DLL"
+EXPORTS
+?DeviceAdvancedPropertiesA@@YGHPAUHWND__@@PAG1@Z @17 NONAME
+?DeviceAdvancedPropertiesW@@YGHPAUHWND__@@PBG1@Z @18 NONAME
+?DeviceManagerPrintA@@YGHPBD0HKPAU_GUID@@@Z @15 NONAME
+?DeviceManagerPrintW@@YGHPBG0HKPAU_GUID@@@Z @16 NONAME
+?DeviceManager_ExecuteA@@YGHPAUHWND__@@PAUHINSTANCE__@@PBGH@Z @9 NONAME
+?DeviceManager_ExecuteW@@YGHPAUHWND__@@PAUHINSTANCE__@@PBGH@Z @10 NONAME
+?DeviceProblemTextA@@YGIPAXKKPADI@Z @11 NONAME
+?DeviceProblemTextW@@YGIPAXKKPAGI@Z @12 NONAME
+?DeviceProblemWizardA@@YGHPAUHWND__@@PBD1@Z @13 NONAME
+?DeviceProblemWizardW@@YGHPAUHWND__@@PBG1@Z @14 NONAME
+?DeviceProblenWizard_RunDLLA@@YGXPAUHWND__@@PAUHINSTANCE__@@PADH@Z @23 NONAME
+?DeviceProblenWizard_RunDLLW@@YGXPAUHWND__@@PAUHINSTANCE__@@PAGH@Z @24 NONAME
+?DevicePropertiesA@@YGHPAUHWND__@@PBD1H@Z @7 NONAME
+?DevicePropertiesExA@@YGHPAUHWND__@@PBD1KH@Z @21 NONAME
+?DevicePropertiesExW@@YGHPAUHWND__@@PBG1KH@Z @22 NONAME
+?DevicePropertiesW@@YGHPAUHWND__@@PBG1H@Z @8 NONAME
+?DeviceProperties_RunDLLA@@YGXPAUHWND__@@PAUHINSTANCE__@@PADH@Z @5 NONAME
+?DeviceProperties_RunDLLW@@YGXPAUHWND__@@PAUHINSTANCE__@@PAGH@Z @6 NONAME

@@ -1,0 +1,10 @@
+; Imports of sfcfiles.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libsfcfiles.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "SFCFILES.DLL"
+EXPORTS
+SfcGetFiles@8
+pSfcGetFilesList@12 @1 NONAME

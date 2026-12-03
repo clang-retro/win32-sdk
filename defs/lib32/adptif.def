@@ -1,0 +1,48 @@
+; Imports of adptif.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libadptif.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "ADPTIF.DLL"
+EXPORTS
+CreateSocketPort@4
+DeleteSocketPort@4
+FwBindFwInterfaceToAdapter@8
+FwConnectionRequestFailed@4
+FwCreateInterface@12
+FwDeleteInterface@4
+FwDisableFwInterface@4
+FwEnableFwInterface@4
+FwGetInterface@12
+FwGetNotificationResult@8
+FwGetStaticNetbiosNames@12
+FwIsStarted@4
+FwNotifyConnectionRequest@12
+FwSetInterface@8
+FwSetStaticNetbiosNames@12
+FwStart@8
+FwStop@0
+FwUnbindFwInterfaceFromAdapter@4
+FwUpdateConfig@4
+FwUpdateRouteTable@12
+GetAdapterNameFromMacAddrW@12
+GetAdapterNameW@12
+GetFilters@24
+IpxAdjustIoCompletionParams@12
+IpxCreateAdapterConfigurationPort@8
+IpxDeleteAdapterConfigurationPort@4
+IpxDoesRouteExist@8
+IpxGetAdapterConfig@8
+IpxGetAdapterList@12
+IpxGetOverlappedResult@16
+IpxGetQueuedAdapterConfigurationStatus@16
+IpxGetQueuedCompletionStatus@20
+IpxPostQueuedCompletionStatus@16
+IpxRecvPacket@24
+IpxSendPacket@28
+IpxWanCreateAdapterConfigurationPort@8
+IpxWanQueryInactivityTimer@12
+IpxWanSetAdapterConfiguration@8
+ServiceMain@8
+SetFilters@24

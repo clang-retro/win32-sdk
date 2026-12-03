@@ -1,0 +1,29 @@
+; Imports of smclib.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libsmclib.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "SMCLIB.SYS"
+EXPORTS
+SmartcardAcquireRemoveLock@4
+SmartcardAcquireRemoveLockWithTag@8
+SmartcardCreateLink@8
+SmartcardDeviceControl@8
+SmartcardExit@4
+SmartcardGetDebugLevel@0
+SmartcardInitialize@4
+SmartcardInitializeCardCapabilities@4
+SmartcardInvertData@8
+SmartcardLogError@16
+SmartcardRawReply@4
+SmartcardRawRequest@4
+SmartcardReleaseRemoveLock@4
+SmartcardReleaseRemoveLockAndWait@4
+SmartcardReleaseRemoveLockWithTag@8
+SmartcardSetDebugLevel@4
+SmartcardT0Reply@4
+SmartcardT0Request@4
+SmartcardT1Reply@4
+SmartcardT1Request@4
+SmartcardUpdateCardCapabilities@4

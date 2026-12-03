@@ -1,0 +1,53 @@
+; Imports of mprsnap.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libmprsnap.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "MPRSNAP.DLL"
+EXPORTS
+?AddIpPerInterfaceBlocks@@YGJPAUIInterfaceInfo@@PAUIInfoBase@@@Z
+?AddIpxPerInterfaceBlocks@@YGJPAUIInterfaceInfo@@PAUIInfoBase@@@Z
+?ConnectInterface@@YGKPBG0HPAUHWND__@@@Z
+?ConnectInterfaceEx@@YGKPAX0HPAUHWND__@@PBG@Z
+?ConnectRegistry@@YGKPBGPAPAUHKEY__@@@Z
+?ConnectRouter@@YGKPBGPAPAX@Z
+?CreateInfoBase@@YGJPAPAUIInfoBase@@@Z
+?CreateInterfaceInfo@@YGJPAPAUIInterfaceInfo@@PBGK@Z
+?CreateInterfaceInfoAggregation@@YGJPAUIInterfaceInfo@@PAUIUnknown@@PAPAU2@@Z
+?CreateRouterInfo@@YGJPAPAUIRouterInfo@@PAUHWND__@@PBG@Z
+?CreateRouterInfoAggregation@@YGJPAUIRouterInfo@@PAUIUnknown@@PAPAU2@@Z
+?CreateRtrMgrInfoAggregation@@YGJPAUIRtrMgrInfo@@PAUIUnknown@@PAPAU2@@Z
+?CreateRtrMgrInterfaceInfo@@YGJPAPAUIRtrMgrInterfaceInfo@@PBGK1K@Z
+?CreateRtrMgrInterfaceInfoAggregation@@YGJPAUIRtrMgrInterfaceInfo@@PAUIUnknown@@PAPAU2@@Z
+?CreateRtrMgrProtocolInfo@@YGJPAPAUIRtrMgrProtocolInfo@@PBU_RtrMgrProtocolCB@@@Z
+?CreateRtrMgrProtocolInfoAggregation@@YGJPAUIRtrMgrProtocolInfo@@PAUIUnknown@@PAPAU2@@Z
+?CreateRtrMgrProtocolInterfaceInfo@@YGJPAPAUIRtrMgrProtocolInterfaceInfo@@PBURtrMgrProtocolInterfaceCB@@@Z
+?CreateRtrMgrProtocolInterfaceInfoAggregation@@YGJPAUIRtrMgrProtocolInterfaceInfo@@PAUIUnknown@@PAPAU2@@Z
+?DisconnectRegistry@@YGXPAUHKEY__@@@Z
+?ErasePSK@@YGJPBG@Z
+?ForceGlobalRefresh@@YGJPAUIRouterInfo@@@Z
+?GetNTVersion@@YGKPAUHKEY__@@PAK11@Z
+?GetRouterServiceStartType@@YGJPBGPAK@Z
+?GetRouterServiceStatus@@YGJPBGPAK1@Z
+?GetRouterUpTime@@YGKPBGPAK@Z
+?IsNT4Machine@@YGKPAUHKEY__@@PAH@Z
+?IsRouterServiceRunning@@YGJPBGPAK@Z
+?LoadInfoBase@@YGJPAX0PAPAUIInfoBase@@1@Z
+?LookupRtrMgr@@YGJPAUIRouterInfo@@KPAPAUIRtrMgrInfo@@@Z
+?LookupRtrMgrInterface@@YGJPAUIRouterInfo@@PBGKPAPAUIRtrMgrInterfaceInfo@@@Z
+?LookupRtrMgrProtocol@@YGJPAUIRouterInfo@@KKPAPAUIRtrMgrProtocolInfo@@@Z
+?LookupRtrMgrProtocolInterface@@YGJPAUIInterfaceInfo@@KKPAPAUIRtrMgrProtocolInterfaceInfo@@@Z
+?PauseRouterService@@YGJPBG@Z
+?PromptForCredentials@@YGKPBG0HHPAUHWND__@@@Z
+?QueryRouterType@@YGJPAUHKEY__@@PAKPAU_RouterVersionInfo@@@Z
+?QueryRouterVersionInfo@@YGJPAUHKEY__@@PAU_RouterVersionInfo@@@Z
+?ResumeRouterService@@YGJPBG@Z
+?SetRouterServiceStartType@@YGJPBGK@Z
+?StartRouterService@@YGJPBG@Z
+?StopRouterService@@YGJPBG@Z
+?UpdateDDM@@YGKPAUIInterfaceInfo@@@Z
+?UpdateRoutes@@YGKPBG0KPAUHWND__@@@Z
+?UpdateRoutesEx@@YGKPAX0KPAUHWND__@@PBG@Z
+MprConfigServerInstallPrivate@0
+MprConfigServerUnattendedInstall@8

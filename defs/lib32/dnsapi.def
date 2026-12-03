@@ -1,0 +1,27 @@
+; Imports of dnsapi.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libdnsapi.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DNSAPI.DLL"
+EXPORTS
+DnsAddRecordSet_A@16
+DnsAddRecordSet_UTF8@16
+DnsAddRecordSet_W@16
+DnsGetIpAddressInfoList@4
+DnsGetLocalAddrArray@0
+DnsGetLocalAddrArrayDirect@0
+DnsModifyRecordSet_A@20
+DnsModifyRecordSet_UTF8@20
+DnsModifyRecordSet_W@20
+DnsRegisterClusterAddress@16
+Dns_CacheSocketCleanup@0
+Dns_CacheSocketInit@4
+Dns_CloseHostFile@4
+Dns_GetIpAddresses@8
+Dns_GetLocalIpAddressArray@0
+Dns_InitQueryTimeouts@0
+Dns_OpenHostFile@4
+Dns_ReadHostFileLine@4
+GetRecordsForLocalName@4

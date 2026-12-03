@@ -1,0 +1,29 @@
+; Imports of traffic.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libtraffic.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "TRAFFIC.DLL"
+EXPORTS
+TcAddClassMap@20
+TcAddFilter@12
+TcAddFlow@20
+TcCloseInterface@4
+TcDeleteFilter@4
+TcDeleteFlow@4
+TcDeregisterClient@4
+TcEnumerateFlows@20
+TcEnumerateInterfaces@12
+TcGetFlowNameA@12
+TcGetFlowNameW@12
+TcModifyFlow@8
+TcOpenInterfaceA@16
+TcOpenInterfaceW@16
+TcQueryFlowA@16
+TcQueryFlowW@16
+TcQueryInterface@20
+TcRegisterClient@16
+TcSetFlowA@16
+TcSetFlowW@16
+TcSetInterface@16

@@ -1,0 +1,29 @@
+; Imports of icm32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libicm32.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "ICM32.DLL"
+EXPORTS
+CMCheckColors@20 @1 NONAME
+CMCheckColorsInGamut@16 @2 NONAME
+CMCheckRGBs@36 @3 NONAME
+CMConvertColorNameToIndex@16 @19 NONAME
+CMConvertIndexToColorName@16 @20 NONAME
+CMCreateDeviceLinkProfile@24 @4 NONAME
+CMCreateMultiProfileTransform@20 @5 NONAME
+CMCreateProfile@8 @6 NONAME
+CMCreateProfileW@8 @7 NONAME
+CMCreateTransform@12 @8 NONAME
+CMCreateTransformExt@16 @9 NONAME
+CMCreateTransformExtW@16 @10 NONAME
+CMCreateTransformW@12 @11 NONAME
+CMDeleteTransform@4 @12 NONAME
+CMGetInfo@4 @13 NONAME
+CMGetNamedProfileInfo@8 @21 NONAME
+CMIsProfileValid@8 @14 NONAME
+CMTranslateColors@24 @15 NONAME
+CMTranslateRGB@16 @16 NONAME
+CMTranslateRGBs@36 @17 NONAME
+CMTranslateRGBsExt@44 @18 NONAME

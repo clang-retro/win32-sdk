@@ -1,0 +1,27 @@
+; Imports of tdi.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libtdi.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "TDI.SYS"
+EXPORTS
+CTEAllocateString@8
+CTEBlock@4
+CTEBlockWithTracker@12
+CTEInitEvent@8
+CTEInitString@8
+CTEInitTimer@4
+CTEInitialize@0
+CTEInsertBlockTracker@8
+CTELogEvent@28
+CTERemoveBlockTracker@4
+CTEScheduleCriticalEvent@8
+CTEScheduleDelayedEvent@8
+CTEScheduleEvent@8
+CTESignal@8
+CTEStartTimer@16
+CTESystemUpTime@0
+TdiCopyBufferToMdlWithReservedMappingAtDpcLevel@16
+TdiDeregisterNotificationHandler@4
+TdiOpenNetbiosAddress@16

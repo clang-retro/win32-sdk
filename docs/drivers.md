@@ -5,6 +5,10 @@ with mingw-w64's DDK headers (`<ntddk.h>`, `<wdm.h>`, `<ntifs.h>`,
 `<ndis.h>`, ...), which every sysroot has in `include/ddk`, and its
 kernel import libraries (`-lntoskrnl`, `-lhal`, `-lndis`, `-lusbd`,
 `-lks`, ...). Like the rest of the sysroots, they hold no Microsoft files.
+The `win2k-xp` and `win-vista` sysroots also have the kernel-mode imports
+of the XP DDK that mingw-w64 does not have (`defs/ddk32`), for example
+`-lportcls`, `-lstorport`, `-lstream`, `-ltcpip` and `-lsmclib`
+([Completeness](completeness.md)).
 
 ```sh
 clang --config=winxp-ddk.cfg -O2 mydriver.c -o mydriver.sys

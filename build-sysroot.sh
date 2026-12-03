@@ -85,6 +85,14 @@ case $name in
 win-vista-x64) ;;
 *) WORK=$WORK/imports sh "$here/scripts/add-imports.sh" ;;
 esac
+# The imports of the kernel-mode modules of the XP DDK (ntoskrnl.exe,
+# portcls.sys, storport.sys, ...) that mingw-w64 does not have, for the
+# drivers of the 2000/XP and Vista config files (defs/ddk32).
+case $name in
+win2k-xp|win-vista)
+  WORK=$WORK/ddk-imports DEFS="$here/defs/ddk32" \
+    sh "$here/scripts/add-imports.sh" ;;
+esac
 # Visual C++'s COM support library, for comdef.h and #import. Not for
 # win32-picolibc, whose C library lacks what comdef.h needs (sprintf_s,
 # <new.h>).

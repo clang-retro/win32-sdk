@@ -14,15 +14,34 @@ and Windows 95 (August 1996). The sysroot is `win9x-msvcrt`, made by
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Win32 SDK, NT 4.0 and 95 (August 1996) | 100.0% | 100.0% | 100.0% | 100.0% | **100%** |
 | Win32 SDK, NT 3.51 (June 1995) | 100.0% | 100.0% | 100.0% | 100.0% | 100% |
-| Server 2003 SP1 DDK, XP libraries (`lib/wxp/i386`, `inc/wxp`) | 90.1% | 53.1% | 64.8% | 97.1% | 76% |
+| Server 2003 SP1 DDK, XP (`lib/wxp/i386`, `inc/wxp`, `inc/ddk/wxp`) | 86.1% | 85.9% | 79.2% | 95.9% | 86% |
 
 The README uses the NT 4.0 and 95 kit. It is the last complete Win32 SDK
 that is in the scope of this repository, and it has the API of Windows
 95, 98, ME and NT 4.0.
 
-The XP row is for information only. The `lib/wxp/i386` folder of the DDK
-also has kernel-mode libraries and libraries for DDK tools. Thus the
-percentage is low for the import libraries and functions.
+The XP row is for information only. It compares the `win2k-xp` sysroot
+with the libraries and headers of the XP build environment of the DDK.
+The `lib/wxp/i386` folder has three parts:
+
+* The user-mode API: the libraries of the DLLs that programs use.
+* The kernel-mode API: the libraries of `ntoskrnl.exe`, `hal.dll` and
+  the `.sys` modules. Drivers link with them.
+* The tools: the libraries of DLLs that are parts of Windows itself (the
+  LSA, the directory service, the VDM, Network Monitor) or of the
+  debugger and tools of the DDK. Programs and drivers do not link with
+  them. We do not supply them.
+
+`completeness.py compare --split` gives the parts:
+
+| Part | Import libraries | Functions | Percent |
+| --- | ---: | ---: | ---: |
+| User mode | 195 of 196 | 16491 of 16493 | 99.9% |
+| Kernel mode | 35 of 35 | 3138 of 3138 | 100.0% |
+| Tools | 3 of 40 | 206 of 5389 | 3.8% |
+
+The tools part makes the functions area of the XP row low. The headers
+area is low because 50 headers of the DDK are not in the sysroot.
 
 ## The areas
 
@@ -135,6 +154,14 @@ the `ddraw.dll` and `dplay.dll` of Windows. The
 DirectDraw and DirectPlay implementation for systems that do not have
 DirectX.
 
+The XP kit has these gaps in user mode and kernel mode (measured on
+2026-12-03):
+
+* `dpnlobby.dll`: one import. mingw-w64's `libdpnlobby.a` has a bad DLL
+  name, thus `add-imports.sh` cannot add to it.
+* `ntdll.dll`: `_chkstk`. The import would have the symbol `__chkstk` of
+  compiler-rt's builtins. Thus we do not add it.
+
 ## What we add to mingw-w64
 
 mingw-w64 does not have all the exports and declarations of the 1995 and
@@ -144,7 +171,8 @@ only, and no file from a Microsoft kit.
 
 | Files | Contents | Script that adds them |
 | --- | --- | --- |
-| `defs/lib32/*.def` | The imports that mingw-w64's import libraries do not have, in the `.def` syntax of `llvm-dlltool` | `scripts/add-imports.sh` |
+| `defs/lib32/*.def` | The user-mode imports that mingw-w64's import libraries do not have, in the `.def` syntax of `llvm-dlltool` | `scripts/add-imports.sh` |
+| `defs/ddk32/*.def` | The kernel-mode imports (`ntoskrnl.exe`, `hal.dll`, the `.sys` modules) that mingw-w64 does not have, for drivers | `scripts/add-imports.sh` with `DEFS=defs/ddk32` |
 | `include/retro/<name>-ext.h` | The declarations that mingw-w64's `<name>.h` does not have | `scripts/fix-api-headers.sh` |
 | `include/*.h` | The headers that mingw-w64 does not have | `scripts/fix-api-headers.sh` |
 
@@ -153,7 +181,19 @@ each `.def` file. When `lib<name>.a` is in the sysroot, the script adds
 only the imports that it does not have. When `lib<name>.a` is not in the
 sysroot, the script makes it. These import libraries are new:
 `liblsapi32.a`, `libpsxdll.a`, `librassapi.a`, `libsporder.a`,
-`libdflayout.a` and `libdplay.a`.
+`libdflayout.a` and `libdplay.a`. The XP kit adds 75 more, for example
+`libframedyn.a`, `libmsasn1.a`, `libwinsta.a`, `libsamlib.a` and
+`libuserenv.a`.
+
+`build-sysroot.sh` adds `defs/ddk32` only to the `win2k-xp` and
+`win-vista` sysroots. The drivers of `win2000-ddk.cfg`, `winxp-ddk.cfg`
+and the 32-bit Vista, 7 and 10 config files use these sysroots. The
+`win9x-msvcrt` sysroot keeps its own `libportcls.a`, `libstream.a` and
+the other libraries of Windows 98 and ME ([Drivers](drivers.md)). These
+libraries have the exports of 98 and ME only. The new kernel-mode
+libraries are, for example, `libportcls.a`, `libstorport.a`,
+`libstream.a`, `libstreams.a`, `libtcpip.a`, `libsmclib.a`,
+`libbdasup.a` and `libtape.a`.
 
 `scripts/fix-api-headers.sh` copies `include/retro/` into the sysroot and
 adds `#include <retro/<name>-ext.h>` at the end of `<name>.h`. It copies
@@ -214,8 +254,10 @@ DLLs. Add `--missing` to also list each missing function and header. Add
 `--json` to get the result as JSON.
 
 For the NT 3.51 kit, use `"3.51 SDK/sdk/MSTOOLS"`. For the XP row, use
-`--lib WINDDK/lib/wxp/i386 --include WINDDK/inc/wxp` from the Server 2003
-SP1 DDK.
+`--lib WINDDK/lib/wxp/i386 --include WINDDK/inc/wxp --include
+WINDDK/inc/ddk/wxp` from the Server 2003 SP1 DDK, and compare with the
+`win2k-xp` sysroot. Add `--split` to get the user-mode, kernel-mode and
+tools parts.
 
 When you change the sysroots, measure again. Then update this page and
 the percentage in the README.
@@ -229,6 +271,11 @@ have, with their decorated names, ordinals and `DATA` flags:
 python3 tools/kit-defs.py --lib "$K/LIB" win9x-msvcrt -o missing.json
 ```
 
-Write the imports into `defs/lib32/<name>.def`. Give each function the
+Add `--want FILE` to write only the imports of a JSON file of
+`{DLL: [C names]}`, for example the `missing` list of `completeness.py
+compare --json`.
+
+Write the imports into `defs/lib32/<name>.def`. Write the imports of the
+kernel and its `.sys` modules into `defs/ddk32/<name>.def`. Give each function the
 `@N` suffix that its declaration in our headers gives. Then build the
 sysroot again and measure again.

@@ -1,0 +1,62 @@
+; Imports of storport.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libstorport.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "STORPORT.SYS"
+EXPORTS
+ScsiPortMoveMemory@12
+ScsiPortNotification
+StorPortBusy@8
+StorPortCompleteRequest@20
+StorPortConvertUlongToPhysicalAddress@4
+StorPortDebugPrint
+StorPortDeviceBusy@20
+StorPortDeviceReady@16
+StorPortFreeDeviceBase@8
+StorPortGetBusData@24
+StorPortGetDeviceBase@28
+StorPortGetLogicalUnit@16
+StorPortGetPhysicalAddress@16
+StorPortGetScatterGatherList@8
+StorPortGetSrb@20
+StorPortGetUncachedExtension@12
+StorPortGetVirtualAddress@12
+StorPortInitialize@16
+StorPortLogError@28
+StorPortMoveMemory@12
+StorPortNotification
+StorPortPause@8
+StorPortPauseDevice@20
+StorPortReadPortBufferUchar@12
+StorPortReadPortBufferUlong@12
+StorPortReadPortBufferUshort@12
+StorPortReadPortUchar@4
+StorPortReadPortUlong@4
+StorPortReadPortUshort@4
+StorPortReadRegisterBufferUchar@12
+StorPortReadRegisterBufferUlong@12
+StorPortReadRegisterBufferUshort@12
+StorPortReadRegisterUchar@4
+StorPortReadRegisterUlong@4
+StorPortReadRegisterUshort@4
+StorPortReady@4
+StorPortResume@4
+StorPortResumeDevice@16
+StorPortSetBusDataByOffset@28
+StorPortStallExecution@4
+StorPortSynchronizeAccess@12
+StorPortValidateRange@28
+StorPortWritePortBufferUchar@12
+StorPortWritePortBufferUlong@12
+StorPortWritePortBufferUshort@12
+StorPortWritePortUchar@8
+StorPortWritePortUlong@8
+StorPortWritePortUshort@8
+StorPortWriteRegisterBufferUchar@12
+StorPortWriteRegisterBufferUlong@12
+StorPortWriteRegisterBufferUshort@12
+StorPortWriteRegisterUchar@8
+StorPortWriteRegisterUlong@8
+StorPortWriteRegisterUshort@8

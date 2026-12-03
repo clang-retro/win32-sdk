@@ -1,0 +1,54 @@
+; Imports of cryptui.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libcryptui.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "CRYPTUI.DLL"
+EXPORTS
+ACUIProviderInvokeUI@4
+CryptUIDlgCertMgr@4
+CryptUIDlgFreeCAContext@4
+CryptUIDlgSelectCA@4
+CryptUIDlgSelectCertificateA@4
+CryptUIDlgSelectCertificateFromStore@28
+CryptUIDlgSelectCertificateW@4
+CryptUIDlgSelectStoreA@4
+CryptUIDlgSelectStoreW@4
+CryptUIDlgViewCRLA@4
+CryptUIDlgViewCRLW@4
+CryptUIDlgViewCTLA@4
+CryptUIDlgViewCTLW@4
+CryptUIDlgViewCertificateA@8
+CryptUIDlgViewCertificatePropertiesA@8
+CryptUIDlgViewCertificatePropertiesW@8
+CryptUIDlgViewCertificateW@8
+CryptUIDlgViewContext@24
+CryptUIDlgViewSignerInfoA@4
+CryptUIDlgViewSignerInfoW@4
+CryptUIFreeCertificatePropertiesPagesA@8
+CryptUIFreeCertificatePropertiesPagesW@8
+CryptUIFreeViewSignaturesPagesA@8
+CryptUIFreeViewSignaturesPagesW@8
+CryptUIGetCertificatePropertiesPagesA@16
+CryptUIGetCertificatePropertiesPagesW@16
+CryptUIGetViewSignaturesPagesA@12
+CryptUIGetViewSignaturesPagesW@12
+CryptUIStartCertMgr@16
+CryptUIWizBuildCTL@24
+CryptUIWizCertRequest@24
+CryptUIWizCreateCertRequestNoDS@16
+CryptUIWizDigitalSign@20
+CryptUIWizExport@20
+CryptUIWizFreeCertRequestNoDS@4
+CryptUIWizFreeDigitalSignContext@4
+CryptUIWizImport@20
+CryptUIWizQueryCertRequestNoDS@8
+CryptUIWizSubmitCertRequestNoDS@24
+EnrollmentCOMObjectFactory_getInstance@20
+I_CryptUIProtect@24
+I_CryptUIProtectFailure@12
+LocalEnroll@92
+LocalEnrollNoDS@92
+RetrievePKCS7FromCA@28
+WizardFree@4

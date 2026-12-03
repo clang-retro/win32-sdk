@@ -1,9 +1,13 @@
 ; Imports of netapi32.dll that mingw-w64's import library does not have.
 ; scripts/add-imports.sh adds them to libnetapi32.a. They are the exports
-; that the Win32 SDKs for NT 3.51 and NT 4.0 import (docs/completeness.md).
+; that the Win32 SDKs for NT 3.51 and NT 4.0 and the
+; Server 2003 SP1 DDK (XP libraries) import (docs/completeness.md).
 ; Part of clang-retro win32-sdk.
 ; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 LIBRARY "NETAPI32.DLL"
 EXPORTS
 NetpAllocStrFromStr@4
 NetpAllocTStrFromString@4
+; Windows XP (Server 2003 SP1 DDK, lib/wxp)
+I_NetWkstaResetDfsCache@0
+NetpParmsSetUserPropertyWithLength@28

@@ -1,0 +1,31 @@
+; Imports of msrating.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libmsrating.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "MSRATING.DLL"
+EXPORTS
+ChangeSupervisorPassword@8
+ClickedOnPRF@16
+ClickedOnRAT@16
+RatingAccessDeniedDialog2@12
+RatingAccessDeniedDialog@16
+RatingAddPropertyPages@12
+RatingCheckUserAccess@24
+RatingCustomAddRatingHelper@24
+RatingCustomAddRatingSystem@8
+RatingCustomCrackData@12
+RatingCustomDeleteCrackedData@4
+RatingCustomInit@4
+RatingCustomRemoveRatingHelper@16
+RatingCustomSetDefaultBureau@4
+RatingCustomSetUserOptions@8
+RatingEnable@12
+RatingEnabledQuery@0
+RatingFreeDetails@4
+RatingInit@0
+RatingObtainCancel@4
+RatingObtainQuery@16
+RatingSetupUI@8
+VerifySupervisorPassword@4

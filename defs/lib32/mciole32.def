@@ -1,0 +1,19 @@
+; Imports of mciole32.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libmciole32.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "MCIOLE32.DLL"
+EXPORTS
+DllCreate@32 @6 NONAME
+DllCreateFromClip@32 @3 NONAME
+DllCreateFromFile@36 @7 NONAME
+DllCreateFromTemplate@32 @5 NONAME
+DllCreateLinkFromClip@28 @4 NONAME
+DllCreateLinkFromFile@40 @8 NONAME
+DllLoadFromStream@36 @2 NONAME
+GetMessageHook@12
+InstallHook@8
+OleQueryObjPos@16 @10 NONAME
+RemoveHook@0

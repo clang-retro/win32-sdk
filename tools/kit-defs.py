@@ -35,8 +35,8 @@ def strip_imp(sym):
 
 
 def short_detail(m):
-    """Return (DLL, symbol, ordinal or None, DATA flag) of a short-format
-    import member, or None."""
+    """Return (DLL, raw symbol, ordinal or None, DATA flag) of a
+    short-format import member, or None."""
     sig1, sig2 = struct.unpack_from("<HH", m, 0)
     if sig1 != 0 or sig2 != 0xFFFF:
         return None
@@ -44,7 +44,7 @@ def short_detail(m):
     parts = m[20:].split(b"\0")
     sym, dll = parts[0].decode("latin1"), parts[1].decode("latin1")
     ordinal = hint if (ty >> 2) & 7 == 0 else None
-    return dll.lower(), strip_imp(sym), ordinal, (ty & 3) != 0
+    return dll.lower(), sym, ordinal, (ty & 3) != 0
 
 
 def library_details(path):
@@ -59,7 +59,11 @@ def library_details(path):
             continue
         s = short_detail(m)
         if s:
-            out.setdefault(s[0], {})[undecorate(s[1])] = list(s[1:])
+            # The key is the C name of the raw symbol. Undecorating the
+            # stripped symbol would also remove the first underscore of a
+            # C name such as _chkstk.
+            out.setdefault(s[0], {})[undecorate(s[1])] = [strip_imp(s[1]),
+                                                          s[2], s[3]]
             continue
         try:
             p = ms_oldlib.parse_obj(m)

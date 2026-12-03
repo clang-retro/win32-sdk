@@ -1,0 +1,27 @@
+; Imports of wmvcore.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libwmvcore.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "WMVCORE.DLL"
+EXPORTS
+?WMCheckURLExtension@@YGJPBG@Z
+?WMCheckURLScheme@@YGJPBG@Z
+?WMCreateBackupRestorerPrivate@@YGJPAUIUnknown@@PAPAUIWMLicenseBackup@@@Z
+?WMCreateSyncReaderPriv@@YGJPAPAUIWMSyncReader@@@Z
+?WMIsAvailableOffline@@YGJPBG0PAH@Z
+?WMValidateData@@YGJPAEPAK@Z
+WMCreateBackupRestorer@8
+WMCreateEditor@4
+WMCreateIndexer@4
+WMCreateProfileManager@4
+WMCreateReader@12
+WMCreateReaderPriv@4
+WMCreateSyncReader@12
+WMCreateWriter@8
+WMCreateWriterFileSink@4
+WMCreateWriterNetworkSink@4
+WMCreateWriterPriv@4
+WMCreateWriterPushSink@4
+WMIsContentProtected@8

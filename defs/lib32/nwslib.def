@@ -1,0 +1,20 @@
+; Imports of nwslib.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libnwslib.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "NWSLIB.DLL"
+EXPORTS
+CloseNcpSrvPerformanceData@0
+CollectNcpSrvPerformanceData@16
+CreateNewSecurityDescriptor@12
+JobRightsMapping
+MapNwRightsToNTAccess@12
+MapSpecificToGeneric@8
+NwAddRight@20
+NwCheckTrusteeRights@16
+NwRemoveRight@16
+NwScanTrustees@28
+OpenNcpSrvPerformanceData@4
+PrintRightsMapping

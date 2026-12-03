@@ -27,11 +27,25 @@ HEADER_EXTS = (".h", ".hpp", ".hxx", ".inl", ".idl")
 # import them, so they are not part of the API that a sysroot must supply.
 ENTRY_POINTS = {"DllCanUnloadNow", "DllGetClassObject", "DllRegisterServer",
                 "DllUnregisterServer", "DllInstall", "DllEntryPoint",
-                "DllInitialize", "DLLInit", "WEP"}
+                "DllInitialize", "DLLInit", "WEP", "DllMain"}
 # The folders and headers of a kit that are for the Alpha, MIPS and PowerPC
 # processors. They do not apply to an x86 or x64 sysroot.
 OTHER_CPU_DIRS = {"alpha", "mips", "ppc"}
 OTHER_CPU_HEADERS = {"alphaops.h"}
+# The DLLs of the XP DDK's libraries that are parts of Windows itself
+# (the LSA, the directory service, the VDM, Network Monitor, the net card
+# detection DLLs) or of the DDK's debugger and tools. No program or driver
+# links with them, so --split counts them apart from the API.
+TOOL_DLLS = {
+    "actdbg.dll", "apidll.dll", "basesrv.dll", "bhsupp.dll", "d3dx8d.dll",
+    "dnsperf.dll", "dnsrslvr.dll", "framedyd.dll", "gapi32.dll",
+    "iashlpr.dll", "logonsrv.dll", "lsasrv.dll", "lvcod32.dll", "mtxex.dll",
+    "nal.dll", "ndrd.dll", "netrap.dll", "netui2.dll", "nia35det.dll",
+    "nibcdet.dll", "nmapi.dll", "nmsupp.dll", "npptools.dll", "ntdsa.dll",
+    "ntdsatq.dll", "ntdsetup.dll", "ntlanman.dll", "ntlanui.dll",
+    "ntsdexts.dll", "ntvdm.exe", "parser.dll", "query.dll", "r81wdet.dll",
+    "rpcdbg.dll", "samsrv.dll", "scesrv.dll", "sisbkup.dll", "tlog.dll",
+    "tsec.dll", "xactsrv.dll"}
 IDENT_CALL = re.compile(rb"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
 # A function declared with a function typedef: "MAPIINITIALIZE MAPIInitialize;".
 IDENT_TYPEDEF_DECL = re.compile(
@@ -179,6 +193,16 @@ def cmd_scan(args):
         sum(len(v) for v in imports.values())))
 
 
+def dll_part(dll):
+    """Return the part of the API that a DLL is in: "kernel mode" for the
+    kernel and its drivers, "tools" for TOOL_DLLS, else "user mode"."""
+    if dll.endswith(".sys") or dll in ("ntoskrnl.exe", "hal.dll"):
+        return "kernel mode"
+    if dll in TOOL_DLLS:
+        return "tools"
+    return "user mode"
+
+
 def pct(have, total):
     """Return a percentage rounded down to one decimal place."""
     return 0.0 if not total else int(1000 * have / total) / 10
@@ -213,7 +237,14 @@ def measure(ref, sysroot):
         "declarations": (d_have, d_total),
     }
     overall = sum(pct(h, t) for h, t in areas.values()) / len(areas)
-    return {"overall": int(overall), "areas": areas,
+    parts = {}
+    for dll, (h, t) in per_dll.items():
+        p = parts.setdefault(dll_part(dll), [0, 0, 0, 0])
+        p[0] += h
+        p[1] += t
+        p[2] += bool(got_imports.get(dll))
+        p[3] += 1
+    return {"overall": int(overall), "areas": areas, "parts": parts,
             "dlls": per_dll, "missing": missing,
             "missing_headers": sorted(ref_headers - got_headers)}
 
@@ -232,6 +263,15 @@ def cmd_compare(args):
     print("| --- | ---: | ---: | ---: |")
     for area, (h, t) in r["areas"].items():
         print("| %s | %d | %d | %.1f%% |" % (area, h, t, pct(h, t)))
+    if args.split:
+        print()
+        print("| Part | Import libraries | Functions | Percent |")
+        print("| --- | ---: | ---: | ---: |")
+        for part in ("user mode", "kernel mode", "tools"):
+            if part in r["parts"]:
+                h, t, dh, dt = r["parts"][part]
+                print("| %s | %d of %d | %d of %d | %.1f%% |" % (
+                    part, dh, dt, h, t, pct(h, t)))
     print()
     print("| DLL | Have | Reference | Percent |")
     print("| --- | ---: | ---: | ---: |")
@@ -260,6 +300,9 @@ def main():
     c.add_argument("reference", help="the JSON file that scan wrote")
     c.add_argument("sysroot")
     c.add_argument("--json", action="store_true")
+    c.add_argument("--split", action="store_true",
+                   help="also give the functions of user mode, kernel "
+                   "mode and the tools apart")
     c.add_argument("--missing", action="store_true",
                    help="also list the missing functions and headers")
     c.set_defaults(func=cmd_compare)

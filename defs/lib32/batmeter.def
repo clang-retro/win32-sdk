@@ -1,0 +1,13 @@
+; Imports of batmeter.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libbatmeter.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "BATMETER.DLL"
+EXPORTS
+BatMeterCapabilities@4
+CreateBatMeter@16
+DestroyBatMeter@4
+PowerCapabilities@0
+UpdateBatMeter@16

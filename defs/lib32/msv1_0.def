@@ -1,0 +1,24 @@
+; Imports of msv1_0.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libmsv1_0.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "MSV1_0.DLL"
+EXPORTS
+?SpLsaModeInitialize@@YGJKPAKPAPAU_SECPKG_FUNCTION_TABLE@@0@Z
+?SpUserModeInitialize@@YGJKPAKPAPAU_SECPKG_USER_FUNCTION_TABLE@@0@Z
+LsaApCallPackage@28
+LsaApCallPackagePassthrough@28
+LsaApCallPackageUntrusted@28
+LsaApInitializePackage@20
+LsaApLogonTerminated@4
+LsaApLogonUserEx2@64
+Msv1_0ExportSubAuthenticationRoutine@40
+Msv1_0SubAuthenticationPresent@4
+MsvGetLogonAttemptCount@0
+MsvSamLogoff@12
+MsvSamValidate@52
+MsvValidateTarget@12
+SpInitialize@12 @1 NONAME
+SpInstanceInit@12 @32 NONAME

@@ -1,0 +1,35 @@
+; Imports of tcpip.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libtcpip.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "TCPIP.SYS"
+EXPORTS
+FreeIprBuff@4
+GetIFAndLink@12
+IPAddInterface@44
+IPAllocBuff@8
+IPDelInterface@8
+IPDelayedNdisReEnumerateBindings@8
+IPDeregisterARP@4
+IPDisableSniffer@4
+IPEnableSniffer@8
+IPFreeBuff@4
+IPGetAddrType@4
+IPGetBestInterface@8
+IPGetInfo@8
+IPInjectPkt@20
+IPProxyNdisRequest@24
+IPRegisterARP@48
+IPRegisterProtocol@28
+IPSetIPSecStatus@4
+IPTransmit@40
+LookupRoute@8
+LookupRouteInformation@20
+LookupRouteInformationWithBuffer@28
+SendICMPErr@24
+SetIPSecPtr@4
+UnSetIPSecPtr@4
+UnSetIPSecSendPtr@4
+tcpxsum@12

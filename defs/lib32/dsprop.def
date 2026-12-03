@@ -1,0 +1,27 @@
+; Imports of dsprop.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libdsprop.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DSPROP.DLL"
+EXPORTS
+?CheckADsError@@YGHPAJHPADHPAUHWND__@@@Z
+?CrackName@@YGJPAGPAPAGW4CRACK_NAME_OPR@@PAUHWND__@@@Z
+?DSPROP_GetGCSearchOnDomain@@YGJPAGABU_GUID@@PAPAX@Z
+?ErrMsg@@YGXIPAUHWND__@@@Z
+?ErrMsgParam@@YGXIJPAUHWND__@@@Z
+?FindSheet@@YGHPAG@Z
+?MsgBox@@YGXIPAUHWND__@@@Z
+?ReportError@@YGXJHPAUHWND__@@@Z
+?Smart_PADS_ATTR_INFO__Empty@@YGXPAPAU_ads_attr_info@@@Z
+ADsPropCheckIfWritable@8
+ADsPropCreateNotifyObj@12
+ADsPropGetInitInfo@8
+ADsPropSendErrorMessage@8
+ADsPropSetHwnd@8
+ADsPropSetHwndWithTitle@12
+ADsPropShowErrorDialog@8
+BringSheetToForeground@8
+IsSheetAlreadyUp@4
+PostADsPropSheet@16

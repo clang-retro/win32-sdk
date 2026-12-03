@@ -1,0 +1,33 @@
+; Imports of bdasup.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libbdasup.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "BDASUP.SYS"
+EXPORTS
+BdaCheckChanges@4
+BdaCommitChanges@4
+BdaCreateFilterFactory@12
+BdaCreateFilterFactoryEx@16
+BdaCreatePin@12
+BdaCreateTopology@12
+BdaDeletePin@8
+BdaFilterFactoryUpdateCacheData@8
+BdaGetChangeState@8
+BdaInitFilter@8
+BdaMethodCreatePin@12
+BdaMethodCreateTopology@12
+BdaMethodDeletePin@12
+BdaPropertyGetControllingPinId@12
+BdaPropertyGetPinControl@12
+BdaPropertyNodeDescriptors@12
+BdaPropertyNodeEvents@12
+BdaPropertyNodeMethods@12
+BdaPropertyNodeProperties@12
+BdaPropertyNodeTypes@12
+BdaPropertyPinTypes@12
+BdaPropertyTemplateConnections@12
+BdaStartChanges@4
+BdaUninitFilter@4
+BdaValidateNodeProperty@8

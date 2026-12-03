@@ -1,0 +1,15 @@
+; Imports of dxapi.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libdxapi.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "DXAPI.SYS"
+EXPORTS
+DxApi@20
+DxApiGetVersion@0
+DxApiInitialize@32
+DxAutoflipUpdate@20
+DxEnableIRQ@8
+DxLoseObject@8
+DxUpdateCapture@12

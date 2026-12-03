@@ -1,0 +1,11 @@
+; Imports of rasuser.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to librasuser.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "RASUSER.DLL"
+EXPORTS
+?IASCreateProfileAdvancedPage@@YGPAU_PSP@@PAUISdo@@PAUISdoDictionaryOld@@JPAX@Z @6 NONAME
+?IASDeleteProfileAdvancedPage@@YGHPAU_PSP@@@Z @7 NONAME
+?OpenRAS_IASProfileDlg@@YGJPBGPAUISdo@@PAUISdoDictionaryOld@@HKPAX@Z @5 NONAME

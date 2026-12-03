@@ -1,0 +1,75 @@
+; Imports of wiaservc.dll that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libwiaservc.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "WIASERVC.DLL"
+EXPORTS
+??0BUFFER@@QAE@I@Z
+??0BUFFER_CHAIN@@QAE@XZ
+??0BUFFER_CHAIN_ITEM@@QAE@I@Z
+??1BUFFER@@QAE@XZ
+??1BUFFER_CHAIN@@QAE@XZ
+??1BUFFER_CHAIN_ITEM@@QAE@XZ
+??_FBUFFER@@QAEXXZ
+??_FBUFFER_CHAIN_ITEM@@QAEXXZ
+?QueryPtr@BUFFER@@QBEPAXXZ
+?QuerySize@BUFFER@@QBEIXZ
+?QueryUsed@BUFFER_CHAIN_ITEM@@QBEKXZ
+?ServiceMain@@YGXIPAPAG@Z
+?SetUsed@BUFFER_CHAIN_ITEM@@QAEXK@Z
+?SvchostPushServiceGlobals@@YGXPAU_SVCHOST_GLOBAL_DATA@@@Z
+wiasCreateChildAppItem@20
+wiasCreateDrvItem@28
+wiasCreateLogInstance@8
+wiasCreatePropContext@20
+wiasDebugError
+wiasDebugTrace
+wiasDownSampleBuffer@8
+wiasFormatArgs
+wiasFreePropContext@4
+wiasGetChangedValueFloat@20
+wiasGetChangedValueGuid@20
+wiasGetChangedValueLong@20
+wiasGetChangedValueStr@20
+wiasGetChildrenContexts@12
+wiasGetContextFromName@16
+wiasGetDrvItem@8
+wiasGetImageInformation@12
+wiasGetItemType@8
+wiasGetPropertyAttributes@20
+wiasGetRootItem@8
+wiasIsPropChanged@12
+wiasParseEndorserString@16
+wiasPrintDebugHResult@8
+wiasQueueEvent@12
+wiasReadMultiple@20
+wiasReadPropBin@20
+wiasReadPropFloat@20
+wiasReadPropGuid@20
+wiasReadPropLong@20
+wiasReadPropStr@20
+wiasSendEndOfPage@12
+wiasSetItemPropAttribs@16
+wiasSetItemPropNames@16
+wiasSetPropChanged@12
+wiasSetPropertyAttributes@20
+wiasSetValidFlag@16
+wiasSetValidListFloat@20
+wiasSetValidListGuid@32
+wiasSetValidListLong@20
+wiasSetValidListStr@20
+wiasSetValidRangeFloat@24
+wiasSetValidRangeLong@24
+wiasUpdateScanRect@16
+wiasUpdateValidFormat@12
+wiasValidateItemProperties@12
+wiasWriteBufToFile@8
+wiasWriteMultiple@16
+wiasWritePageBufToFile@4
+wiasWritePropBin@16
+wiasWritePropFloat@12
+wiasWritePropGuid@24
+wiasWritePropLong@12
+wiasWritePropStr@12

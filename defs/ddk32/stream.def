@@ -1,0 +1,28 @@
+; Imports of stream.sys that mingw-w64's import library does not have.
+; scripts/add-imports.sh adds them to libstream.a, or makes that library.
+; They are the exports that the Server 2003 SP1 DDK (XP libraries)
+; imports (docs/completeness.md).
+; Part of clang-retro win32-sdk.
+; SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+LIBRARY "STREAM.SYS"
+EXPORTS
+StreamClassAbortOutstandingRequests@12
+StreamClassCallAtNewPriority@20
+StreamClassCompleteRequestAndMarkQueueReady@4
+StreamClassDebugAssert@16
+StreamClassDebugPrint
+StreamClassDeviceNotification
+StreamClassFilterReenumerateStreams@8
+StreamClassGetDmaBuffer@4
+StreamClassGetNextEvent@20
+StreamClassGetPhysicalAddress@20
+StreamClassLogError@16
+StreamClassPnPAddDeviceWorker@12
+StreamClassQueryMasterClock@16
+StreamClassQueryMasterClockSync@8
+StreamClassReadWriteConfig@20
+StreamClassReenumerateStreams@8
+StreamClassRegisterAdapter@12
+StreamClassRegisterFilterWithNoKSPins@24
+StreamClassScheduleTimer@20
+StreamClassStreamNotification
