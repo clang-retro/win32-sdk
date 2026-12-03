@@ -19,10 +19,12 @@ defs/lib32/                      the user-mode imports of the 1995-96 kits and o
                                  the XP DDK that mingw-w64 does not have (.def files)
 defs/ddk32/                      the kernel-mode imports of the XP DDK that
                                  mingw-w64 does not have (.def files, for drivers)
-include/                         the headers of the 1995-96 kits that mingw-w64
-                                 does not have
+include/                         the headers of the 1995-96 kits and of the XP
+                                 DDK that mingw-w64 does not have
 include/retro/                   the declarations that mingw-w64's headers do not
                                  have (<name>-ext.h, for <name>.h)
+include/retro/ddk/               the same for the DDK headers (for ddk/<name>.h)
+kernel/include/                  the DDK headers that mingw-w64 does not have
 scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
 idl/stdole2.idl                  the OLE Automation type library's source
 tools/midl.c                     midl, a MIDL-compatible front end for widl

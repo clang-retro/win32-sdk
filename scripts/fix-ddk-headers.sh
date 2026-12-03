@@ -26,15 +26,22 @@
 #   ntddndis.h it includes, and misses a comma in
 #   NdisMWanIndicateReceiveComplete's parameters, so it does not compile.
 #
+#   storport.h (Storport miniports) defines SCSI_WMI_REQUEST_BLOCK again
+#   after the srb.h it includes, so it does not compile. The copy in
+#   storport.h is removed. srb.h uses the types of ntdef.h and
+#   miniport.h, which storport.h now includes when ntddk.h is not
+#   included.
+#
 # It also adds the DDK headers mingw-w64 lacks, from kernel/include (in a
 # package, ddk-include next to this script): hidport.h (HID minidrivers)
 # and 1394.h (IEEE 1394 client drivers), and the DirectDraw and Direct3D
 # HAL of display drivers that mingw-w64's winddi.h includes, ddrawint.h,
 # d3dnthal.h and dvp.h, and dxmini.h (DirectDraw in video miniports),
-# and hdaudio.h (HD Audio function drivers on XP's and later's
-# HDAUDBUS.SYS). ddrawint.h, dvp.h and most of d3dnthal.h come from
-# ReactOS (public domain); the others are written from Microsoft's
-# published documentation (see NOTICE.md).
+# hdaudio.h (HD Audio function drivers on XP's and later's
+# HDAUDBUS.SYS), ksi.h (the default clock helpers of KS.SYS) and
+# ipfirewall.h (the firewall hook of TCPIP.SYS). ddrawint.h, dvp.h and
+# most of d3dnthal.h come from ReactOS (public domain); the others are
+# written from Microsoft's published documentation (see NOTICE.md).
 #
 #   fix-ddk-headers.sh SYSROOT
 set -e
@@ -77,6 +84,20 @@ if [ -f "$nd" ] && ! grep -q 'fix-ddk-headers.sh: ntddndis.h' "$nd"; then
          print "#endif"; skip = 0 }' "$nd" |
     sed 's/^\(\tIN NDIS_HANDLE  MiniportAdapterHandle\)$/\1,/' > "$nd.new"
   mv "$nd.new" "$nd"
+fi
+st=$inc/storport.h
+if [ -f "$st" ] && ! grep -q 'fix-ddk-headers.sh: srb.h' "$st"; then
+  awk '/^#include "srb.h"$/ && !inc {
+         print "#if !defined(_NTDDK_) /* fix-ddk-headers.sh: types of srb.h */"
+         print "#include <ntdef.h>"; print "#include <miniport.h>"; print "#endif"
+         inc = 1 }
+       /^typedef struct _SCSI_WMI_REQUEST_BLOCK \{$/ && !done {
+         print "/* fix-ddk-headers.sh: srb.h has SCSI_WMI_REQUEST_BLOCK */"
+         skip = 1 }
+       !skip { print }
+       skip && /^\} SCSI_WMI_REQUEST_BLOCK, \*PSCSI_WMI_REQUEST_BLOCK;$/ {
+         skip = 0; done = 1 }' "$st" > "$st.new"
+  mv "$st.new" "$st"
 fi
 sed 's/NTDDI_VERSION >= NTDDI_WINVISTA)/NTDDI_VERSION >= NTDDI_VISTA)/' \
   "$inc/wdm.h" > "$inc/wdm.h.new"
