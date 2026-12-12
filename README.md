@@ -16,15 +16,27 @@ toolchain packages with these sysroots.
 
 ## Quick start
 
-The sysroots are in the clang-retro toolchain package. Compile a program
-for Windows 95 with this command:
+Install the compiler and the 32-bit and 64-bit Windows sysroot with one command
+(Linux x86_64):
 
 ```sh
+curl -fsSL https://clang-retro.github.io/install.sh | sh -s -- win32
+export PATH="$HOME/.local/opt/clang-retro/bin:$PATH"
 clang --config=win95.cfg -Os hello.c -o hello.exe
 ```
 
+Or use the Docker image (any host that runs Docker):
+
+```sh
+docker run --rm -v "$PWD:/src" ghcr.io/clang-retro/win32 clang --config=win95.cfg -Os hello.c -o hello.exe
+```
+
+Refer to [Installing](docs/install.md) for all of the options, and to
+[Building](docs/sysroots.md) to build the sysroot yourself.
+
 ## Documentation
 
+- [Installing](docs/install.md)
 - [The sysroots](docs/sysroots.md)
 - [Windows 95, 98, ME and NT 4.0](docs/win9x.md)
 - [C++](docs/cxx.md)
