@@ -6,7 +6,7 @@
 #
 # The archive unpacks over a clang-retro package (or next to its bin/):
 #   bin/<target>.cfg                the --config files of the Windows targets
-#   sysroots/<name>/                the five mingw-w64 sysroots and the
+#   sysroots/<name>/                the mingw-w64 sysroots and the
 #                                   picolibc one, each with share/licenses/
 #   share/clang-retro/                check-imports.py, msvcrt-versions.txt,
 #                                   kernel-versions.txt,
@@ -44,6 +44,12 @@ if [ -d "$pkg/sysroots/win32-picolibc" ]; then
     "$d/share/licenses/win32-sdk/"
 else
   rm -f "$d/bin/win32-picolibc.cfg" "$d/bin/nt31-picolibc.cfg"
+fi
+# Packages made before it have no 64-bit XP sysroot.
+if [ -d "$pkg/sysroots/winxp-x64" ]; then
+  cp -R "$pkg/sysroots/winxp-x64" "$d/sysroots/"
+else
+  rm -f "$d/bin/winxp-x64.cfg"
 fi
 # Nor, before they, the emulated TLS libraries.
 if [ ! -d "$pkg/sysroots/win32-picolibc/lib/emutls" ]; then

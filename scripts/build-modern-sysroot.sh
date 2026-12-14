@@ -1,12 +1,19 @@
 #!/bin/sh
-# Build a mingw-w64 sysroot for Windows Vista and later: headers, CRT and
-# import libraries, compiler-rt builtins, and static libc++, libc++abi and
-# libunwind (native TLS).
+# Build a mingw-w64 sysroot for Windows Vista and later, or for the 64-bit
+# Windows XP and Server 2003: headers, CRT and import libraries, compiler-rt
+# builtins, and static libc++, libc++abi and libunwind.
 #
 #   LLVM_SRC, MINGW_SRC, BIN, SYSROOT, WORK as for build-win9x.sh
 #   ARCH    i686 (default) or x86_64
 #   CRT     msvcrt (default; every Vista and later has it) or ucrt
-#   WINNT   default _WIN32_WINNT (default 0x0600, Vista)
+#   WINNT   default _WIN32_WINNT (default 0x0600, Vista). 0x0502 makes the
+#           sysroot for x64 XP and Server 2003: libc++ and the builtins then
+#           use the code for Windows without Vista's SRW locks, condition
+#           variables and InitOnce functions (clang-retro/llvm).
+#
+# The C++ libraries use native TLS for Vista and later. Below 0x0600 they
+# use emulated TLS, like the programs that clang makes for those versions
+# (see ../README.md).
 set -e
 : "${LLVM_SRC:?}" "${MINGW_SRC:?}" "${BIN:?}" "${SYSROOT:?}"
 ARCH=${ARCH:-i686} CRT=${CRT:-msvcrt} WINNT=${WINNT:-0x0600}
@@ -65,6 +72,7 @@ if [ -f "$seh" ] && [ "$ARCH" = i686 ]; then
 fi
 
 FLAGS="--sysroot=$SYSROOT"
+if [ $((WINNT)) -lt $((0x0600)) ]; then FLAGS="$FLAGS -femulated-tls"; fi
 cmake -G Ninja -S "$LLVM_SRC/runtimes" -B "$WORK/cxx" \
   -DLLVM_ENABLE_RUNTIMES="libunwind;libcxxabi;libcxx" \
   -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_BUILD_TYPE=Release \
