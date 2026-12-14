@@ -12,7 +12,9 @@
 #            NT 3.51; they need the crtdll sysroot. Windows 2000 and XP
 #            triples (i586-pc-windows5.0-gnu, i586-pc-windows5.1-gnu) are
 #            checked for that version and run with Wine reporting it; they
-#            need a sysroot built with WINNT=0x0500 or later.
+#            need a sysroot built with WINNT=0x0500 or later. The 64-bit
+#            XP and Server 2003 triple (x86_64-pc-windows5.2-gnu) needs the
+#            winxp-x64 sysroot.
 #   OPTS     optimization levels (default: O0 O2 Os)
 #
 # When the sysroot has libunicows.a (build-unicows.sh), the tests include a
@@ -151,8 +153,11 @@ for target in ${TARGETS:-i386-pc-windows4.0-gnu i486-pc-windows4.10-gnu \
     done
   done
 done
-# The checker must reject wide C library calls that fail on 9x.
-if [ -n "$wide" ]; then
+# The checker must reject wide C library calls that fail on 9x. A 64-bit
+# sysroot (winxp-x64) cannot build the 9x program.
+x64=
+[ -f "$SYSROOT/lib/libclang_rt.builtins-x86_64.a" ] && x64=1
+if [ -n "$wide" ] && [ -z "$x64" ]; then
   printf '#include <stdio.h>\nint main(void) { return !_wfopen(L"x", L"r"); }\n' \
     >wfopen.c
   if "$BIN/clang" --target=i386-pc-windows4.0-gnu --sysroot="$SYSROOT" \
@@ -180,31 +185,36 @@ case "${TARGETS:-}" in
     fi
     ;;
 esac
-# For Windows 2000 and XP the checker must reject Vista's kernel32 and
-# msvcrt.dll functions.
-case "${TARGETS:-}" in
-  *-windows5.*)
-    printf '#include <windows.h>\nint main(void) { SRWLOCK l; InitializeSRWLock(&l); return 0; }\n' \
-      >vista-k32.c
-    printf '#include <stdlib.h>\n#include <locale.h>\nint main(void) { return (int)_strtod_l("1", 0, 0); }\n' \
-      >vista-crt.c
-    if "$BIN/clang" --target=i586-pc-windows5.1-gnu --sysroot="$SYSROOT" \
-        -D_WIN32_WINNT=0x0600 -fuse-ld=lld vista-k32.c -o vista-k32.exe \
-        >vista.log 2>&1 &&
-        "$BIN/clang" --target=i586-pc-windows5.1-gnu --sysroot="$SYSROOT" \
-        -fuse-ld=lld vista-crt.c -o vista-crt.exe >>vista.log 2>&1 &&
-        ! python3 "$here/../tools/check-imports.py" --nt=5.1 vista-k32.exe \
-          >>vista.log 2>&1 &&
-        ! python3 "$here/../tools/check-imports.py" --nt=5.1 vista-crt.exe \
-          >>vista.log 2>&1 &&
-        grep -q "InitializeSRWLock needs Windows NT 6.00" vista.log &&
-        grep -q "_strtod_l is in the msvcrt.dll of Windows Vista" vista.log; then
-      ok
-    else
-      bad vista
-    fi
-    ;;
-esac
+# For Windows 2000, XP and Server 2003 the checker must reject Vista's
+# kernel32 and msvcrt.dll functions. The check uses the first of TARGETS
+# for one of them, so it also covers the 64-bit XP and Server 2003.
+xptarget=
+for t in ${TARGETS:-}; do
+  case $t in *-windows5.*) xptarget=$t; break ;; esac
+done
+if [ -n "$xptarget" ]; then
+  xpnt=${xptarget#*-windows}
+  xpnt=${xpnt%%-*}
+  printf '#include <windows.h>\nint main(void) { SRWLOCK l; InitializeSRWLock(&l); return 0; }\n' \
+    >vista-k32.c
+  printf '#include <stdlib.h>\n#include <locale.h>\nint main(void) { return (int)_strtod_l("1", 0, 0); }\n' \
+    >vista-crt.c
+  if "$BIN/clang" --target=$xptarget --sysroot="$SYSROOT" \
+      -D_WIN32_WINNT=0x0600 -fuse-ld=lld vista-k32.c -o vista-k32.exe \
+      >vista.log 2>&1 &&
+      "$BIN/clang" --target=$xptarget --sysroot="$SYSROOT" \
+      -fuse-ld=lld vista-crt.c -o vista-crt.exe >>vista.log 2>&1 &&
+      ! python3 "$here/../tools/check-imports.py" --nt=$xpnt vista-k32.exe \
+        >>vista.log 2>&1 &&
+      ! python3 "$here/../tools/check-imports.py" --nt=$xpnt vista-crt.exe \
+        >>vista.log 2>&1 &&
+      grep -q "InitializeSRWLock needs Windows NT 6.00" vista.log &&
+      grep -q "_strtod_l is in the msvcrt.dll of Windows Vista" vista.log; then
+    ok
+  else
+    bad vista
+  fi
+fi
 [ -n "$WINE" ] || echo "note: wine not found, so the tests were built and checked but not run"
 echo "$pass passed, $fail failed"
 [ $fail -eq 0 ]

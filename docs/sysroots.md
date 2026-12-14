@@ -14,6 +14,7 @@ sh build-sysroot.sh NAME OUTPUT
 | `win32-picolibc` | 95/98/ME, NT 3.1 and later, with picolibc as the C library (no C runtime DLL) and libc++ | `win32-picolibc`, `nt31-picolibc` |
 | `win-vista` | Vista to 11, 32-bit, with libc++ | `vista`, `win7`, `win8`, `win81`, `win10` |
 | `win-vista-x64` | the same, 64-bit | `vista-x64`, `win7-x64`, ... |
+| `winxp-x64` | XP x64 and Server 2003 x64, with libc++, libc++abi and libunwind | `winxp-x64` |
 
 dos-sdk's toolchain workflow checks out this repository at `main` (or the
 `win32_sdk_ref` it is given), builds these sysroots with

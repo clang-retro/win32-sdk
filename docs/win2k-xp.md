@@ -65,3 +65,31 @@ clang++ --target=i586-pc-windows5.1-gnu --sysroot=$SYSROOT -fuse-ld=lld \
 * Wine runs the tests reporting Windows 2000 or XP, but Wine does not limit
   programs to that API, and no real 2000 or XP machine has run them yet.
   `--dlls` with DLLs copied from a real system checks every import.
+
+## 64-bit XP and Server 2003
+
+The `winxp-x64` sysroot makes C and C++ programs for Windows XP x64 and
+Server 2003 x64 (NT 5.2). Use `winxp-x64.cfg`:
+
+```sh
+clang --config=winxp-x64.cfg -O2 hello.c -o hello.exe
+clang++ --config=winxp-x64.cfg -O2 hello.cpp -o hello.exe
+python3 check-imports.py --nt 5.2 hello.exe
+```
+
+| Windows | Triple | Subsystem version |
+| --- | --- | --- |
+| XP x64, Server 2003 x64 | `x86_64-pc-windows5.2-gnu` | 5.02 |
+
+* `build-sysroot.sh winxp-x64` makes the sysroot with
+  `scripts/build-modern-sysroot.sh` and `ARCH=x86_64 WINNT=0x0502`. Its
+  headers default to `_WIN32_WINNT` 0x0502, so libc++, libstdc++ and the
+  builtins use the code for Windows without Vista's SRW locks, condition
+  variables and `InitOnce` functions.
+* The C++ libraries use emulated TLS, like the programs that clang makes
+  for this triple.
+* Do not use `vista-x64.cfg` with a 5.2 triple for XP x64: the
+  `win-vista-x64` libraries import Vista functions, and the program does
+  not start on XP x64.
+* `check-imports.py` reads 64-bit programs (PE32+) too. It accepts them
+  only with `--nt 5.2` or later.

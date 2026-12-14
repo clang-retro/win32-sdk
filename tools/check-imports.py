@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that 32-bit Windows programs import only what Windows 9x provides.
+"""Check that Windows programs import only what Windows 9x provides.
 
     check-imports.py [--dlls DIR] [--allow-unicode] [--nt VERSION]
                      FILE.exe|FILE.dll ...
@@ -31,6 +31,9 @@ are from Vista. Before 4.0, msvcrt.dll does not exist yet (link crtdll.dll),
 and the section that holds the import address table must be writable: the
 NT 3.x loader predates the IAT directory, which later loaders use to make
 the table writable while they fill it in.
+
+64-bit programs (PE32+) are checked only with --nt 5.2 or later: Windows
+9x and the 32-bit Windows NT versions do not run them.
 
 Kernel-mode drivers (.sys files, native subsystem) are checked with --nt
 too, and display and printer drivers (native DLLs that import
@@ -277,12 +280,16 @@ class PE:
         optsize, = struct.unpack_from("<H", d, pe + 20)
         opt = pe + 24
         magic, = struct.unpack_from("<H", d, opt)
-        if magic != 0x10B:
-            raise ValueError("not a 32-bit PE file")
+        if magic not in (0x10B, 0x20B):
+            raise ValueError("not a PE32 or PE32+ file")
+        # PE32+ (64-bit) has 8-byte image base and stack and heap sizes,
+        # so its data directories start 16 bytes later.
+        self.is64 = magic == 0x20B
+        dirs = opt + (112 if self.is64 else 96)
         self.subsystem_version = struct.unpack_from("<HH", d, opt + 48)
         self.subsystem, = struct.unpack_from("<H", d, opt + 68)
-        ndirs, = struct.unpack_from("<I", d, opt + 92)
-        self.dirs = [struct.unpack_from("<II", d, opt + 96 + 8 * i)
+        ndirs, = struct.unpack_from("<I", d, dirs - 4)
+        self.dirs = [struct.unpack_from("<II", d, dirs + 8 * i)
                      for i in range(min(ndirs, 16))]
         self.sections = []
         s = opt + optsize
@@ -333,15 +340,19 @@ class PE:
                 break
             dll = self.cstr(name)
             t = self.off(ilt or iat)
+            # PE32+ lookup entries are 8 bytes, with the ordinal flag in
+            # bit 63.
+            fmt, size, flag = ("<Q", 8, 1 << 63) if self.is64 else \
+                ("<I", 4, 0x80000000)
             while True:
-                e, = struct.unpack_from("<I", self.data, t)
+                e, = struct.unpack_from(fmt, self.data, t)
                 if not e:
                     break
-                if e & 0x80000000:
+                if e & flag:
                     yield dll, "#%d" % (e & 0xFFFF)
                 else:
-                    yield dll, self.cstr(e + 2)
-                t += 4
+                    yield dll, self.cstr((e & 0x7FFFFFFF) + 2)
+                t += size
             o += 20
 
     def exports(self):
@@ -420,7 +431,16 @@ def main():
             bad = check_miniport(pe) or bad
             continue
         if nt is not None:
+            if pe.is64 and nt < (5, 2):
+                print("  error: a 64-bit program needs Windows NT 5.2 (XP "
+                      "x64 or Server 2003 x64) or later")
+                bad = True
             bad = check_nt(pe, nt, versions) or bad
+            continue
+        if pe.is64:
+            print("  error: a 64-bit program does not run on Windows 9x: "
+                  "check it for a Windows NT version with --nt")
+            bad = True
             continue
         if pe.subsystem == NATIVE:
             print("  error: a kernel-mode driver: check it for a Windows NT "

@@ -13,6 +13,7 @@
 #                                   library (no C runtime DLL), libc++
 #                   win-vista       Vista to 11, 32-bit, with libc++
 #                   win-vista-x64   the same, 64-bit
+#                   winxp-x64       XP x64 and Server 2003 x64, with libc++
 #   OUTPUT          the sysroot directory
 #   BIN             directory with clang, llvm-ar and so on
 #   LLVM_SRC        clang-retro/llvm checkout
@@ -63,6 +64,9 @@ win-vista)
 win-vista-x64)
   ARCH=x86_64 sh "$here/scripts/build-modern-sysroot.sh"
   ;;
+winxp-x64)
+  ARCH=x86_64 WINNT=0x0502 sh "$here/scripts/build-modern-sysroot.sh"
+  ;;
 *)
   echo "unknown sysroot $name" >&2; exit 1 ;;
 esac
@@ -71,7 +75,7 @@ if [ -n "${GCC_SRC:-}" ] && [ "$name" != win32-picolibc ]; then
   case $name in
   win2k-xp) lsx_arch=i686 lsx_cpu=i586 ;;
   win-vista) lsx_arch=i686 lsx_cpu=i686 ;;
-  win-vista-x64) lsx_arch=x86_64 lsx_cpu= ;;
+  win-vista-x64|winxp-x64) lsx_arch=x86_64 lsx_cpu= ;;
   *) lsx_arch=i686 lsx_cpu=i386 ;;
   esac
   WORK=$WORK/libstdcxx ARCH=$lsx_arch CPU=$lsx_cpu GCC_SRC=$GCC_SRC \
@@ -82,7 +86,7 @@ sh "$here/scripts/fix-api-headers.sh"
 # The imports of the Win32 SDKs that mingw-w64's import libraries do not
 # have (defs/lib32, 32-bit sysroots only).
 case $name in
-win-vista-x64) ;;
+win-vista-x64|winxp-x64) ;;
 *) WORK=$WORK/imports sh "$here/scripts/add-imports.sh" ;;
 esac
 # The imports of the kernel-mode modules of the XP DDK (ntoskrnl.exe,
@@ -99,7 +103,7 @@ esac
 case $name in
 win2k-xp) cpu=i586 target=i686-w64-windows-gnu ;;
 win-vista) cpu=i686 target=i686-w64-windows-gnu ;;
-win-vista-x64) cpu= target=x86_64-w64-windows-gnu ;;
+win-vista-x64|winxp-x64) cpu= target=x86_64-w64-windows-gnu ;;
 *) cpu=i386 target=i686-w64-windows-gnu ;;
 esac
 if [ "$name" != win32-picolibc ]; then
@@ -107,7 +111,7 @@ if [ "$name" != win32-picolibc ]; then
 fi
 # IDL files and the stdole type libraries, for midl.
 case $name in
-win-vista-x64) idl_env=win64 ;;
+win-vista-x64|winxp-x64) idl_env=win64 ;;
 *) idl_env=win32 ;;
 esac
 WORK=$WORK/idl IDL_ENV=$idl_env sh "$here/scripts/build-idl.sh"

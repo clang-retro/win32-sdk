@@ -24,6 +24,7 @@ clang++ --config=win10-x64.cfg -stdlib=libstdc++ -O2 hello.cpp -o hello.exe
 | `win2k-xp` | 2000, XP | `gthr-win32-compat.c` |
 | `win-vista` | Vista to 11, 32-bit | GCC's win32 thread model |
 | `win-vista-x64` | Vista to 11, 64-bit | GCC's win32 thread model |
+| `winxp-x64` | XP x64, Server 2003 x64 | `gthr-win32-compat.c` |
 
 The `win32-picolibc` sysroot does not have libstdc++.
 
