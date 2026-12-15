@@ -8,7 +8,8 @@ Completeness: 100% ([how we measure it](docs/completeness.md))
 The 32-bit and 64-bit Windows SDK builds mingw-w64 sysroots for clang
 from [clang-retro/llvm](https://github.com/clang-retro/llvm). The
 programs operate on Win32s, Windows NT 3.1 to 4.0, Windows 95, 98 and
-ME, Windows 2000 and XP, and Windows Vista to 11. The SDK also has the
+ME, Windows 2000 and XP, Windows Vista to 11, and Windows on ARM (ARM64
+and 32-bit ARM). The SDK also has the
 `--config` files for each sysroot, support for kernel-mode drivers, an
 import checker and tests.
 [clang-retro/dos-sdk](https://github.com/clang-retro/dos-sdk) makes the
@@ -39,6 +40,7 @@ Refer to [Installing](docs/install.md) for all of the options, and to
 - [Installing](docs/install.md)
 - [The sysroots](docs/sysroots.md)
 - [Windows 95, 98, ME and NT 4.0](docs/win9x.md)
+- [Windows on ARM](docs/arm.md)
 - [C++](docs/cxx.md)
 - [Kernel-mode drivers](docs/drivers.md)
 - [Checks and tests](docs/checks.md)

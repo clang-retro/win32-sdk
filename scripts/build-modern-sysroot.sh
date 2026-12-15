@@ -1,10 +1,14 @@
 #!/bin/sh
-# Build a mingw-w64 sysroot for Windows Vista and later, or for the 64-bit
-# Windows XP and Server 2003: headers, CRT and import libraries, compiler-rt
-# builtins, and static libc++, libc++abi and libunwind.
+# Build a mingw-w64 sysroot for Windows Vista and later, for the 64-bit
+# Windows XP and Server 2003, or for Windows on ARM: headers, CRT and import
+# libraries, compiler-rt builtins, and static libc++, libc++abi and
+# libunwind.
 #
 #   LLVM_SRC, MINGW_SRC, BIN, SYSROOT, WORK as for build-win9x.sh
-#   ARCH    i686 (default) or x86_64
+#   ARCH    i686 (default), x86_64, aarch64 (ARM64: Windows 10 and 11 on
+#           ARM) or armv7 (32-bit ARM, Thumb-2: Windows RT 8.0 and 8.1, and
+#           the ARM32 programs of Windows 10 and Windows 11 before 24H2).
+#           BIN must have clang with the ARM or AArch64 back end.
 #   CRT     msvcrt (default; every Vista and later has it) or ucrt
 #   WINNT   default _WIN32_WINNT (default 0x0600, Vista). 0x0502 makes the
 #           sysroot for x64 XP and Server 2003: libc++ and the builtins then
@@ -22,8 +26,11 @@ mkdir -p "$WORK" "$SYSROOT"
 WORK=$(cd "$WORK" && pwd) SYSROOT=$(cd "$SYSROOT" && pwd)
 TARGET=$ARCH-w64-windows-gnu
 case $ARCH in
-  i686) libs="--enable-lib32 --disable-lib64" rtarch=i386 ;;
-  x86_64) libs="--disable-lib32 --enable-lib64" rtarch=x86_64 ;;
+  i686) libs="--enable-lib32 --disable-lib64 --disable-libarm32 --disable-libarm64" rtarch=i386 ;;
+  x86_64) libs="--disable-lib32 --enable-lib64 --disable-libarm32 --disable-libarm64" rtarch=x86_64 ;;
+  aarch64) libs="--disable-lib32 --disable-lib64 --disable-libarm32 --enable-libarm64" rtarch=aarch64 ;;
+  armv7) libs="--disable-lib32 --disable-lib64 --enable-libarm32 --disable-libarm64" rtarch=arm ;;
+  *) echo "unknown ARCH $ARCH" >&2; exit 1 ;;
 esac
 CC="$BIN/clang --target=$TARGET --sysroot=$SYSROOT -fuse-ld=lld"
 TOOLS="AR=$BIN/llvm-ar RANLIB=$BIN/llvm-ranlib DLLTOOL=$BIN/llvm-dlltool NM=$BIN/llvm-nm"
@@ -40,15 +47,17 @@ if [ -f "$fix" ]; then sh "$fix" "$SYSROOT"; fi
 mkdir -p "$WORK/crt"
 (cd "$WORK/crt" &&
   env CC="$CC" CFLAGS="-O2" $TOOLS "$MINGW_SRC/mingw-w64-crt/configure" \
-    --host=$ARCH-w64-mingw32 --prefix="$SYSROOT" $libs --disable-libarm32 \
-    --disable-libarm64 --with-default-msvcrt=$CRT >/dev/null &&
+    --host=$ARCH-w64-mingw32 --prefix="$SYSROOT" $libs \
+    --with-default-msvcrt=$CRT >/dev/null &&
   make -j"$(nproc)" >/dev/null && make install >/dev/null)
 
 cmake -G Ninja -S "$LLVM_SRC/compiler-rt/lib/builtins" -B "$WORK/builtins" \
   -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_C_COMPILER="$BIN/clang" -DCMAKE_ASM_COMPILER="$BIN/clang" \
+  -DCMAKE_CXX_COMPILER="$BIN/clang++" -DCMAKE_CXX_COMPILER_TARGET=$TARGET \
   -DCMAKE_C_COMPILER_TARGET=$TARGET -DCMAKE_ASM_COMPILER_TARGET=$TARGET \
   -DCMAKE_C_FLAGS="--sysroot=$SYSROOT" -DCMAKE_ASM_FLAGS="--sysroot=$SYSROOT" \
+  -DCMAKE_CXX_FLAGS="--sysroot=$SYSROOT" \
   -DCMAKE_AR="$BIN/llvm-ar" -DCMAKE_RANLIB="$BIN/llvm-ranlib" -DCMAKE_NM="$BIN/llvm-nm" \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON -DCOMPILER_RT_OS_DIR=windows >/dev/null

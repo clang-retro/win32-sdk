@@ -48,7 +48,7 @@ if ! grep -q 'comment(lib, "comsupp")' "$inc/comdef.h"; then
 fi
 
 case $TARGET in
-x86_64*) march= ;;
+x86_64*|aarch64*|arm*) march= ;;
 *) march=-march=${CPU:-i686} ;;
 esac
 "$BIN/clang++" --target="$TARGET" --sysroot="$SYSROOT" -stdlib=libc++ $march \
