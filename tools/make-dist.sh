@@ -51,6 +51,17 @@ if [ -d "$pkg/sysroots/winxp-x64" ]; then
 else
   rm -f "$d/bin/winxp-x64.cfg"
 fi
+# Packages made before them have no Windows on ARM sysroots.
+if [ -d "$pkg/sysroots/win-arm64" ]; then
+  cp -R "$pkg/sysroots/win-arm64" "$d/sysroots/"
+else
+  rm -f "$d/bin/win10-arm64.cfg"
+fi
+if [ -d "$pkg/sysroots/win-armv7" ]; then
+  cp -R "$pkg/sysroots/win-armv7" "$d/sysroots/"
+else
+  rm -f "$d/bin/win8-arm.cfg" "$d/bin/win81-arm.cfg" "$d/bin/win10-arm.cfg"
+fi
 # Nor, before they, the emulated TLS libraries.
 if [ ! -d "$pkg/sysroots/win32-picolibc/lib/emutls" ]; then
   rm -f "$d/bin/win32-picolibc-emutls.cfg" "$d/bin/nt31-picolibc-emutls.cfg"

@@ -27,6 +27,7 @@ nav:
   - "Windows 95, 98, ME and NT 4.0": win9x.md
   - "Windows NT 3.x": nt3.md
   - "Windows 2000 and XP": win2k-xp.md
+  - "Windows on ARM": arm.md
   - "C++": cxx.md
   - "libstdc++": libstdcxx.md
   - "picolibc instead of the CRT": picolibc.md

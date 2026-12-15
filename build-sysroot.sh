@@ -14,6 +14,11 @@
 #                   win-vista       Vista to 11, 32-bit, with libc++
 #                   win-vista-x64   the same, 64-bit
 #                   winxp-x64       XP x64 and Server 2003 x64, with libc++
+#                   win-arm64       Windows 10 and 11 on ARM (ARM64), with
+#                                   libc++
+#                   win-armv7       Windows RT 8.0 and 8.1, and the 32-bit ARM
+#                                   programs of Windows 10 (ARMv7, Thumb-2),
+#                                   with libc++
 #   OUTPUT          the sysroot directory
 #   BIN             directory with clang, llvm-ar and so on
 #   LLVM_SRC        clang-retro/llvm checkout
@@ -25,7 +30,7 @@
 #                   built from MINGW_SRC with HOST_CC or cc)
 #   GCC_SRC         unpacked GCC release (optional): adds GCC's C++ library,
 #                   libstdc++, next to libc++ (scripts/build-libstdcxx.sh).
-#                   Not for win32-picolibc.
+#                   Not for win32-picolibc and the ARM sysroots.
 set -e
 name=${1:?usage: build-sysroot.sh NAME OUTPUT} out=${2:?}
 : "${BIN:?set BIN}" "${LLVM_SRC:?set LLVM_SRC}" "${MINGW_SRC:?set MINGW_SRC}"
@@ -67,11 +72,22 @@ win-vista-x64)
 winxp-x64)
   ARCH=x86_64 WINNT=0x0502 sh "$here/scripts/build-modern-sysroot.sh"
   ;;
+win-arm64)
+  ARCH=aarch64 WINNT=0x0A00 sh "$here/scripts/build-modern-sysroot.sh"
+  ;;
+win-armv7)
+  ARCH=armv7 WINNT=0x0602 sh "$here/scripts/build-modern-sysroot.sh"
+  ;;
 *)
   echo "unknown sysroot $name" >&2; exit 1 ;;
 esac
-# GCC's C++ library, for -stdlib=libstdc++, when GCC_SRC is set.
-if [ -n "${GCC_SRC:-}" ] && [ "$name" != win32-picolibc ]; then
+# GCC's C++ library, for -stdlib=libstdc++, when GCC_SRC is set. GCC does
+# not support Windows on ARM, so the ARM sysroots have only libc++.
+case $name in
+win32-picolibc|win-arm64|win-armv7) lsx= ;;
+*) lsx=${GCC_SRC:-} ;;
+esac
+if [ -n "$lsx" ]; then
   case $name in
   win2k-xp) lsx_arch=i686 lsx_cpu=i586 ;;
   win-vista) lsx_arch=i686 lsx_cpu=i686 ;;
@@ -84,9 +100,9 @@ fi
 # Declarations in the API headers corrected to match the Windows SDK's.
 sh "$here/scripts/fix-api-headers.sh"
 # The imports of the Win32 SDKs that mingw-w64's import libraries do not
-# have (defs/lib32, 32-bit sysroots only).
+# have (defs/lib32, 32-bit x86 sysroots only).
 case $name in
-win-vista-x64|winxp-x64) ;;
+win-vista-x64|winxp-x64|win-arm64|win-armv7) ;;
 *) WORK=$WORK/imports sh "$here/scripts/add-imports.sh" ;;
 esac
 # The imports of the kernel-mode modules of the XP DDK (ntoskrnl.exe,
@@ -104,6 +120,8 @@ case $name in
 win2k-xp) cpu=i586 target=i686-w64-windows-gnu ;;
 win-vista) cpu=i686 target=i686-w64-windows-gnu ;;
 win-vista-x64|winxp-x64) cpu= target=x86_64-w64-windows-gnu ;;
+win-arm64) cpu= target=aarch64-w64-windows-gnu ;;
+win-armv7) cpu= target=armv7-w64-windows-gnu ;;
 *) cpu=i386 target=i686-w64-windows-gnu ;;
 esac
 if [ "$name" != win32-picolibc ]; then
@@ -111,7 +129,7 @@ if [ "$name" != win32-picolibc ]; then
 fi
 # IDL files and the stdole type libraries, for midl.
 case $name in
-win-vista-x64|winxp-x64) idl_env=win64 ;;
+win-vista-x64|winxp-x64|win-arm64) idl_env=win64 ;;
 *) idl_env=win32 ;;
 esac
 WORK=$WORK/idl IDL_ENV=$idl_env sh "$here/scripts/build-idl.sh"
