@@ -48,7 +48,9 @@ if ! grep -q 'comment(lib, "comsupp")' "$inc/comdef.h"; then
 fi
 
 case $TARGET in
-x86_64*|aarch64*|arm*) march= ;;
+x86_64*|arm*) march= ;;
+# ARM64X: ARM64 and ARM64EC code in each object (build-modern-sysroot.sh).
+aarch64*) march=-marm64x ;;
 *) march=-march=${CPU:-i686} ;;
 esac
 "$BIN/clang++" --target="$TARGET" --sysroot="$SYSROOT" -stdlib=libc++ $march \

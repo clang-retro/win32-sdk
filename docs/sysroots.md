@@ -15,7 +15,7 @@ sh build-sysroot.sh NAME OUTPUT
 | `win-vista` | Vista to 11, 32-bit, with libc++ | `vista`, `win7`, `win8`, `win81`, `win10` |
 | `win-vista-x64` | the same, 64-bit | `vista-x64`, `win7-x64`, ... |
 | `winxp-x64` | XP x64 and Server 2003 x64, with libc++, libc++abi and libunwind | `winxp-x64` |
-| `win-arm64` | Windows 10 and 11 on ARM (ARM64), with libc++ ([Windows on ARM](arm.md)) | `win10-arm64` |
+| `win-arm64` | Windows 10 and 11 on ARM (ARM64), and Windows 11 on ARM (ARM64EC and ARM64X), with libc++ ([Windows on ARM](arm.md)) | `win10-arm64`, `win11-arm64ec`, `win11-arm64x` |
 | `win-armv7` | Windows RT and Windows 10 32-bit ARM (ARMv7), with libc++ ([Windows on ARM](arm.md)) | `win8-arm`, `win81-arm`, `win10-arm` |
 
 dos-sdk's toolchain workflow checks out this repository at `main` (or the
