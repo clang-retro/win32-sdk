@@ -50,7 +50,7 @@ ARM build of mingw-w64 does:
 | Headers | The headers of mingw-w64, with `_WIN32_WINNT` 0x0400. `scripts/fix-nt-risc-headers.sh` adds MIPS to `winnt.h` (from `include/retro/winnt-mips.h`), `setjmp.h`, `math.h`, `float.h`, `excpt.h` and `_mingw.h`. |
 | Import libraries | One for each `.def` file of mingw-w64-crt's `lib-common`. The `.def.in` files go through the preprocessor with the macros of `risc/func-nt-risc.h`. The `@N` decorations are removed, because MIPS has no `__stdcall`. `llvm-dlltool -m r4000` makes the libraries. |
 | `libmsvcrt.a` | The imports of msvcrt.dll, and the functions that mingw-w64 adds to them. |
-| `libmingw32.a`, `libmingwex.a` | The mingw-w64 support functions, `risc/common/` (`sqrt`) and `risc/mips/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
+| `libmingw32.a`, `libmingwex.a` | The mingw-w64 support functions, `risc/common/` (`sqrt` and `pow`) and `risc/mips/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
 | Start-up objects | `crt1.o`, `crt2.o`, `dllcrt1.o`, `dllcrt2.o` and the others. |
 | `libgcc.a` | The compiler-rt builtins for MIPS. |
 

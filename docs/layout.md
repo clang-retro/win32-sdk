@@ -15,9 +15,9 @@ scripts/fix-nt-risc-headers.sh   adds MIPS or PowerPC to the mingw-w64 headers o
                                  that sysroot
 scripts/mkvars.awk               reads the source lists of mingw-w64-crt's Makefile.am
 risc/                            its files: the .def macros (func-nt-risc.h), the
-                                 excluded CRT sources, sqrt for all processors
-                                 (risc/common/), and setjmp and math code for each
-                                 processor (risc/<ARCH>/)
+                                 excluded CRT sources, sqrt and pow for all the
+                                 processors (risc/common/), and setjmp and math
+                                 code for each processor (risc/<ARCH>/)
 scripts/fix-ddk-headers.sh       fixes mingw-w64's DDK headers in a sysroot
 scripts/fix-api-headers.sh       corrects API header declarations to match the SDK,
                                  and adds the headers and declarations of include/

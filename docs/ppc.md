@@ -52,7 +52,7 @@ msvcrt.dll functions. These items are different for PowerPC:
 | --- | --- |
 | Headers | `scripts/fix-nt-risc-headers.sh` adds PowerPC (`__powerpc__`) to the mingw-w64 headers, and includes `include/retro/winnt-ppc.h` in `winnt.h`. |
 | Import libraries | `llvm-dlltool -m ppc` makes the libraries. Each function import has three symbols: `__imp_f`, `..f` (the import glue) and `f` (a descriptor). |
-| `libmingwex.a` | `risc/common/` (`sqrt`) and `risc/ppc/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
+| `libmingwex.a` | `risc/common/` (`sqrt` and `pow`) and `risc/ppc/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
 | `libgcc.a` | The compiler-rt builtins for `powerpcle`. |
 
 ### setjmp and longjmp
@@ -62,12 +62,13 @@ msvcrt.dll functions. These items are different for PowerPC:
 functions do not use the `stmw` and `lmw` instructions, because these
 instructions cause an alignment exception in little-endian mode.
 
-### Square root
+### sqrt and pow
 
-The i386 list of `msvcrt.def.in` has `sqrt` only as data
-(`__imp_sqrt`), because mingw-w64 has its own `sqrt` for x86.
-`risc/common/math.c` gives `sqrt`, which calls the `sqrt` of
-msvcrt.dll through `__imp_sqrt`. `sqrtf` and `sqrtl` call `sqrt`.
+The i386 list of `msvcrt.def.in` has `sqrt` and `pow` only as data
+(`__imp_sqrt` and `__imp_pow`), because mingw-w64 has its own `sqrt`
+and `pow` for x86. `risc/common/math.c` gives `sqrt` and `pow`, which
+call the functions of msvcrt.dll through `__imp_sqrt` and `__imp_pow`.
+`sqrtf` and `sqrtl` call `sqrt`.
 
 ## The headers
 
