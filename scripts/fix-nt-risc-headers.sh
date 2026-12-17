@@ -1,13 +1,15 @@
 #!/bin/sh
-# Add a RISC processor of Windows NT 3.1 to 4.0 to mingw-w64's headers.
+# Add a RISC processor of Windows NT 3.1 to 4.0 (or of Windows CE on
+# SuperH) to mingw-w64's headers.
 # mingw-w64 has only the x86 and ARM processors. This script adds the
 # processor to the conditions that select processor-specific code, and
 # includes the processor part of winnt.h from include/retro.
 # Each change is made once; running the script again changes nothing.
 #
 #   SYSROOT  the sysroot whose include directory to change
-#   ARCH     mips (Windows NT on the MIPS R4000 and R4400) or ppc
-#            (Windows NT on the PowerPC 601 and later)
+#   ARCH     mips (Windows NT on the MIPS R4000 and R4400), ppc
+#            (Windows NT on the PowerPC 601 and later) or sh (Windows CE
+#            on the SH-3 and the SH-4)
 #
 # Part of clang-retro win32-sdk.
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -27,6 +29,11 @@ ppc)
   # r13 has the TEB address. twi 31,0,0x16 is the breakpoint of NT.
   cpu=__powerpc__ jblen=32 brk="twi 31,0,0x16"
   teb="__retro_ppc_teb()"
+  ;;
+sh)
+  # Windows CE has no TEB that programs can read.
+  cpu=__sh__ jblen=16 brk="trapa #1"
+  teb="__retro_sh_teb()"
   ;;
 *) echo "fix-nt-risc-headers.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac
