@@ -34,7 +34,8 @@ include/retro/                   the declarations that mingw-w64's headers do no
 include/retro/ddk/               the same for the DDK headers (for ddk/<name>.h)
 include/retro/winnt-mips.h       the MIPS part of winnt.h (CONTEXT, TEB, ...)
 include/retro/winnt-ppc.h        the PowerPC part of winnt.h (CONTEXT, TEB, ...)
-include/retro/winnt-risc.h       the part of winnt.h for MIPS and PowerPC
+include/retro/winnt-alpha.h      the Alpha part of winnt.h (CONTEXT, TEB, ...)
+include/retro/winnt-risc.h       the part of winnt.h for MIPS, PowerPC and Alpha
 kernel/include/                  the DDK headers that mingw-w64 does not have
 scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
 idl/stdole2.idl                  the OLE Automation type library's source
