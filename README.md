@@ -41,6 +41,7 @@ Refer to [Installing](docs/install.md) for all of the options, and to
 - [The sysroots](docs/sysroots.md)
 - [Windows 95, 98, ME and NT 4.0](docs/win9x.md)
 - [Windows on ARM](docs/arm.md)
+- [Windows NT on MIPS](docs/mips.md)
 - [C++](docs/cxx.md)
 - [Kernel-mode drivers](docs/drivers.md)
 - [Checks and tests](docs/checks.md)

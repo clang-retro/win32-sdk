@@ -62,6 +62,11 @@ if [ -d "$pkg/sysroots/win-armv7" ]; then
 else
   rm -f "$d/bin/win8-arm.cfg" "$d/bin/win81-arm.cfg" "$d/bin/win10-arm.cfg"
 fi
+if [ -d "$pkg/sysroots/win-mips" ]; then
+  cp -R "$pkg/sysroots/win-mips" "$d/sysroots/"
+else
+  rm -f "$d/bin/nt4-mips.cfg"
+fi
 # Nor, before they, the emulated TLS libraries.
 if [ ! -d "$pkg/sysroots/win32-picolibc/lib/emutls" ]; then
   rm -f "$d/bin/win32-picolibc-emutls.cfg" "$d/bin/nt31-picolibc-emutls.cfg"
