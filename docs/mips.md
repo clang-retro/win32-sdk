@@ -48,9 +48,9 @@ ARM build of mingw-w64 does:
 | Part | Contents |
 | --- | --- |
 | Headers | The headers of mingw-w64, with `_WIN32_WINNT` 0x0400. `scripts/fix-nt-risc-headers.sh` adds MIPS to `winnt.h` (from `include/retro/winnt-mips.h`), `setjmp.h`, `math.h`, `float.h`, `excpt.h` and `_mingw.h`. |
-| Import libraries | One for each `.def` file of mingw-w64-crt's `lib-common`. The `.def.in` files go through the preprocessor with the macros of `risc/func-mips.h`. The `@N` decorations are removed, because MIPS has no `__stdcall`. `llvm-dlltool -m r4000` makes the libraries. |
+| Import libraries | One for each `.def` file of mingw-w64-crt's `lib-common`. The `.def.in` files go through the preprocessor with the macros of `risc/func-nt-risc.h`. The `@N` decorations are removed, because MIPS has no `__stdcall`. `llvm-dlltool -m r4000` makes the libraries. |
 | `libmsvcrt.a` | The imports of msvcrt.dll, and the functions that mingw-w64 adds to them. |
-| `libmingw32.a`, `libmingwex.a` | The mingw-w64 support functions, and `risc/mips/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
+| `libmingw32.a`, `libmingwex.a` | The mingw-w64 support functions, `risc/common/` (`sqrt` and `pow`) and `risc/mips/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
 | Start-up objects | `crt1.o`, `crt2.o`, `dllcrt1.o`, `dllcrt2.o` and the others. |
 | `libgcc.a` | The compiler-rt builtins for MIPS. |
 
@@ -83,9 +83,11 @@ assembly), or MIPS has a better replacement in `risc/mips/`.
 
 - `CONTEXT`, with the 32-bit and the 64-bit (extended) register
   layouts, and the `CONTEXT_*` flags.
-- `RUNTIME_FUNCTION` (5 words for each function).
 - `NtCurrentTeb`, which reads the TEB pointer at `0x7ffff4a8`.
-- The `Interlocked*` functions, `YieldProcessor`, `MemoryBarrier` and
-  `DbgRaiseAssertionFailure`.
+- `DbgRaiseAssertionFailure`.
+
+`include/retro/winnt-risc.h` has the part that is the same for MIPS and
+PowerPC: `RUNTIME_FUNCTION` (5 words for each function), the
+`Interlocked*` functions, `YieldProcessor` and `MemoryBarrier`.
 
 The layout of `CONTEXT` is the layout of the Windows NT 4.0 MIPS ABI.

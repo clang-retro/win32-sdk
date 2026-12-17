@@ -30,7 +30,7 @@ The script puts the files in these directories:
 | --- | --- |
 | `~/.local/opt/clang-retro/bin` | `clang`, the linkers, the LLVM tools and the `--config` files |
 | `~/.local/opt/clang-retro/lib/clang` | The headers of clang |
-| `~/.local/opt/clang-retro/sysroots/NAME` | The Windows sysroots: win9x-msvcrt, win9x-crtdll, win2k-xp, win32-picolibc, win-vista, win-vista-x64, winxp-x64, win-arm64, win-armv7 and win-mips |
+| `~/.local/opt/clang-retro/sysroots/NAME` | The Windows sysroots: win9x-msvcrt, win9x-crtdll, win2k-xp, win32-picolibc, win-vista, win-vista-x64, winxp-x64, win-arm64, win-armv7, win-mips and win-ppc |
 | `~/.local/opt/clang-retro/share/clang-retro` | Tools, examples and documents |
 
 If you run the script as `root`, the script uses `/opt/clang-retro`.

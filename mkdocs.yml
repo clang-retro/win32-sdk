@@ -29,6 +29,7 @@ nav:
   - "Windows 2000 and XP": win2k-xp.md
   - "Windows on ARM": arm.md
   - "Windows NT on MIPS": mips.md
+  - "Windows NT on PowerPC": ppc.md
   - "C++": cxx.md
   - "libstdc++": libstdcxx.md
   - "picolibc instead of the CRT": picolibc.md
