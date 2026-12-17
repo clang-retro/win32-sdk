@@ -6,8 +6,9 @@
 # Each change is made once; running the script again changes nothing.
 #
 #   SYSROOT  the sysroot whose include directory to change
-#   ARCH     mips (Windows NT on the MIPS R4000 and R4400) or ppc
-#            (Windows NT on the PowerPC 601 and later)
+#   ARCH     mips (Windows NT on the MIPS R4000 and R4400), ppc
+#            (Windows NT on the PowerPC 601 and later) or alpha
+#            (Windows NT on the Alpha AXP)
 #
 # Part of clang-retro win32-sdk.
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -27,6 +28,12 @@ ppc)
   # r13 has the TEB address. twi 31,0,0x16 is the breakpoint of NT.
   cpu=__powerpc__ jblen=32 brk="twi 31,0,0x16"
   teb="__retro_ppc_teb()"
+  ;;
+alpha)
+  # The PAL call rdteb gives the TEB address. bpt (call_pal 0x80) is the
+  # breakpoint.
+  cpu=__alpha__ jblen=24 brk="call_pal 0x80"
+  teb="__retro_alpha_teb()"
   ;;
 *) echo "fix-nt-risc-headers.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac

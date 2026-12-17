@@ -43,3 +43,7 @@ which loads `tests/tlsdll.cpp` with `LoadLibrary` and uses its
 `thread_local` variables from several threads, and checks that the import
 checker rejects a Vista kernel32 function and a Vista `msvcrt.dll` one. Wine does not limit programs to the
 9x API, so a real Windows 9x machine is still the final test.
+
+For Windows NT on the Alpha, `tools/es40-test.py` runs the C tests in the
+es40 emulator, with your own Windows media. Refer to
+[Testing on the es40 Alpha emulator](es40.md).
