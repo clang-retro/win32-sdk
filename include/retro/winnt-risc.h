@@ -1,8 +1,8 @@
 /*
  * The part of winnt.h that is the same for all the RISC processors of
- * Windows NT 3.1 to 4.0 (MIPS and PowerPC): the function table entry, the
- * interlocked functions and the memory barrier. include/retro/winnt-mips.h
- * and include/retro/winnt-ppc.h include this file.
+ * Windows NT 3.1 to 4.0 (MIPS, PowerPC and Alpha): the function table
+ * entry, the interlocked functions and the memory barrier. The
+ * include/retro/winnt-ARCH.h file of each processor includes this file.
  *
  * Part of clang-retro win32-sdk.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -48,7 +48,11 @@ typedef struct _IMAGE_ALPHA_RUNTIME_FUNCTION_ENTRY RUNTIME_FUNCTION,
   _InterlockedCompareExchangePointer
 
 #define YieldProcessor() __asm__ __volatile__("" ::: "memory")
+#ifdef __alpha__
+#define MemoryBarrier() __asm__ __volatile__("mb" ::: "memory")
+#else
 #define MemoryBarrier() __asm__ __volatile__("sync" ::: "memory")
+#endif
 #define PreFetchCacheLine(l, a)
 #define ReadForWriteAccess(p) (*(p))
 #endif /* _RETRO_WINNT_RISC_H */

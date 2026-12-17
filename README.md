@@ -43,6 +43,7 @@ Refer to [Installing](docs/install.md) for all of the options, and to
 - [Windows on ARM](docs/arm.md)
 - [Windows NT on MIPS](docs/mips.md)
 - [Windows NT on PowerPC](docs/ppc.md)
+- [Windows NT on the Alpha](docs/alpha.md)
 - [C++](docs/cxx.md)
 - [Kernel-mode drivers](docs/drivers.md)
 - [Checks and tests](docs/checks.md)

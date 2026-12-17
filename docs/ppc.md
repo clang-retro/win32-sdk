@@ -46,7 +46,7 @@ gives the full ABI.
 ## The sysroot
 
 `scripts/build-nt-risc-sysroot.sh` builds the sysroot with `ARCH=ppc`.
-The script is the same for MIPS and PowerPC. Refer to
+The script is the same for MIPS, PowerPC and the Alpha. Refer to
 [Windows NT on MIPS](mips.md) for the parts of the sysroot and for the
 msvcrt.dll functions. These items are different for PowerPC:
 
@@ -103,6 +103,6 @@ call the functions of msvcrt.dll through `__imp_sqrt` and `__imp_pow`.
 - `DbgRaiseAssertionFailure` and `__debugbreak`, which use the
   breakpoint instruction `twi 31,0,0x16`.
 
-`include/retro/winnt-risc.h` has the part that is the same for MIPS and
-PowerPC: `RUNTIME_FUNCTION` (5 words for each function), the
+`include/retro/winnt-risc.h` has the part that is the same for MIPS,
+PowerPC and the Alpha: `RUNTIME_FUNCTION` (5 words for each function), the
 `Interlocked*` functions, `YieldProcessor` and `MemoryBarrier`.
