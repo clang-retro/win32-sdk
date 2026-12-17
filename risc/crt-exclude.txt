@@ -1,0 +1,13 @@
+math/fma.c
+math/fmaf.c
+math/frexp.c
+math/sqrt.c
+math/sqrtf.c
+math/sqrtl.c
+misc/_invoke_watson.c
+stdio/vfscanf.c
+stdio/vfwscanf.c
+stdio/vsscanf.c
+stdio/vswscanf.c
+stdio/_scprintf.c
+stdio/_scwprintf.c

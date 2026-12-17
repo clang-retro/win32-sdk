@@ -19,6 +19,7 @@
 #                   win-armv7       Windows RT 8.0 and 8.1, and the 32-bit ARM
 #                                   programs of Windows 10 (ARMv7, Thumb-2),
 #                                   with libc++
+#                   win-mips        NT 3.1 to 4.0 on MIPS (msvcrt.dll), C only
 #   OUTPUT          the sysroot directory
 #   BIN             directory with clang, llvm-ar and so on
 #   LLVM_SRC        clang-retro/llvm checkout
@@ -30,7 +31,7 @@
 #                   built from MINGW_SRC with HOST_CC or cc)
 #   GCC_SRC         unpacked GCC release (optional): adds GCC's C++ library,
 #                   libstdc++, next to libc++ (scripts/build-libstdcxx.sh).
-#                   Not for win32-picolibc and the ARM sysroots.
+#                   Not for win32-picolibc, win-mips and the ARM sysroots.
 set -e
 name=${1:?usage: build-sysroot.sh NAME OUTPUT} out=${2:?}
 : "${BIN:?set BIN}" "${LLVM_SRC:?set LLVM_SRC}" "${MINGW_SRC:?set MINGW_SRC}"
@@ -78,13 +79,16 @@ win-arm64)
 win-armv7)
   ARCH=armv7 WINNT=0x0602 sh "$here/scripts/build-modern-sysroot.sh"
   ;;
+win-mips)
+  ARCH=mips sh "$here/scripts/build-nt-risc-sysroot.sh"
+  ;;
 *)
   echo "unknown sysroot $name" >&2; exit 1 ;;
 esac
 # GCC's C++ library, for -stdlib=libstdc++, when GCC_SRC is set. GCC does
 # not support Windows on ARM, so the ARM sysroots have only libc++.
 case $name in
-win32-picolibc|win-arm64|win-armv7) lsx= ;;
+win32-picolibc|win-arm64|win-armv7|win-mips) lsx= ;;
 *) lsx=${GCC_SRC:-} ;;
 esac
 if [ -n "$lsx" ]; then
@@ -102,7 +106,7 @@ sh "$here/scripts/fix-api-headers.sh"
 # The imports of the Win32 SDKs that mingw-w64's import libraries do not
 # have (defs/lib32, 32-bit x86 sysroots only).
 case $name in
-win-vista-x64|winxp-x64|win-arm64|win-armv7) ;;
+win-vista-x64|winxp-x64|win-arm64|win-armv7|win-mips) ;;
 *) WORK=$WORK/imports sh "$here/scripts/add-imports.sh" ;;
 esac
 # The imports of the kernel-mode modules of the XP DDK (ntoskrnl.exe,
@@ -115,7 +119,7 @@ win2k-xp|win-vista)
 esac
 # Visual C++'s COM support library, for comdef.h and #import. Not for
 # win32-picolibc, whose C library lacks what comdef.h needs (sprintf_s,
-# <new.h>).
+# <new.h>), and not for win-mips, which has no C++ library yet.
 case $name in
 win2k-xp) cpu=i586 target=i686-w64-windows-gnu ;;
 win-vista) cpu=i686 target=i686-w64-windows-gnu ;;
@@ -124,7 +128,7 @@ win-arm64) cpu= target=aarch64-w64-windows-gnu ;;
 win-armv7) cpu= target=armv7-w64-windows-gnu ;;
 *) cpu=i386 target=i686-w64-windows-gnu ;;
 esac
-if [ "$name" != win32-picolibc ]; then
+if [ "$name" != win32-picolibc ] && [ "$name" != win-mips ]; then
   WORK=$WORK/comsupp CPU=$cpu TARGET=$target sh "$here/scripts/build-comsupp.sh"
 fi
 # IDL files and the stdole type libraries, for midl.
