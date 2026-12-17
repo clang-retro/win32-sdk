@@ -44,6 +44,9 @@ cfg/                             --config files for the toolchain package
                                  (*-ddk.cfg for kernel-mode drivers)
 tools/check-imports.py           checks a program's or driver's imports for a
                                  Windows version
+tools/es40-test.py               runs the C tests in Windows NT on the es40
+                                 Alpha emulator (local only)
+tools/fatimg.py                  makes a FAT16 disk image (for es40-test.py)
 tools/kernel-versions.txt        which NT kernel has each function, for it
 tools/gen-kernel-versions.py     makes kernel-versions.txt from the DDKs
 tools/completeness.py            measures the sysroots against a Microsoft kit

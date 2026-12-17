@@ -13,8 +13,9 @@ clang --config=nt4-alpha.cfg -O2 hello.c -o hello.exe
 - C programs and DLLs compile and link.
 - The objects have a `.pdata` function table for the system unwinder.
 - There is no C++ library yet.
-- The programs are not tested on an Alpha computer yet. To test a
-  program, use an Alpha computer that runs Windows NT 4.0.
+- The programs are not tested on an Alpha computer yet. To test the
+  programs on the es40 emulator with your own Windows media, refer to
+  [Testing on the es40 Alpha emulator](es40.md).
 - The compiler support is new. It is in the llvm repository of
   clang-retro (`alpha.md`, `alpha-codegen.md`, `alpha-clang.md` and
   `alpha-lld.md`).
