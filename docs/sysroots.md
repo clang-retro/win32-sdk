@@ -18,7 +18,7 @@ sh build-sysroot.sh NAME OUTPUT
 | `win-arm64` | Windows 10 and 11 on ARM (ARM64), and Windows 11 on ARM (ARM64EC and ARM64X), with libc++ ([Windows on ARM](arm.md)) | `win10-arm64`, `win11-arm64ec`, `win11-arm64x` |
 | `win-armv7` | Windows RT and Windows 10 32-bit ARM (ARMv7), with libc++ ([Windows on ARM](arm.md)) | `win8-arm`, `win81-arm`, `win10-arm` |
 | `win-mips` | NT 3.1 to 4.0 on MIPS (msvcrt.dll), C only ([Windows NT on MIPS](mips.md)) | `nt4-mips` |
-| `win-ppc` | NT 4.0 on PowerPC (msvcrt.dll), C only ([Windows NT on PowerPC](ppc.md)) | `nt4-ppc` |
+| `win-ppc` | NT 4.0 on PowerPC (msvcrt.dll), with libc++ ([Windows NT on PowerPC](ppc.md)) | `nt4-ppc` |
 
 dos-sdk's toolchain workflow checks out this repository at `main` (or the
 `win32_sdk_ref` it is given), builds these sysroots with

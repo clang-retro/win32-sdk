@@ -21,7 +21,7 @@
 #                                   with libc++
 #                   win-mips        NT 3.1 to 4.0 on MIPS (msvcrt.dll), C only
 #                   win-ppc         NT 3.51 and 4.0 on PowerPC (msvcrt.dll),
-#                                   C only
+#                                   with libc++
 #   OUTPUT          the sysroot directory
 #   BIN             directory with clang, llvm-ar and so on
 #   LLVM_SRC        clang-retro/llvm checkout
@@ -125,18 +125,17 @@ win2k-xp|win-vista)
 esac
 # Visual C++'s COM support library, for comdef.h and #import. Not for
 # win32-picolibc, whose C library lacks what comdef.h needs (sprintf_s,
-# <new.h>), and not for win-mips and win-ppc, which have no C++ library
-# yet.
+# <new.h>), and not for win-mips, which has no C++ library yet.
 case $name in
 win2k-xp) cpu=i586 target=i686-w64-windows-gnu ;;
 win-vista) cpu=i686 target=i686-w64-windows-gnu ;;
 win-vista-x64|winxp-x64) cpu= target=x86_64-w64-windows-gnu ;;
 win-arm64) cpu= target=aarch64-w64-windows-gnu ;;
 win-armv7) cpu= target=armv7-w64-windows-gnu ;;
+win-ppc) cpu= target=powerpcle-w64-windows-gnu ;;
 *) cpu=i386 target=i686-w64-windows-gnu ;;
 esac
-if [ "$name" != win32-picolibc ] && [ "$name" != win-mips ] &&
-  [ "$name" != win-ppc ]; then
+if [ "$name" != win32-picolibc ] && [ "$name" != win-mips ]; then
   WORK=$WORK/comsupp CPU=$cpu TARGET=$target sh "$here/scripts/build-comsupp.sh"
 fi
 # IDL files and the stdole type libraries, for midl.
