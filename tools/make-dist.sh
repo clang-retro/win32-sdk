@@ -67,6 +67,11 @@ if [ -d "$pkg/sysroots/win-mips" ]; then
 else
   rm -f "$d/bin/nt4-mips.cfg"
 fi
+if [ -d "$pkg/sysroots/win-ppc" ]; then
+  cp -R "$pkg/sysroots/win-ppc" "$d/sysroots/"
+else
+  rm -f "$d/bin/nt4-ppc.cfg"
+fi
 # Nor, before they, the emulated TLS libraries.
 if [ ! -d "$pkg/sysroots/win32-picolibc/lib/emutls" ]; then
   rm -f "$d/bin/win32-picolibc-emutls.cfg" "$d/bin/nt31-picolibc-emutls.cfg"

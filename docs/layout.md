@@ -10,12 +10,14 @@ scripts/build-cxx.sh             adds libc++, libc++abi and libunwind (9x to XP)
 scripts/build-libstdcxx.sh       adds libstdc++, GCC's C++ library (optional)
 scripts/libstdcxx/               its GCC patch and thread functions
 scripts/build-modern-sysroot.sh  sysroot for Vista and later, with libc++
-scripts/build-nt-risc-sysroot.sh sysroot for NT 3.1 to 4.0 on MIPS (C only)
-scripts/fix-nt-risc-headers.sh   adds MIPS to the mingw-w64 headers of that sysroot
+scripts/build-nt-risc-sysroot.sh sysroot for NT on MIPS and PowerPC (C only)
+scripts/fix-nt-risc-headers.sh   adds MIPS or PowerPC to the mingw-w64 headers of
+                                 that sysroot
 scripts/mkvars.awk               reads the source lists of mingw-w64-crt's Makefile.am
-risc/                            its files: the .def macros (func-<ARCH>.h), the
-                                 excluded CRT sources, and setjmp and math code
-                                 for each processor (risc/<ARCH>/)
+risc/                            its files: the .def macros (func-nt-risc.h), the
+                                 excluded CRT sources, sqrt for all processors
+                                 (risc/common/), and setjmp and math code for each
+                                 processor (risc/<ARCH>/)
 scripts/fix-ddk-headers.sh       fixes mingw-w64's DDK headers in a sysroot
 scripts/fix-api-headers.sh       corrects API header declarations to match the SDK,
                                  and adds the headers and declarations of include/
@@ -31,6 +33,8 @@ include/retro/                   the declarations that mingw-w64's headers do no
                                  have (<name>-ext.h, for <name>.h)
 include/retro/ddk/               the same for the DDK headers (for ddk/<name>.h)
 include/retro/winnt-mips.h       the MIPS part of winnt.h (CONTEXT, TEB, ...)
+include/retro/winnt-ppc.h        the PowerPC part of winnt.h (CONTEXT, TEB, ...)
+include/retro/winnt-risc.h       the part of winnt.h for MIPS and PowerPC
 kernel/include/                  the DDK headers that mingw-w64 does not have
 scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
 idl/stdole2.idl                  the OLE Automation type library's source

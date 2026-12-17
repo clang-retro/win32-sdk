@@ -68,46 +68,8 @@ typedef struct DECLSPEC_ALIGN(8) _CONTEXT {
   };
 } CONTEXT, *PCONTEXT;
 
-/* The function table entry of .pdata (5 words, as on the Alpha). */
-typedef struct _IMAGE_ALPHA_RUNTIME_FUNCTION_ENTRY RUNTIME_FUNCTION,
-    *PRUNTIME_FUNCTION;
+#include <retro/winnt-risc.h>
 
-/* The interlocked functions are the compiler intrinsics (LL and SC). */
-#define BitTest _bittest
-#define BitTestAndComplement _bittestandcomplement
-#define BitTestAndSet _bittestandset
-#define BitTestAndReset _bittestandreset
-#define BitScanForward _BitScanForward
-#define BitScanReverse _BitScanReverse
-#define InterlockedIncrement16 _InterlockedIncrement16
-#define InterlockedDecrement16 _InterlockedDecrement16
-#define InterlockedCompareExchange16 _InterlockedCompareExchange16
-#define InterlockedAnd _InterlockedAnd
-#define InterlockedOr _InterlockedOr
-#define InterlockedXor _InterlockedXor
-#define InterlockedIncrement _InterlockedIncrement
-#define InterlockedIncrementAcquire InterlockedIncrement
-#define InterlockedIncrementRelease InterlockedIncrement
-#define InterlockedDecrement _InterlockedDecrement
-#define InterlockedDecrementAcquire InterlockedDecrement
-#define InterlockedDecrementRelease InterlockedDecrement
-#define InterlockedAdd _InterlockedAdd
-#define InterlockedExchange _InterlockedExchange
-#define InterlockedExchangeAdd _InterlockedExchangeAdd
-#define InterlockedCompareExchange _InterlockedCompareExchange
-#define InterlockedCompareExchangeAcquire InterlockedCompareExchange
-#define InterlockedCompareExchangeRelease InterlockedCompareExchange
-#define InterlockedExchangePointer _InterlockedExchangePointer
-#define InterlockedCompareExchangePointer _InterlockedCompareExchangePointer
-#define InterlockedCompareExchangePointerAcquire                            \
-  _InterlockedCompareExchangePointer
-#define InterlockedCompareExchangePointerRelease                            \
-  _InterlockedCompareExchangePointer
-
-#define YieldProcessor() __asm__ __volatile__("" ::: "memory")
-#define MemoryBarrier() __asm__ __volatile__("sync" ::: "memory")
-#define PreFetchCacheLine(l, a)
-#define ReadForWriteAccess(p) (*(p))
 #define DbgRaiseAssertionFailure() __asm__ __volatile__("break 0")
 
 /* The processor control region of NT on MIPS has the TEB address here. */

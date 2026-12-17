@@ -6,7 +6,8 @@
 # Each change is made once; running the script again changes nothing.
 #
 #   SYSROOT  the sysroot whose include directory to change
-#   ARCH     mips (Windows NT on the MIPS R4000 and R4400)
+#   ARCH     mips (Windows NT on the MIPS R4000 and R4400) or ppc
+#            (Windows NT on the PowerPC 601 and later)
 #
 # Part of clang-retro win32-sdk.
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -14,15 +15,28 @@ set -e
 : "${SYSROOT:?set SYSROOT}" "${ARCH:?set ARCH}"
 inc=$SYSROOT/include
 here=$(cd "$(dirname "$0")" && pwd)
+# For each processor: the predefined macro, the expression that gives
+# the TEB address, the breakpoint instruction and the jmp_buf length (in
+# doubles).
 case $ARCH in
-mips) cpu=__mips__ ;;
+mips)
+  cpu=__mips__ jblen=16 brk="break 0"
+  teb="*(struct _TEB *volatile *)MIPS_PCR_TEB_ADDRESS"
+  ;;
+ppc)
+  # r13 has the TEB address. twi 31,0,0x16 is the breakpoint of NT.
+  cpu=__powerpc__ jblen=32 brk="twi 31,0,0x16"
+  teb="__retro_ppc_teb()"
+  ;;
 *) echo "fix-nt-risc-headers.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac
 mark="/* clang-retro: $ARCH */"
 
-# The processor part of winnt.h.
+# The processor part of winnt.h, and the part that is the same for all
+# the RISC processors.
 mkdir -p "$inc/retro"
-cp "$here/../include/retro/winnt-$ARCH.h" "$inc/retro/"
+cp "$here/../include/retro/winnt-$ARCH.h" "$here/../include/retro/winnt-risc.h" \
+  "$inc/retro/"
 
 f=$inc/winnt.h
 if ! grep -qF "$mark" "$f"; then
@@ -34,7 +48,7 @@ if ! grep -qF "$mark" "$f"; then
     "$f"
   # The context, before the ARM part. The function table entry type and
   # NtCurrentTeb, before their ARM forms.
-  awk -v cpu="$cpu" -v arch="$ARCH" -v mark="$mark" '
+  awk -v cpu="$cpu" -v arch="$ARCH" -v mark="$mark" -v teb="$teb" '
     /^#ifdef _ARM_$/ && !ctx {
       print mark
       print "#if defined(" cpu ") && !defined(RC_INVOKED)"
@@ -52,7 +66,7 @@ if ! grep -qF "$mark" "$f"; then
         print "#elif defined (" cpu ")"
         print "    FORCEINLINE struct _TEB *NtCurrentTeb(VOID)"
         print "    {"
-        print "        return *(struct _TEB *volatile *)MIPS_PCR_TEB_ADDRESS;"
+        print "        return " teb ";"
         print "    }"
         print "    FORCEINLINE PVOID GetCurrentFiber(VOID)"
         print "    {"
@@ -85,11 +99,11 @@ for h in math.h float.h excpt.h; do
   fi
 done
 
-# setjmp.h: a 16-double jmp_buf, and setjmp and longjmp of the mingw-w64
-# runtime (__mingw_setjmp and __mingw_longjmp), as on ARM.
+# setjmp.h: the jmp_buf of the processor, and setjmp and longjmp of
+# the mingw-w64 runtime (__mingw_setjmp and __mingw_longjmp), as on ARM.
 f=$inc/setjmp.h
 if ! grep -qF "$mark" "$f"; then
-  awk -v cpu="$cpu" -v mark="$mark" '
+  awk -v cpu="$cpu" -v mark="$mark" -v jblen="$jblen" '
     { lines[++n] = $0 }
     END {
       for (i = 1; i <= n; i++) {
@@ -100,7 +114,7 @@ if ! grep -qF "$mark" "$f"; then
           print mark
           print "#elif defined(" cpu ")"
           print ""
-          print "#define _JBLEN 16"
+          print "#define _JBLEN " jblen
           print "#define _JBTYPE double"
           print ""
         }
@@ -123,18 +137,18 @@ if [ -f "$f" ] && ! grep -qF "$mark" "$f"; then
 #if defined(_ARM_) || defined($cpu) || (defined(_X86_) \&\& !defined(__x86_64))@" "$f"
 fi
 
-# __debugbreak and __fastfail: the MIPS break instruction
-# (STATUS_BREAKPOINT).
+# __debugbreak and __fastfail: the breakpoint instruction of the
+# processor (STATUS_BREAKPOINT).
 f=$inc/_mingw.h
 if ! grep -qF "$mark" "$f"; then
-  awk -v cpu="$cpu" -v mark="$mark" '
+  awk -v cpu="$cpu" -v mark="$mark" -v brk="$brk" '
     # __debugbreak and __fastfail: the break instruction.
     /__asm__ __volatile__\("udf #0xfe"\);/ ||
     /__asm__ __volatile__\("udf #0xfb"::"r"\(__r0\)\);/ {
       print
       print mark
       print "#elif defined(" cpu ")"
-      print "  __asm__ __volatile__(\"break 0\");"
+      print "  __asm__ __volatile__(\"" brk "\");"
       next
     }
     { print }

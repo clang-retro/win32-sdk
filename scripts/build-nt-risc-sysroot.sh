@@ -6,11 +6,13 @@
 # mingw-w64-crt that are not for one processor, as the ARM build does.
 #
 #   LLVM_SRC, MINGW_SRC, BIN, SYSROOT, WORK as for build-win9x.sh
-#   ARCH    mips (Windows NT 3.1 to 4.0 on the MIPS R4000 and R4400).
-#           BIN must have clang with the Mips back end.
+#   ARCH    mips (Windows NT 3.1 to 4.0 on the MIPS R4000 and R4400) or
+#           ppc (Windows NT 3.51 and 4.0 on the PowerPC 601 and later).
+#           BIN must have clang with the back end of the processor.
 #
 # The files of mingw-w64-crt that have only x86 or ARM code, and the
-# files that need them, are not in the libraries (see docs/mips.md).
+# files that need them, are not in the libraries (see docs/mips.md and
+# docs/ppc.md).
 #
 # Part of clang-retro win32-sdk.
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -24,6 +26,10 @@ case $ARCH in
 mips)
   TARGET=mipsel-w64-windows-gnu MACHINE=r4000 rtarch=mips
   CPUFLAGS="-march=mips2"
+  ;;
+ppc)
+  TARGET=powerpcle-w64-windows-gnu MACHINE=ppc rtarch=powerpcle
+  CPUFLAGS="-mcpu=601"
   ;;
 *) echo "build-nt-risc-sysroot.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac
@@ -73,7 +79,7 @@ build_lib() { # LIB EXTRA-FLAGS VARIABLE...
 
 # Import libraries: every .def of lib-common. The .def.in files go
 # through the preprocessor first, with the function macros of
-# risc/func-<ARCH>.h in place of def-include/func.def.in.
+# risc/func-nt-risc.h in place of def-include/func.def.in.
 mkdir -p "$WORK/defs"
 for def in "$crt"/lib-common/*.def "$crt"/lib-common/*.def.in; do
   name=${def##*/}
@@ -85,7 +91,7 @@ for def in "$crt"/lib-common/*.def "$crt"/lib-common/*.def.in; do
   [ "$name" = msvcrt ] && oldcrt=-D__i386__
   case $def in
   *.in)
-    $CC -E -P -x c -Wp,-w $oldcrt -include "$here/../risc/func-$ARCH.h" \
+    $CC -E -P -x c -Wp,-w $oldcrt -include "$here/../risc/func-nt-risc.h" \
       -I"$crt/def-include" "$def" >"$WORK/defs/$name.def"
     ;;
   *) cp "$def" "$WORK/defs/$name.def" ;;
@@ -112,11 +118,14 @@ rm -f "$SYSROOT/lib/libmsvcrt-extra.a"
 cp "$SYSROOT/lib/libmsvcrt.a" "$SYSROOT/lib/libmsvcrt-os.a"
 build_lib libmingw32.a "" src_libmingw32
 build_lib libmingwex.a "" src_libmingwex src_libmingwexarm32
-# The processor's own functions (setjmp, longjmp and the math functions
-# that mingw-w64 has only in assembly).
-for f in "$here/../risc/$ARCH"/*.c "$here/../risc/$ARCH"/*.S; do
+# The functions of all the RISC processors (risc/common: sqrt), and the
+# processor's own functions (setjmp, longjmp and the math functions that
+# mingw-w64 has only in assembly).
+for f in "$here/../risc/common"/*.c "$here/../risc/$ARCH"/*.c \
+  "$here/../risc/$ARCH"/*.S; do
   [ -f "$f" ] || continue
-  o=$WORK/obj/libmingwex/risc_${f##*/}.o
+  d=${f%/*}
+  o=$WORK/obj/libmingwex/risc_${d##*/}_${f##*/}.o
   $CC -O2 -fno-math-errno -c "$f" -o "$o"
   "$BIN/llvm-ar" rs "$SYSROOT/lib/libmingwex.a" "$o"
 done
