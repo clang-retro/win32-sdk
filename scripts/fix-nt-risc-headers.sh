@@ -8,8 +8,9 @@
 #
 #   SYSROOT  the sysroot whose include directory to change
 #   ARCH     mips (Windows NT on the MIPS R4000 and R4400), ppc
-#            (Windows NT on the PowerPC 601 and later) or sh (Windows CE
-#            on the SH-3 and the SH-4)
+#            (Windows NT on the PowerPC 601 and later), alpha
+#            (Windows NT on the Alpha AXP) or sh (Windows CE on the SH-3
+#            and the SH-4)
 #
 # Part of clang-retro win32-sdk.
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -29,6 +30,12 @@ ppc)
   # r13 has the TEB address. twi 31,0,0x16 is the breakpoint of NT.
   cpu=__powerpc__ jblen=32 brk="twi 31,0,0x16"
   teb="__retro_ppc_teb()"
+  ;;
+alpha)
+  # The PAL call rdteb gives the TEB address. bpt (call_pal 0x80) is the
+  # breakpoint.
+  cpu=__alpha__ jblen=24 brk="call_pal 0x80"
+  teb="__retro_alpha_teb()"
   ;;
 sh)
   # Windows CE has no TEB that programs can read.

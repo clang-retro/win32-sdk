@@ -35,8 +35,9 @@ include/retro/                   the declarations that mingw-w64's headers do no
 include/retro/ddk/               the same for the DDK headers (for ddk/<name>.h)
 include/retro/winnt-mips.h       the MIPS part of winnt.h (CONTEXT, TEB, ...)
 include/retro/winnt-ppc.h        the PowerPC part of winnt.h (CONTEXT, TEB, ...)
+include/retro/winnt-alpha.h      the Alpha part of winnt.h (CONTEXT, TEB, ...)
 include/retro/winnt-sh.h         the SuperH part of winnt.h for Windows CE (CONTEXT)
-include/retro/winnt-risc.h       the part of winnt.h for MIPS, PowerPC and SuperH
+include/retro/winnt-risc.h       the part of winnt.h for MIPS, PowerPC, Alpha and SuperH
 kernel/include/                  the DDK headers that mingw-w64 does not have
 scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
 idl/stdole2.idl                  the OLE Automation type library's source
@@ -45,6 +46,9 @@ cfg/                             --config files for the toolchain package
                                  (*-ddk.cfg for kernel-mode drivers)
 tools/check-imports.py           checks a program's or driver's imports for a
                                  Windows version
+tools/es40-test.py               runs the C tests in Windows NT on the es40
+                                 Alpha emulator (local only)
+tools/fatimg.py                  makes a FAT16 disk image (for es40-test.py)
 tools/kernel-versions.txt        which NT kernel has each function, for it
 tools/gen-kernel-versions.py     makes kernel-versions.txt from the DDKs
 tools/completeness.py            measures the sysroots against a Microsoft kit

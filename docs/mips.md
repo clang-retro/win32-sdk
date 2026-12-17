@@ -86,8 +86,8 @@ assembly), or MIPS has a better replacement in `risc/mips/`.
 - `NtCurrentTeb`, which reads the TEB pointer at `0x7ffff4a8`.
 - `DbgRaiseAssertionFailure`.
 
-`include/retro/winnt-risc.h` has the part that is the same for MIPS and
-PowerPC: `RUNTIME_FUNCTION` (5 words for each function), the
+`include/retro/winnt-risc.h` has the part that is the same for MIPS,
+PowerPC and the Alpha: `RUNTIME_FUNCTION` (5 words for each function), the
 `Interlocked*` functions, `YieldProcessor` and `MemoryBarrier`.
 
 The layout of `CONTEXT` is the layout of the Windows NT 4.0 MIPS ABI.

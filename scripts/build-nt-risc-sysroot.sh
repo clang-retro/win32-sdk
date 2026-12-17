@@ -7,12 +7,13 @@
 #
 #   LLVM_SRC, MINGW_SRC, BIN, SYSROOT, WORK as for build-win9x.sh
 #   ARCH    mips (Windows NT 3.1 to 4.0 on the MIPS R4000 and R4400) or
-#           ppc (Windows NT 3.51 and 4.0 on the PowerPC 601 and later).
+#           ppc (Windows NT 3.51 and 4.0 on the PowerPC 601 and later) or
+#           alpha (Windows NT 3.1 to 4.0 on the Alpha AXP 21064 and later).
 #           BIN must have clang with the back end of the processor.
 #
 # The files of mingw-w64-crt that have only x86 or ARM code, and the
 # files that need them, are not in the libraries (see docs/mips.md and
-# docs/ppc.md).
+# docs/ppc.md and docs/alpha.md).
 #
 # Part of clang-retro win32-sdk.
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -30,6 +31,11 @@ mips)
 ppc)
   TARGET=powerpcle-w64-windows-gnu MACHINE=ppc rtarch=powerpcle
   CPUFLAGS="-mcpu=601"
+  ;;
+alpha)
+  # The 21064 (EV4): no byte and word instructions (BWX).
+  TARGET=alpha-w64-windows-gnu MACHINE=alpha rtarch=alpha
+  CPUFLAGS="-mcpu=ev4"
   ;;
 *) echo "build-nt-risc-sysroot.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac
