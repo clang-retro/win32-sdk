@@ -11,6 +11,9 @@
 #           alpha (Windows NT 3.1 to 4.0 on the Alpha AXP 21064 and later).
 #           BIN must have clang with the back end of the processor.
 #
+# For ppc, the script then adds libc++, libc++abi and libunwind with
+# build-cxx.sh (see docs/ppc.md).
+#
 # The files of mingw-w64-crt that have only x86 or ARM code, and the
 # files that need them, are not in the libraries (see docs/mips.md and
 # docs/ppc.md and docs/alpha.md).
@@ -26,16 +29,16 @@ WORK=$(cd "$WORK" && pwd) SYSROOT=$(cd "$SYSROOT" && pwd)
 case $ARCH in
 mips)
   TARGET=mipsel-w64-windows-gnu MACHINE=r4000 rtarch=mips
-  CPUFLAGS="-march=mips2"
+  CPUFLAGS="-march=mips2" cxx=
   ;;
 ppc)
   TARGET=powerpcle-w64-windows-gnu MACHINE=ppc rtarch=powerpcle
-  CPUFLAGS="-mcpu=601"
+  CPUFLAGS="-mcpu=601" cxx=yes
   ;;
 alpha)
   # The 21064 (EV4): no byte and word instructions (BWX).
   TARGET=alpha-w64-windows-gnu MACHINE=alpha rtarch=alpha
-  CPUFLAGS="-mcpu=ev4"
+  CPUFLAGS="-mcpu=ev4" cxx=
   ;;
 *) echo "build-nt-risc-sysroot.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac
@@ -104,6 +107,13 @@ for def in "$crt"/lib-common/*.def "$crt"/lib-common/*.def.in; do
   esac
   # Parts that other .def files include have no LIBRARY line.
   grep -qi '^ *LIBRARY' "$WORK/defs/$name.def" || continue
+  # The i386 list renames _XcptFilter, _beginthread and _beginthreadex
+  # to __msvcrt_NAME, because mingw-w64 has replacements for them that
+  # handle the SSE exceptions of x86 (misc/i386_*.c, x86 only). Import the
+  # functions of msvcrt.dll with their own names.
+  [ "$name" = msvcrt ] && sed -i -E \
+    's/^__msvcrt_(XcptFilter|beginthread|beginthreadex) == (_[A-Za-z]+)( |\r?$)/\2\3/' \
+    "$WORK/defs/$name.def"
   # No @N decorations: the RISC processors have no __stdcall.
   sed -i -E 's/^([^ ;]+)@[0-9]+( |\r?$)/\1\2/' "$WORK/defs/$name.def"
   "$BIN/llvm-dlltool" -m $MACHINE -d "$WORK/defs/$name.def" \
@@ -164,3 +174,9 @@ cp "$builtins" "$SYSROOT/lib/libclang_rt.builtins-$rtarch.a"
 $CC -c "$WORK/empty.c" -o "$SYSROOT/lib/crtbegin.o"
 $CC -c "$WORK/empty.c" -o "$SYSROOT/lib/crtend.o"
 echo "Windows NT ($ARCH, msvcrt) sysroot installed in $SYSROOT"
+
+# The C++ library, with the same target and CPU options as the C library.
+if [ -n "$cxx" ]; then
+  WORK=$WORK/cxx TARGET=$TARGET CPUFLAGS=$CPUFLAGS SYSROOT=$SYSROOT \
+    sh "$here/build-cxx.sh"
+fi

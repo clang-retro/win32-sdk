@@ -21,7 +21,7 @@
 #                                   with libc++
 #                   win-mips        NT 3.1 to 4.0 on MIPS (msvcrt.dll), C only
 #                   win-ppc         NT 3.51 and 4.0 on PowerPC (msvcrt.dll),
-#                                   C only
+#                                   with libc++
 #                   win-alpha       NT 3.1 to 4.0 on the Alpha AXP
 #                                   (msvcrt.dll), C only
 #   OUTPUT          the sysroot directory
@@ -130,7 +130,7 @@ win2k-xp|win-vista)
 esac
 # Visual C++'s COM support library, for comdef.h and #import. Not for
 # win32-picolibc, whose C library lacks what comdef.h needs (sprintf_s,
-# <new.h>), and not for the NT RISC sysroots, which have no C++ library
+# <new.h>), and not for win-mips and win-alpha, which have no C++ library
 # yet.
 case $name in
 win2k-xp) cpu=i586 target=i686-w64-windows-gnu ;;
@@ -138,10 +138,11 @@ win-vista) cpu=i686 target=i686-w64-windows-gnu ;;
 win-vista-x64|winxp-x64) cpu= target=x86_64-w64-windows-gnu ;;
 win-arm64) cpu= target=aarch64-w64-windows-gnu ;;
 win-armv7) cpu= target=armv7-w64-windows-gnu ;;
+win-ppc) cpu= target=powerpcle-w64-windows-gnu ;;
 *) cpu=i386 target=i686-w64-windows-gnu ;;
 esac
 case $name in
-win32-picolibc|win-mips|win-ppc|win-alpha) comsupp= ;;
+win32-picolibc|win-mips|win-alpha) comsupp= ;;
 *) comsupp=1 ;;
 esac
 if [ -n "$comsupp" ]; then

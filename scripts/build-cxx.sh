@@ -1,7 +1,8 @@
 #!/bin/sh
 # Add libc++, libc++abi and libunwind to a sysroot from build-win9x.sh, for
 # C++ programs on every Windows that sysroot is for: 95, 98, ME and NT 4.0
-# (msvcrt.dll), NT 3.x, Win32s and 95 (crtdll.dll), or 2000 and XP.
+# (msvcrt.dll), NT 3.x, Win32s and 95 (crtdll.dll), or 2000 and XP. It also
+# adds them to the PowerPC sysroot from build-nt-risc-sysroot.sh.
 #
 #   LLVM_SRC  llvm-project checkout with the changes to libc++ and libunwind
 #             for Windows before Vista (clang-retro/llvm)
@@ -11,6 +12,9 @@
 #   CPU       -march for the libraries (default: i686). With i386, atomics
 #             are calls to compiler-rt's __sync_* functions, which also work
 #             on an 80386 (see ../README.md).
+#   TARGET    the sysroot's target (default: i686-w64-windows-gnu).
+#             build-nt-risc-sysroot.sh sets it for Windows NT on PowerPC.
+#   CPUFLAGS  the CPU options for the libraries (default: -march=$CPU)
 #   LIBC      the sysroot's C library: mingw (default; msvcrt.dll or
 #             crtdll.dll) or picolibc (a sysroot from build-picolibc.sh)
 #   EMUTLS    with LIBC=picolibc: 1 builds the libraries with emulated TLS
@@ -36,15 +40,16 @@ mkdir -p "$WORK"
 WORK=$(cd "$WORK" && pwd)
 SYSROOT=$(cd "$SYSROOT" && pwd)
 
-TARGET=i686-w64-windows-gnu
-FLAGS="-march=$CPU --sysroot=$SYSROOT -femulated-tls"
+TARGET=${TARGET:-i686-w64-windows-gnu}
+CPUFLAGS=${CPUFLAGS:--march=$CPU}
+FLAGS="$CPUFLAGS --sysroot=$SYSROOT -femulated-tls"
 EXTRA=
 if [ "${LIBC:-mingw}" = picolibc ]; then
   # picolibc keeps thread-local variables in native TLS and has no
   # emutls; the libraries can't be linked into test programs before the
   # sysroot has them, so CMake only compiles its checks.
-  FLAGS="-march=$CPU --sysroot=$SYSROOT -fno-emulated-tls"
-  [ "${EMUTLS:-0}" = 1 ] && FLAGS="-march=$CPU --sysroot=$SYSROOT -femulated-tls"
+  FLAGS="$CPUFLAGS --sysroot=$SYSROOT -fno-emulated-tls"
+  [ "${EMUTLS:-0}" = 1 ] && FLAGS="$CPUFLAGS --sysroot=$SYSROOT -femulated-tls"
   EXTRA="-DRUNTIMES_USE_LIBC=picolibc -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
 fi
 # The emulated TLS libraries go to a staging directory first, and only

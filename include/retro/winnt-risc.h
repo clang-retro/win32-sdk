@@ -40,6 +40,7 @@ typedef struct _IMAGE_ALPHA_RUNTIME_FUNCTION_ENTRY RUNTIME_FUNCTION,
 #define InterlockedCompareExchangeAcquire InterlockedCompareExchange
 #define InterlockedCompareExchangeRelease InterlockedCompareExchange
 #define InterlockedExchangePointer _InterlockedExchangePointer
+#define InterlockedCompareExchange64 _InterlockedCompareExchange64
 #define InterlockedCompareExchangePointer _InterlockedCompareExchangePointer
 #define InterlockedCompareExchangePointerAcquire                            \
   _InterlockedCompareExchangePointer
