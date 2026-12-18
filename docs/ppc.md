@@ -6,6 +6,7 @@ msvcrt.dll of Windows NT 4.0.
 
 ```sh
 clang --config=nt4-ppc.cfg -O2 hello.c -o hello.exe
+clang++ --config=nt4-ppc.cfg -O2 hello.cpp -o hello.exe
 ```
 
 ## Status
@@ -14,7 +15,8 @@ clang --config=nt4-ppc.cfg -O2 hello.c -o hello.exe
 - The objects have a `.pdata` function table for the system unwinder.
 - Debug information: DWARF (`-g`) and CodeView (`-gcodeview`, with a
   PDB file from `-Wl,--pdb=FILE`).
-- There is no C++ library yet.
+- C++ programs compile and link with libc++, libc++abi and libunwind.
+  Exceptions, the standard containers and `std::thread` are available.
 - Windows NT 3.51 is not supported: it has no msvcrt.dll.
 - The programs are not tested on a PowerPC computer yet. To test a
   program, use a PowerPC computer or an emulator that runs Windows NT
@@ -54,6 +56,25 @@ msvcrt.dll functions. These items are different for PowerPC:
 | Import libraries | `llvm-dlltool -m ppc` makes the libraries. Each function import has three symbols: `__imp_f`, `..f` (the import glue) and `f` (a descriptor). |
 | `libmingwex.a` | `risc/common/` (`sqrt` and `pow`) and `risc/ppc/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
 | `libgcc.a` | The compiler-rt builtins for `powerpcle`. |
+| C++ libraries | `scripts/build-cxx.sh` adds `libc++.a`, `libc++abi.a` and `libunwind.a`, with the same target and `-mcpu=601`. `libgcc_eh.a` and `libgcc_s.a` are copies of `libunwind.a`. |
+| `libcomsupp.a` | The COM support library (`scripts/build-comsupp.sh`). |
+
+### C++
+
+The C++ library is the libc++ of the x86 sysroots, built for PowerPC.
+These items are different:
+
+- Exceptions use DWARF unwind tables (`.eh_frame`) and the
+  `__gxx_personality_v0` personality function, as on i686 MinGW.
+  libunwind reads the `.eh_frame` section of the program. The `.pdata`
+  table is for the system unwinder only.
+- `thread_local` variables use emulated TLS (`__emutls_get_address`).
+  The compiler has no native TLS for this target. Emulated TLS is the
+  default, so you do not have to give `-femulated-tls`.
+- The import library of msvcrt.dll has the names `_XcptFilter`,
+  `_beginthread` and `_beginthreadex`. The i386 list of
+  `msvcrt.def.in` changes these names, because mingw-w64 has x86 code
+  for them. `build-nt-risc-sysroot.sh` restores the names.
 
 ### setjmp and longjmp
 

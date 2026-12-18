@@ -51,6 +51,8 @@ case $TARGET in
 x86_64*|arm*) march= ;;
 # ARM64X: ARM64 and ARM64EC code in each object (build-modern-sysroot.sh).
 aarch64*) march=-marm64x ;;
+# Windows NT on PowerPC: the 601, as build-nt-risc-sysroot.sh.
+powerpc*) march=-mcpu=601 ;;
 *) march=-march=${CPU:-i686} ;;
 esac
 "$BIN/clang++" --target="$TARGET" --sysroot="$SYSROOT" -stdlib=libc++ $march \

@@ -6,11 +6,11 @@ The repository has these files and directories:
 build-sysroot.sh                 builds one of the package's sysroots (below)
 scripts/build-win9x.sh           mingw-w64 sysroot for 9x, NT 3.x/4.0, 2000/XP
 scripts/build-unicows.sh         adds libunicows to it
-scripts/build-cxx.sh             adds libc++, libc++abi and libunwind (9x to XP)
+scripts/build-cxx.sh             adds libc++, libc++abi and libunwind (9x to XP, NT on PowerPC)
 scripts/build-libstdcxx.sh       adds libstdc++, GCC's C++ library (optional)
 scripts/libstdcxx/               its GCC patch and thread functions
 scripts/build-modern-sysroot.sh  sysroot for Vista and later, with libc++
-scripts/build-nt-risc-sysroot.sh sysroot for NT on MIPS and PowerPC (C only)
+scripts/build-nt-risc-sysroot.sh sysroot for NT on MIPS and PowerPC
 scripts/fix-nt-risc-headers.sh   adds MIPS or PowerPC to the mingw-w64 headers of
                                  that sysroot
 scripts/mkvars.awk               reads the source lists of mingw-w64-crt's Makefile.am
