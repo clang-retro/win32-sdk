@@ -12,7 +12,8 @@ scripts/libstdcxx/               its GCC patch and thread functions
 scripts/build-modern-sysroot.sh  sysroot for Vista and later, with libc++
 scripts/build-nt-risc-sysroot.sh sysroot for NT on MIPS and PowerPC
 scripts/fix-nt-risc-headers.sh   adds MIPS or PowerPC to the mingw-w64 headers of
-                                 that sysroot
+                                 that sysroot (also SuperH, for the Windows CE
+                                 sysroots of wince-sdk)
 scripts/mkvars.awk               reads the source lists of mingw-w64-crt's Makefile.am
 risc/                            its files: the .def macros (func-nt-risc.h), the
                                  excluded CRT sources, sqrt and pow for all the
@@ -35,7 +36,8 @@ include/retro/ddk/               the same for the DDK headers (for ddk/<name>.h)
 include/retro/winnt-mips.h       the MIPS part of winnt.h (CONTEXT, TEB, ...)
 include/retro/winnt-ppc.h        the PowerPC part of winnt.h (CONTEXT, TEB, ...)
 include/retro/winnt-alpha.h      the Alpha part of winnt.h (CONTEXT, TEB, ...)
-include/retro/winnt-risc.h       the part of winnt.h for MIPS, PowerPC and Alpha
+include/retro/winnt-sh.h         the SuperH part of winnt.h for Windows CE (CONTEXT)
+include/retro/winnt-risc.h       the part of winnt.h for MIPS, PowerPC, Alpha and SuperH
 kernel/include/                  the DDK headers that mingw-w64 does not have
 scripts/build-idl.sh             adds the .idl files and stdole2.tlb (below)
 idl/stdole2.idl                  the OLE Automation type library's source
