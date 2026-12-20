@@ -11,8 +11,8 @@
 #           alpha (Windows NT 3.1 to 4.0 on the Alpha AXP 21064 and later).
 #           BIN must have clang with the back end of the processor.
 #
-# For ppc, the script then adds libc++, libc++abi and libunwind with
-# build-cxx.sh (see docs/ppc.md).
+# For mips and ppc, the script then adds libc++, libc++abi and libunwind
+# with build-cxx.sh (see docs/mips.md and docs/ppc.md).
 #
 # The files of mingw-w64-crt that have only x86 or ARM code, and the
 # files that need them, are not in the libraries (see docs/mips.md and
@@ -29,7 +29,7 @@ WORK=$(cd "$WORK" && pwd) SYSROOT=$(cd "$SYSROOT" && pwd)
 case $ARCH in
 mips)
   TARGET=mipsel-w64-windows-gnu MACHINE=r4000 rtarch=mips
-  CPUFLAGS="-march=mips2" cxx=
+  CPUFLAGS="-march=mips2" cxx=yes
   ;;
 ppc)
   TARGET=powerpcle-w64-windows-gnu MACHINE=ppc rtarch=powerpcle

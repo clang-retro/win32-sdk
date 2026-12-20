@@ -6,16 +6,20 @@ the msvcrt.dll of Windows NT 4.0.
 
 ```sh
 clang --config=nt4-mips.cfg -O2 hello.c -o hello.exe
+clang++ --config=nt4-mips.cfg -std=c++2c -O2 hello.cpp -o hello.exe
 ```
 
 ## Status
 
 - C programs and DLLs compile and link.
-- There is no C++ library yet.
+- C++ programs compile and link with libc++, libc++abi and libunwind
+  (refer to [C++](#c)). The C++26 test of the Windows CE MIPS sysroot
+  of clang-retro/wince-sdk, which uses the same code generation and
+  libraries, runs in an emulator.
 - The objects have no `.pdata` function table yet. Thus structured
   exception handling (`__try`, `__except`) and stack walks in a
   debugger do not operate.
-- The programs are not tested on a MIPS computer yet. To test a
+- The programs for Windows NT are not tested on a MIPS computer yet. To test a
   program, use a MIPS computer or an emulator (for example QEMU with
   the `magnum` machine) that runs Windows NT 4.0.
 
@@ -53,6 +57,7 @@ ARM build of mingw-w64 does:
 | `libmingw32.a`, `libmingwex.a` | The mingw-w64 support functions, `risc/common/` (`sqrt` and `pow`) and `risc/mips/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
 | Start-up objects | `crt1.o`, `crt2.o`, `dllcrt1.o`, `dllcrt2.o` and the others. |
 | `libgcc.a` | The compiler-rt builtins for MIPS. |
+| C++ libraries | `scripts/build-cxx.sh` adds `libc++.a`, `libc++abi.a` and `libunwind.a`, with the same target and `-march=mips2`. `libgcc_eh.a` and `libgcc_s.a` are copies of `libunwind.a`. |
 
 ### The msvcrt.dll functions
 
@@ -70,6 +75,21 @@ have a newer msvcrt.dll, with more functions. Thus:
   themselves when msvcrt.dll does not have it.
 - The `long double` math functions come from the ARM list. On MIPS,
   `long double` is the same as `double`.
+
+### C++
+
+The C++ library is the libc++ of the x86 sysroots, built for MIPS. The
+config file gives `-stdlib=libc++`. These items are different:
+
+- Exceptions use DWARF unwind tables (`.eh_frame`) and the
+  `__gxx_personality_v0` personality function, as on i686 MinGW.
+  libunwind finds the `.eh_frame` section of the module from the PE
+  header. The objects have no `.pdata` table yet.
+- `thread_local` variables use emulated TLS (`__emutls_get_address`).
+- The headers are for Windows NT 4.0 (`_WIN32_WINNT` 0x0400). Thus
+  libc++ uses the code for Windows before 2000, as on the x86 sysroots
+  for NT 4.0 (refer to [C++](cxx.md)).
+- The libraries support C++26 (`-std=c++2c`) where libc++ does.
 
 ### Excluded sources
 
