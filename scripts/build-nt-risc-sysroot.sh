@@ -11,8 +11,8 @@
 #           alpha (Windows NT 3.1 to 4.0 on the Alpha AXP 21064 and later).
 #           BIN must have clang with the back end of the processor.
 #
-# For mips and ppc, the script then adds libc++, libc++abi and libunwind
-# with build-cxx.sh (see docs/mips.md and docs/ppc.md).
+# The script then adds libc++, libc++abi and libunwind
+# with build-cxx.sh (see docs/mips.md, docs/ppc.md and docs/alpha.md).
 #
 # The files of mingw-w64-crt that have only x86 or ARM code, and the
 # files that need them, are not in the libraries (see docs/mips.md and
@@ -38,7 +38,7 @@ ppc)
 alpha)
   # The 21064 (EV4): no byte and word instructions (BWX).
   TARGET=alpha-w64-windows-gnu MACHINE=alpha rtarch=alpha
-  CPUFLAGS="-mcpu=ev4" cxx=
+  CPUFLAGS="-mcpu=ev4" cxx=yes
   ;;
 *) echo "build-nt-risc-sysroot.sh: unknown ARCH $ARCH" >&2; exit 1 ;;
 esac

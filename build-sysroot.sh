@@ -24,7 +24,7 @@
 #                   win-ppc         NT 3.51 and 4.0 on PowerPC (msvcrt.dll),
 #                                   with libc++
 #                   win-alpha       NT 3.1 to 4.0 on the Alpha AXP
-#                                   (msvcrt.dll), C only
+#                                   (msvcrt.dll), with libc++
 #   OUTPUT          the sysroot directory
 #   BIN             directory with clang, llvm-ar and so on
 #   LLVM_SRC        clang-retro/llvm checkout
@@ -131,8 +131,8 @@ win2k-xp|win-vista)
 esac
 # Visual C++'s COM support library, for comdef.h and #import. Not for
 # win32-picolibc, whose C library lacks what comdef.h needs (sprintf_s,
-# <new.h>), not for win-alpha, which has no C++ library yet, and not for
-# win-mips, which is not tested with it yet.
+# <new.h>), and not for win-mips and win-alpha, which are not tested with it
+# yet.
 case $name in
 win2k-xp) cpu=i586 target=i686-w64-windows-gnu ;;
 win-vista) cpu=i686 target=i686-w64-windows-gnu ;;
