@@ -23,6 +23,7 @@ extra:
 nav:
   - "Home": index.md
   - "Installing": install.md
+  - "Start a CMake project": cmake.md
   - "The sysroots": sysroots.md
   - "Windows 95, 98, ME and NT 4.0": win9x.md
   - "Windows NT 3.x": nt3.md
