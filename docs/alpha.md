@@ -6,13 +6,15 @@ msvcrt.dll of Windows NT 4.0.
 
 ```sh
 clang --config=nt4-alpha.cfg -O2 hello.c -o hello.exe
+clang++ --config=nt4-alpha.cfg -std=c++2c -O2 hello.cpp -o hello.exe
 ```
 
 ## Status
 
 - C programs and DLLs compile and link.
 - The objects have a `.pdata` function table for the system unwinder.
-- There is no C++ library yet.
+- C++ programs compile and link with libc++, libc++abi and libunwind
+  (refer to [C++](#c)).
 - The programs are not tested on an Alpha computer yet. To test the
   programs on the es40 emulator with your own Windows media, refer to
   [Testing on the es40 Alpha emulator](es40.md).
@@ -53,6 +55,23 @@ for the msvcrt.dll functions. These items are different for the Alpha:
 | Import libraries | `llvm-dlltool -m alpha` makes the libraries. |
 | `libmingwex.a` | `risc/common/` (`sqrt` and `pow`) and `risc/alpha/` (setjmp, longjmp, `sqrtf` and `sqrtl`). |
 | `libgcc.a` | The compiler-rt builtins for `alpha`. |
+| C++ libraries | `scripts/build-cxx.sh` adds `libc++.a`, `libc++abi.a` and `libunwind.a` for `-mcpu=ev4`. `libgcc_eh.a` and `libgcc_s.a` are copies of `libunwind.a`. |
+
+### C++
+
+The C++ library is the libc++ of the other sysroots, built for the
+Alpha. The config file gives `-stdlib=libc++`. These items are
+different:
+
+- Exceptions use DWARF unwind tables (`.eh_frame`) and the
+  `__gxx_personality_v0` personality function, as on MIPS. A landing
+  pad gets the exception pointer in `a0` and the selector in `a1`.
+  libunwind keeps all registers as 64-bit values.
+- The headers are for Windows NT 4.0. Thus libc++ uses the code for
+  Windows before 2000, as on MIPS.
+- The libraries support C++26 (`-std=c++2c`) where libc++ does.
+- The C++ programs are not tested on an Alpha yet, for the same reason
+  as the C programs.
 
 ### setjmp and longjmp
 
