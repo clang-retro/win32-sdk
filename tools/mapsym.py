@@ -11,7 +11,7 @@ the debug VMM) and SoftICE (its loader takes .SYM files too).
 A PE image (a WDM or NT driver, a DLL) has its symbols in its COFF symbol
 table, which clang's linker keeps unless -s strips it: every function and
 variable, static ones too, by section. A VxD (an LE file) has none, so
-its symbols come from the map file that vxd-link.py --map (JWlink) wrote,
+its symbols come from the map file that vxd-link.py --map (omf-ld) wrote,
 by object: the public ones and the static ones (vxd-link.py --sym does
 this). Each section or object is a segment of the .SYM, numbered as in
 the image, with the symbols' offsets in it; its name is the section's, or
@@ -348,7 +348,7 @@ def pe_symbols(data):
 
 def le_map_symbols(path):
     """[(number, name)] of the objects, [(object, offset, name)] of the
-    symbols in a JWlink map file (static ones too, with option statics),
+    symbols in a map file of omf-ld or JWlink (static ones too),
     and {module: {name: (object, offset)}}, each input file's."""
     objects = {}
     syms = []
@@ -540,7 +540,7 @@ def main():
                     ".SYM file")
     ap.add_argument("-o", dest="out", help="the .SYM file (default: the "
                     "image's name with .sym)")
-    ap.add_argument("--map", help="for a VxD: JWlink's map file")
+    ap.add_argument("--map", help="for a VxD: the linker's map file")
     ap.add_argument("--obj", action="append", default=[],
                     help="for a VxD: an object it was linked from, for its "
                     "line numbers")

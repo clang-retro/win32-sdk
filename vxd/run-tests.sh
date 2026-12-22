@@ -15,7 +15,7 @@
 # "CLIENT.EXE NAME.VXD" on a real Windows 9x and prints what it wrote to
 # RESULT.TXT, the dynamic ones are loaded too.
 #
-#   CFGDIR   a toolchain package's bin/ (clang, jwlink, the config files),
+#   CFGDIR   a toolchain package's bin/ (clang, omf-ld, the config files),
 #            with the win9x-msvcrt sysroot in ../sysroots
 #   WORK     build folder (default: ./build-vxd-tests)
 : "${CFGDIR:?set CFGDIR}"
@@ -28,7 +28,7 @@ cd "$out" || exit 1
 PY=${PYTHON:-python3}
 pass=0 fail=0
 bad() { fail=$((fail + 1)); echo "FAIL $1"; sed 's/^/    /' "$2" | head -20; }
-link="$PY $tools/vxd-link.py --jwlink $CFGDIR/jwlink --sysroot $CFGDIR/../sysroots/win9x-msvcrt"
+link="$PY $tools/vxd-link.py --linker $CFGDIR/omf-ld --sysroot $CFGDIR/../sysroots/win9x-msvcrt"
 for kind in dynamic static win31; do
   cfg=win95-vxd.cfg
   [ $kind = win31 ] && cfg=win31-vxd.cfg

@@ -389,7 +389,7 @@ in Wine, so real Windows 9x is the test.
 A VxD is a 32-bit virtual device driver in the LE format, run by the VMM
 in ring 0. `win95-vxd.cfg` compiles one (freestanding, no FPU or SSE, no
 stack protector or unwind tables) and `tools/vxd-link.py` links it with
-JWlink:
+`omf-ld --format=vxd`, the LLVM linker for DOS, Windows and OS/2:
 
 ```sh
 clang --config=win95-vxd.cfg -O2 -c hello.c -o hello.o
@@ -439,8 +439,8 @@ python3 share/clang-retro/vxd-check.py --dynamic HELLO.VXD
   `VXD_INIT_CODE` and `VXD_INIT_DATA` put them in `_ITEXT` and `_IDATA`,
   thrown away once the VxD has initialized, and `VXD_PAGEABLE_CODE` and
   `VXD_PAGEABLE_DATA` in `_PTEXT` and `_PDATA`, which can be paged out
-  (not for interrupt handlers). JWlink makes an object of each kind, with
-  the flags the VMM's loader tells them by.
+  (not for interrupt handlers). The linker makes an object of each kind,
+  with the flags that the VMM's loader reads to know the kind.
 - `libvxd.a` also provides `memcpy`, `memmove`, `memset`, `memcmp` and
   `strlen`, and `libgcc.a` the 64-bit arithmetic.
 
@@ -585,9 +585,9 @@ More of what `<vxd.h>` has, each with a sample in `vxd/`:
   Without `-DVXD_DEBUG` they compile to nothing.
 
 `vxd-link.py --sym HELLO.SYM` also writes a `.SYM` file for WDEB386 and
-SoftICE. `tools/mapsym.py` makes it from JWlink's map file, with the public
-and static symbols of each object. For objects compiled with `-g`, the
-file also gets their line numbers. JWlink leaves the DWARF out of the
+SoftICE. `tools/mapsym.py` makes it from the linker's map file, with the
+public and static symbols of each object. For objects compiled with `-g`,
+the file also gets their line numbers. The linker leaves the DWARF out of the
 VxD, so `mapsym.py` reads each object's line table and places it using
 the map's symbols.
 
