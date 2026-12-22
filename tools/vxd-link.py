@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Link a VxD (an LE virtual device driver for Windows 3.1, 95, 98 and ME)
 from objects built with --config=win95-vxd.cfg (or win31-vxd.cfg, or a
-config import-ms-sdk.py made from a Microsoft VxD DDK), with JWlink.
+config import-ms-sdk.py made from a Microsoft VxD DDK), with the LLVM
+linker for DOS, Windows and OS/2 (omf-ld --format=vxd).
 
     vxd-link.py [--static | --win31] [--name NAME] [--kit ms-KIT]
                 [--version 4.10.0.1998 [--description TEXT] ...]
@@ -30,8 +31,8 @@ the 16-bit resource format, where the LE header's two Windows resource
 fields point.
 
 --sym writes a .SYM file of the VxD's public and static symbols, for
-WDEB386 and SoftICE (mapsym.py, from JWlink's map file), with line numbers
-for the objects compiled with -g.
+WDEB386 and SoftICE (mapsym.py, from the linker's map file), with line
+numbers for the objects compiled with -g.
 """
 import argparse
 import os
@@ -114,7 +115,7 @@ def main():
                    help="a static VxD (SYSTEM.INI device=) for 95 and later")
     g.add_argument("--win31", action="store_true",
                    help="a VxD for Windows 3.1 (SYSTEM.INI device=)")
-    ap.add_argument("--jwlink", help="JWlink (default: the package's)")
+    ap.add_argument("--linker", help="omf-ld (default: the package's)")
     ap.add_argument("--sysroot", help="sysroot with libvxd.a and libgcc.a "
                     "(default: the package's win9x-msvcrt)")
     ap.add_argument("--kit", help="a VxD kit that import-ms-sdk.py made "
@@ -132,32 +133,29 @@ def main():
     ap.add_argument("--company", help="its CompanyName")
     ap.add_argument("--product", help="its ProductName")
     ap.add_argument("--copyright", help="its LegalCopyright")
-    ap.add_argument("-v", action="store_true", help="show the directives")
+    ap.add_argument("-v", action="store_true", help="show the command")
     ap.add_argument("inputs", nargs="+")
     a = ap.parse_args()
     # In the package this script is in share/clang-retro/; in the repository,
     # in tools/.
     pkg = os.path.normpath(os.path.join(HERE, "..", ".."))
-    jwlink = a.jwlink or default(shutil.which("jwlink") or "jwlink",
-                                 os.path.join(pkg, "bin", "jwlink"),
-                                 os.path.join(pkg, "bin", "jwlink.exe"))
+    linker = a.linker or default(shutil.which("omf-ld") or "omf-ld",
+                                 os.path.join(pkg, "bin", "omf-ld"),
+                                 os.path.join(pkg, "bin", "omf-ld.exe"))
     sysroot = a.sysroot or os.path.join(pkg, "sysroots", "win9x-msvcrt")
     name = a.name or os.path.splitext(os.path.basename(a.out))[0].upper()
     if len(name) > 8:
         ap.error("a VxD's name has at most 8 characters: %s" % name)
-    kind = " static" if a.static else "" if a.win31 else " dynamic"
-    lines = ["format windows vxd" + kind,
-             "name '%s'" % os.path.abspath(a.out),
-             "option modname=%s" % name,
-             "option quiet"]
+    kind = "static" if a.static else "win31" if a.win31 else "dynamic"
+    cmd = [linker, "--format=vxd", "--vxd-type=" + kind,
+           "--module-name=" + name, "-o", os.path.abspath(a.out)]
     mapfile = a.map
     if a.sym and not mapfile:
         fd, mapfile = tempfile.mkstemp(suffix=".map")
         os.close(fd)
     if mapfile:
-        # With the static symbols, which the .SYM file has too.
-        lines += ["option map='%s'" % os.path.abspath(mapfile),
-                  "option statics"]
+        # The map has the static symbols too, which the .SYM file has.
+        cmd.append("--Map=" + os.path.abspath(mapfile))
     LIBS = (".a", ".lib", ".clb")
     objs = [f for f in a.inputs if not f.lower().endswith(LIBS)]
     libs = [f for f in a.inputs if f.lower().endswith(LIBS)]
@@ -170,32 +168,25 @@ def main():
                  if f.lower().endswith(LIBS)]
     if not objs:
         ap.error("no objects")
-    lines += ["file '%s'" % os.path.abspath(f) for f in objs]
+    cmd += [os.path.abspath(f) for f in objs]
     for lib in libs:
         if not os.path.exists(lib):
             ap.error("no %s" % lib)
-        lines.append("library '%s'" % os.path.abspath(lib))
+        cmd.append(os.path.abspath(lib))
     for lib in ("libvxd.a", "libgcc.a"):
         p = os.path.join(sysroot, "lib", lib)
         if not os.path.exists(p):
             ap.error("no %s: give --sysroot" % p)
-        lines.append("library '%s'" % os.path.abspath(p))
+        cmd.append(os.path.abspath(p))
     # The DDB is the VxD's one export, ordinal 1, with the C name's
-    # underscore.
-    lines.append("export %s_DDB.1=_%s_DDB" % (name, name))
-    # The loader tells the kind of each object from its flags: code that
-    # is preloaded is locked code; data must be preloaded and shared to be
-    # locked data (preloaded only, VXDLDR refuses it as a bad device file),
-    # and the DDB has to be locked.
-    lines += ["segment type code preload nondiscardable",
-              "segment type data preload shared nondiscardable"]
-    with tempfile.NamedTemporaryFile("w", suffix=".lnk", delete=False) as f:
-        f.write("\n".join(lines) + "\n")
-        directives = f.name
+    # underscore. The linker puts each section in a locked, init or
+    # pageable object by its name (_ITEXT, _PDATA, ...), with the object
+    # flags that the loader reads to know the kind.
+    cmd.append("--export=%s_DDB.1=_%s_DDB" % (name, name))
     if a.v:
-        print("\n".join(lines))
+        print(" ".join(cmd))
     try:
-        r = subprocess.run([jwlink, "@" + directives])
+        r = subprocess.run(cmd)
         if r.returncode == 0 and a.sym:
             # The objects' line numbers too, if they were built with -g.
             r = subprocess.run([sys.executable,
@@ -204,8 +195,7 @@ def main():
                                 "-o", a.sym] +
                                ["--obj=" + os.path.abspath(f) for f in objs])
     finally:
-        os.unlink(directives)
-        if mapfile != a.map:
+        if mapfile and mapfile != a.map:
             os.unlink(mapfile)
     if r.returncode == 0 and a.version:
         with open(a.out, "rb") as f:
