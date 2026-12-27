@@ -42,7 +42,7 @@ The `lib/wxp/i386` folder has three parts:
 | Tools | 3 of 39 | 206 of 5227 | 3.9% |
 
 The tools part makes the functions area of the XP row low. Five headers
-of the DDK are not in the sysroot (see [The gaps](#the-gaps)).
+of the DDK are not in the sysroot (refer to [The gaps](#the-gaps)).
 
 ## The areas
 
