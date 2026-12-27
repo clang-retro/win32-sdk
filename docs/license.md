@@ -26,4 +26,4 @@ Runtime Library Exception: `gcc-15.2.0.patch` changes GCC, and
 lets you distribute programs that link libstdc++ under any license.
 
 Each contributor keeps the copyright in their own work and contributes
-it under the same license; see [CONTRIBUTING.md](../CONTRIBUTING.md).
+it under the same license; refer to [CONTRIBUTING.md](../CONTRIBUTING.md).

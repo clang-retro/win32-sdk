@@ -175,5 +175,5 @@ clang++ --config=ms-xp-vc6.cfg -O2 app.cpp vendor.lib -o app.exe
 | `vc40`, `vc42`, `vc50`, `vc60`, `vc71` | `Visual C++ 4.0` ... `Visual C++ .NET 2003` | each version (4.2 to 2003 tested; 4.0 not tested) |
 
 `tests/msvc-abi/run-test.sh` tests them in Wine against the DDK's own
-`cl.exe`. See [docs/msvc-cxx.md](msvc-cxx.md) for the kits, the ABI
+`cl.exe`. Refer to [docs/msvc-cxx.md](msvc-cxx.md) for the kits, the ABI
 of each Visual C++, the header fixes, the tests and the limits.

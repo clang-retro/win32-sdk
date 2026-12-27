@@ -414,7 +414,7 @@ python3 share/clang-retro/vxd-check.py --dynamic HELLO.VXD
   it: 3.10 (`0x030A`) for `win31-vxd.cfg`, 4.00 by default, and
   `-DVXD_WINVER=0x040A` for 98 or `0x045A` for ME. The list has only the
   services that Microsoft's DDK documentation or Ralf Brown's Interrupt
-  List names (see [the VxD sources](vxd-sources.md)).
+  List names (refer to [the VxD sources](vxd-sources.md)).
 - `VxDCall(name, &regs)` calls a register service: it loads EAX to EBP
   from a `struct vxd_regs`, calls the service, stores them back and
   returns 1 if the service set the carry flag. The services called like C
