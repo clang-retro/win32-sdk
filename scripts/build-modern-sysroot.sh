@@ -57,6 +57,24 @@ mkdir -p "$WORK/crt"
     --with-default-msvcrt=$CRT >/dev/null &&
   make -j"$(nproc)" >/dev/null && make install >/dev/null)
 
+# Replace the load config of libmingwex.a with loadcfg-cookie.S (next to
+# this script), which has a security cookie. Without the cookie, Windows
+# 8.1 and later do not start programs made for 8.1 and later. An ARM64X
+# library gets the ARM64 and the ARM64EC objects.
+cookie=$(dirname "$0")/loadcfg-cookie.S
+[ -f "$cookie" ] || { echo "$cookie is missing" >&2; exit 1; }
+lib=$SYSROOT/lib/libmingwex.a
+"$BIN/llvm-ar" d "$lib" $("$BIN/llvm-ar" t "$lib" | grep 'loadcfg\.o$')
+mkdir -p "$WORK/loadcfg/ec"
+$CC -I"$MINGW_SRC/mingw-w64-crt/crt" -c "$cookie" -o "$WORK/loadcfg/loadcfg-cookie.o"
+objs=loadcfg-cookie.o
+if [ -n "$hybrid" ]; then
+  $CC --target=$hybrid -I"$MINGW_SRC/mingw-w64-crt/crt" -c "$cookie" \
+    -o "$WORK/loadcfg/ec/loadcfg-cookie.o"
+  objs="$objs ec/loadcfg-cookie.o"
+fi
+(cd "$WORK/loadcfg" && "$BIN/llvm-ar" q "$lib" $objs && "$BIN/llvm-ar" s "$lib")
+
 # Merge the static libraries IN... into the library OUT. Each object goes
 # in OUT once for each library, also when two objects have the same name.
 # An ARM64X library thus has the ARM64 and the ARM64EC objects, and

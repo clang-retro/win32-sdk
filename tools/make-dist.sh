@@ -8,12 +8,14 @@
 #   bin/<target>.cfg                the --config files of the Windows targets
 #   sysroots/<name>/                the mingw-w64 sysroots and the
 #                                   picolibc one, each with share/licenses/
-#   share/clang-retro/                check-imports.py, msvcrt-versions.txt,
+#   share/clang-retro/                check-imports.py, check-loadcfg.py,
+#                                   msvcrt-versions.txt,
 #                                   kernel-versions.txt,
 #                                   wdm9x-exports.txt,
 #                                   scsiport9x-exports.txt, vxd-link.py,
 #                                   mapsym.py, drvsign.py,
-#                                   vxd-check.py, build-modern-sysroot.sh
+#                                   vxd-check.py, build-modern-sysroot.sh,
+#                                   loadcfg-cookie.S
 #                                   (and except3.S, its libntseh.a),
 #                                   README
 #   share/clang-retro/ddk/            the test driver and its client
@@ -76,11 +78,13 @@ fi
 if [ ! -d "$pkg/sysroots/win32-picolibc/lib/emutls" ]; then
   rm -f "$d/bin/win32-picolibc-emutls.cfg" "$d/bin/nt31-picolibc-emutls.cfg"
 fi
-cp "$here/tools/check-imports.py" "$here/tools/msvcrt-versions.txt" \
+cp "$here/tools/check-imports.py" "$here/tools/check-loadcfg.py" \
+  "$here/tools/msvcrt-versions.txt" \
   "$here/tools/kernel-versions.txt" "$here/tools/wdm9x-exports.txt" \
   "$here/tools/scsiport9x-exports.txt" "$here/tools/mapsym.py" \
   "$here/scripts/build-modern-sysroot.sh" \
-  "$here/scripts/fix-ddk-headers.sh" "$here/kernel/except3.S" \
+  "$here/scripts/fix-ddk-headers.sh" "$here/scripts/loadcfg-cookie.S" \
+  "$here/kernel/except3.S" \
   "$here/tools/vxd-link.py" "$here/tools/drvsign.py" \
   "$here/tools/vxd-check.py" "$d/share/clang-retro/"
 cp -R "$here/tests/ddk" "$d/share/clang-retro/ddk"
