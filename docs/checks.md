@@ -20,6 +20,29 @@ the real export tables.
 python3 tools/check-imports.py --dlls ~/win9x-dlls hello.exe
 ```
 
+## Checking the security cookie
+
+Windows 8.1 and later do not start a program or load a DLL that has
+subsystem version 6.3 or higher when its load config has no security
+cookie. The error is 0xC000007B. The `win81*.cfg`, `win10*.cfg` and
+`win11*.cfg` targets make such files.
+
+The load config of mingw-w64 has no security cookie. Thus
+`build-modern-sysroot.sh` puts `scripts/loadcfg-cookie.S` in
+`libmingwex.a` instead. This file is the load config of mingw-w64 with a
+cookie that holds the default value. The loader changes the cookie to a
+random value before the program starts.
+
+`check-loadcfg.py` checks the load config of a program or DLL. It shows an
+error when Windows 8.1 and later do not load the file.
+
+```sh
+python3 tools/check-loadcfg.py hello.exe mylib.dll
+```
+
+Wine does not do this check. A program that runs in Wine can still fail on
+Windows.
+
 ## Tests
 
 ```sh
